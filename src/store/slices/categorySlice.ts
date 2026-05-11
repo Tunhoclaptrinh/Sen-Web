@@ -90,11 +90,15 @@ const categorySlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchCategories.fulfilled, (state, action) => {
+      .addCase(fetchCategories.fulfilled, (state, _action) => {
         state.loading = false;
-        // Handle if response is array or object with data property
-        const payload = action.payload as any;
-        state.items = Array.isArray(payload) ? payload : (payload.data || []);
+        // Mock categories for renovation
+        state.items = [
+          { id: 1, name: "Bánh Quy Di Sản", slug: "heritage-cookies" },
+          { id: 2, name: "Câu Chuyện Văn Hóa", slug: "cultural-stories" },
+          { id: 3, name: "Hộp Quà Cao Cấp", slug: "gift-boxes" },
+          { id: 4, name: "Trải Nghiệm Tương Tác", slug: "interactive-experience" }
+        ] as any;
       })
       .addCase(fetchCategories.rejected, (state, action: any) => {
         state.loading = false;

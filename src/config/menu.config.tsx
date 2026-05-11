@@ -7,12 +7,8 @@ import {
   DashboardOutlined,
   TrophyOutlined,
   BookOutlined,
-  FlagOutlined,
-  ShopOutlined,
-  EnvironmentOutlined,
   QrcodeOutlined,
   BellOutlined,
-  GiftOutlined,
 } from "@ant-design/icons";
 
 export interface IMenuItem {
@@ -152,102 +148,23 @@ export const adminMenu: IMenuItem[] = [
 
 // ================= CUSTOMER MENU =================
 export const customerMenu: IMenuItem[] = [
-  // 1. KHÁM PHÁ
-  {
-    name: "KHÁM PHÁ",
-    path: "/__group__/discovery",
-    disabled: true,
-    key: "group-discovery",
-  },
   {
     key: "dashboard",
     path: "/game/dashboard",
-    name: "Dashboard",
+    name: "Tổng quan",
     icon: <DashboardOutlined />,
   },
   {
     key: "chapters",
     path: "/game/chapters",
-    name: "Sen Hoa",
+    name: "Hành trình Di sản",
     icon: <TrophyOutlined />,
-  },
-  {
-    key: "map",
-    path: "/game/map",
-    name: "Bản đồ Di sản",
-    icon: <EnvironmentOutlined />,
   },
   {
     key: "scan",
     path: "/game/scan",
-    name: "Quét QR / Check-in",
+    name: "Quét QR Tầm Bảo",
     icon: <QrcodeOutlined />,
-  },
-
-  // 2. HOẠT ĐỘNG
-  {
-    name: "HOẠT ĐỘNG",
-    path: "/__group__/activities",
-    disabled: true,
-    key: "group-activities",
-  },
-  {
-    key: "quests",
-    path: "/game/quests",
-    name: "Nhiệm vụ",
-    icon: <FlagOutlined />,
-  },
-  {
-    key: "learning",
-    path: "/game/learning",
-    name: "Ôn tập",
-    icon: <BookOutlined />,
-  },
-  {
-    key: "books",
-    path: "/game/books",
-    name: "Sách & Truyện",
-    disabled: true,
-  },
-
-  // 3. TIỆN ÍCH
-  {
-    name: "TIỆN ÍCH",
-    path: "/__group__/assets",
-    disabled: true,
-    key: "group-assets",
-  },
-  {
-    key: "shop",
-    path: "/game/shop",
-    name: "Cửa hàng",
-    icon: <ShopOutlined />,
-  },
-  {
-    key: "museum",
-    path: "/game/museum",
-    name: "Bảo tàng",
-    icon: <BankOutlined />,
-  },
-  {
-    key: "welfare",
-    path: "/game/welfare",
-    name: "Quy đổi phúc lợi",
-    icon: <GiftOutlined />,
-  },
-
-  // 4. CỘNG ĐỒNG
-  {
-    name: "CỘNG ĐỒNG",
-    path: "/__group__/community",
-    disabled: true,
-    key: "group-community",
-  },
-  {
-    key: "leaderboard",
-    path: "/game/leaderboard",
-    name: "Bảng xếp hạng",
-    icon: <TrophyOutlined />,
   },
 ];
 

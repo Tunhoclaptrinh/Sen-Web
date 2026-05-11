@@ -79,6 +79,21 @@ const ArtifactDetailPage = () => {
   const [showGame, setShowGame] = useState(false);
   const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
   const trackedProductIdRef = useRef<string | null>(null);
+  const [scrollY, setScrollY] = useState(0);
+  const [showFloatingBar, setShowFloatingBar] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+      if (window.scrollY > 500) {
+        setShowFloatingBar(true);
+      } else {
+        setShowFloatingBar(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Track view
   useViewTracker(ITEM_TYPES.ARTIFACT, id);
@@ -97,6 +112,17 @@ const ArtifactDetailPage = () => {
         checkFavoriteStatus(artifact.id);
       }
     }
+
+    // Make all images in article content clickable for preview
+    const handleImageClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'IMG' && target.closest('.article-body-content')) {
+        setPreviewVisible(true);
+      }
+    };
+
+    document.addEventListener('click', handleImageClick);
+    return () => document.removeEventListener('click', handleImageClick);
   }, [artifact, isAuthenticated]);
 
   useEffect(() => {
@@ -214,8 +240,8 @@ const ArtifactDetailPage = () => {
       if (relatedHistoryData.length < 3) {
         const resAll = await historyService.getAll({ limit: 6 });
         if (resAll.data) {
-          const existingIds = new Set(relatedHistoryData.map(h => h.id));
-          resAll.data.forEach(h => {
+          const existingIds = new Set(relatedHistoryData.map((h: any) => h.id));
+          resAll.data.forEach((h: any) => {
             if (!existingIds.has(h.id) && relatedHistoryData.length < 3) {
               relatedHistoryData.push(h);
             }
@@ -340,7 +366,7 @@ const ArtifactDetailPage = () => {
   const artifactTypeLabel = artifact.artifactType
     ? t(`common.artifactTypes.${artifact.artifactType}`) || artifact.artifactType
     : t('artifact.detail.messages.unknownLocation');
-  const conditionLabel = artifact.condition ? t(`common.artifactConditions.${artifact.condition.toLowerCase()}`) || artifact.condition : t('artifact.detail.messages.noInfo');
+  const _conditionLabel = artifact.condition ? t(`common.artifactConditions.${artifact.condition.toLowerCase()}`) || artifact.condition : t('artifact.detail.messages.noInfo');
   const detailPath = id ? `/artifacts/${id}` : "/artifacts";
   const seoDescription = toMetaDescription(
     artifact.shortDescription || artifact.description || `${artifact.name} - thong tin hien vat van hoa`
@@ -405,7 +431,14 @@ const ArtifactDetailPage = () => {
 
       {/* 1. HERO SECTION */}
       <section className="detail-hero">
-        <div className="hero-bg" style={{ backgroundImage: `url('${mainImage}')` }} />
+        <div 
+          className="hero-bg" 
+          style={{ 
+            backgroundImage: `url('${mainImage}')`,
+            cursor: 'pointer'
+          }} 
+          onClick={() => setPreviewVisible(true)}
+        />
         <div className="hero-overlay">
           <div className="hero-content">
             <Tag color="var(--primary-color)" style={{ border: "none", marginBottom: 12 }}>
@@ -435,12 +468,15 @@ const ArtifactDetailPage = () => {
               <span>
                 <UserOutlined /> {authorName}
               </span>
-              <span>
-                <HistoryOutlined /> {t('artifact.detail.meta.views', { count: artifact.views || 0 })}
-              </span>
-              <span>
-                <StarFilled style={{ color: "#fadb14" }} /> {artifact.rating || 0}/5
-              </span>
+              <Button 
+                type="primary" 
+                size="large" 
+                icon={<ShopOutlined />} 
+                style={{ background: '#FFD700', color: '#6e0a0a', border: 'none', fontWeight: 700, marginLeft: 16 }}
+                onClick={() => window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank")}
+              >
+                ĐẶT MUA QUÀ TẶNG
+              </Button>
             </div>
           </div>
 
@@ -586,8 +622,8 @@ const ArtifactDetailPage = () => {
                                 <InfoCircleOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('artifact.detail.labels.type')}</span>
-                                <span className="value">{artifactTypeLabel || t('artifact.detail.messages.noInfo')}</span>
+                                <span className="label">Dòng sản phẩm</span>
+                                <span className="value">Quà tặng Di sản Cao cấp</span>
                               </div>
                             </li>
                             <li>
@@ -595,8 +631,8 @@ const ArtifactDetailPage = () => {
                                 <CalendarOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('artifact.detail.labels.period')}</span>
-                                <span className="value">{artifact.yearCreated || t('artifact.detail.messages.noInfo')}</span>
+                                <span className="label">Hạn sử dụng</span>
+                                <span className="value">6 tháng kể từ ngày sản xuất</span>
                               </div>
                             </li>
                             <li>
@@ -604,8 +640,8 @@ const ArtifactDetailPage = () => {
                                 <GlobalOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('artifact.detail.labels.material')}</span>
-                                <span className="value">{artifact.material || t('artifact.detail.messages.noInfo')}</span>
+                                <span className="label">Nguyên liệu chính</span>
+                                <span className="value">Bơ Pháp, Bột mì thượng hạng, Cốm làng Vòng</span>
                               </div>
                             </li>
                             <li>
@@ -613,8 +649,8 @@ const ArtifactDetailPage = () => {
                                 <StarFilled />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('artifact.detail.labels.condition')}</span>
-                                <span className="value highlight">{conditionLabel || t('artifact.detail.messages.noInfo')}</span>
+                                <span className="label">Quy cách đóng gói</span>
+                                <span className="value highlight">Hộp thiếc, Túi giấy sang trọng</span>
                               </div>
                             </li>
                           </ul>
@@ -801,12 +837,10 @@ const ArtifactDetailPage = () => {
                             size="large"
                             className="booking-btn-large"
                             onClick={() => {
-                              const site = relatedHeritage.find(h => h.id === artifact.heritageSiteId);
-                              const bookingUrl = artifact.bookingLink || site?.bookingLink || site?.website || `https://www.google.com/search?q=đặt+vé+tham+quan+${encodeURIComponent(site?.name || artifact.name)}`;
-                              window.open(bookingUrl, "_blank");
+                              window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank");
                             }}
                           >
-                            {artifact.bookingLink ? t('artifact.detail.actions.viewArtifact') : t('artifact.detail.actions.bookNow')}
+                            ĐẶT MUA QUÀ NGAY
                           </Button>
                         </div>
                       </div>
@@ -975,6 +1009,30 @@ const ArtifactDetailPage = () => {
               </Col>
             ))}
           </Row>
+        </div>
+      </div>
+
+      {/* 4. PREMIUM FLOATING ACTION BAR */}
+      <div className={`premium-floating-bar ${showFloatingBar ? 'active' : ''}`}>
+        <div className="bar-container">
+          <div className="product-brief">
+            <div className="brief-img" style={{ backgroundImage: `url('${mainImage}')` }} />
+            <div className="brief-content">
+              <h4>{artifact.name}</h4>
+              <div className="brief-price">Quà tặng Di sản</div>
+            </div>
+          </div>
+          <div className="bar-actions">
+             <Button 
+                type="primary" 
+                size="large" 
+                icon={<ShopOutlined />} 
+                className="btn-buy-now"
+                onClick={() => window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank")}
+              >
+                ĐẶT MUA QUÀ TẶNG
+              </Button>
+          </div>
         </div>
       </div>
     </div>

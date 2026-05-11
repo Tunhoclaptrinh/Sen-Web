@@ -45,7 +45,7 @@ const Footer: React.FC = () => {
           {/* Logo & Contact */}
           <Col xs={24} md={8}>
             <div className="footer-logo-section">
-              <img src={logo} className="footer-logo" alt="SEN Logo" />
+              <div className="footer-brand-text">EcomarTech</div>
               <Paragraph className="footer-contact">
                 Email: <span className="highlight">sen.culture.contact@gmail.com</span>
               </Paragraph>
@@ -71,6 +71,7 @@ const Footer: React.FC = () => {
             </Title>
             <nav className="footer-links">
               <Link to="/">{t('nav.home')}</Link>
+              <Link to="/products">Sản phẩm</Link>
               <Link to="/heritage-sites">{t('nav.heritage')}</Link>
               <Link to="/artifacts">{t('nav.artifacts')}</Link>
             </nav>
@@ -79,13 +80,15 @@ const Footer: React.FC = () => {
           {/* About */}
           <Col xs={24} md={5}>
             <Title level={4} className="footer-title">
-              {t('common.footer.aboutUs')}
+              <Link to="/poster-4x5" style={{ color: 'inherit' }}>{t('common.footer.aboutUs')}</Link>
             </Title>
             <Paragraph className="footer-text">
-              {t('header.slogan')}
+              <Link to="/poster-4x5" className="footer-link-subtle">
+                {t('header.slogan')}
+              </Link>
             </Paragraph>
             <Paragraph className="footer-text team-name">
-              Sen Development Team
+              EcomarTech Team
             </Paragraph>
           </Col>
         </Row>

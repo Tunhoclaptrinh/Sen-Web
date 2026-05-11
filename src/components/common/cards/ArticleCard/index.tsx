@@ -120,6 +120,17 @@ const ArticleCard: React.FC<ArticleCardProps> = ({
           {normalizedDesc}
         </Paragraph>
 
+        {type === ITEM_TYPES.HERITAGE && data.ticketPrice && (
+          <div className="card-price-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
+            <span className="price-val" style={{ color: '#6e0a0a', fontWeight: 800, fontSize: '18px' }}>
+              {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(data.ticketPrice)}
+            </span>
+            <button className="buy-now-btn" style={{ background: '#6e0a0a', color: 'white', border: 'none', padding: '4px 12px', borderRadius: '4px', fontSize: '12px' }}>
+              MUA NGAY
+            </button>
+          </div>
+        )}
+
         <div className="card-footer">
           <div className="footer-left" onClick={(e) => e.stopPropagation()}>
             {secondaryAction}

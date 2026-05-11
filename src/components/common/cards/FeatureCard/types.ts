@@ -33,4 +33,5 @@ export interface FeatureCardProps {
     data: CommonCardData;
     cardType?: 'heritage' | 'artifact';
     variant?: 'portrait' | 'landscape';
+    onDetailClick?: (data: CommonCardData) => void;
 }

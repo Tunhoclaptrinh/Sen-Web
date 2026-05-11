@@ -79,10 +79,10 @@ const ChaptersPage: React.FC = () => {
             >
                 <div className="header-content">
                     <Title level={1} className="main-title">
-                        <TrophyOutlined className="title-icon" /> {t('gameChapters.header.title')}
+                        <TrophyOutlined className="title-icon" /> Hành trình Di sản
                     </Title>
                     <Paragraph className="subtitle">
-                        {t('gameChapters.header.subtitle')}
+                        Mỗi chương hồi là một câu chuyện lịch sử được tái hiện qua những chiếc bánh quy nghệ thuật.
                     </Paragraph>
                 </div>
             </motion.div>

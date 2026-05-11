@@ -1,0 +1,268 @@
+@import "../../styles/antd-custom.less";
+@import "../Game/common.less";
+
+.products-page {
+  background-color: #fdfaf5;
+  min-height: 100vh;
+  
+  // Hero Section
+  .products-hero {
+    height: 450px;
+    background-image: url('https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355946/sen_web/static/public/images/Zero_home.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      z-index: 2;
+
+      .products-breadcrumb {
+        margin-bottom: 24px;
+        justify-content: center;
+        display: flex;
+        
+        .ant-breadcrumb-link {
+          color: rgba(255, 255, 255, 0.8) !important;
+          font-family: @font-serif;
+          font-size: 14px;
+          
+          &:hover {
+            color: @gold-color !important;
+          }
+
+          .anticon {
+            margin-right: 4px;
+          }
+        }
+        
+        .ant-breadcrumb-separator {
+          color: rgba(255, 255, 255, 0.5);
+        }
+      }
+
+      .hero-title {
+        color: white !important;
+        font-family: @font-serif;
+        font-size: 64px !important;
+        font-weight: 800;
+        margin-bottom: 24px;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+        .highlight {
+          color: @gold-color;
+        }
+
+        @media (max-width: 768px) {
+          font-size: 42px !important;
+        }
+      }
+
+      .hero-desc {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-size: 20px;
+        font-family: @font-serif;
+        font-style: italic;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  // Common Section Styling
+  .product-section {
+    padding: 100px 0;
+    
+    &.alternate {
+      background-color: #f8f1e7;
+    }
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
+      
+      @media (max-width: 768px) {
+        padding: 0 20px;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+
+      .section-icon {
+        font-size: 48px;
+        color: @seal-red;
+        margin-bottom: 24px;
+        opacity: 0.8;
+      }
+
+      .section-title {
+        font-family: @font-serif;
+        font-size: 48px !important;
+        font-weight: 800;
+        color: @text-color-primary;
+        margin-bottom: 16px;
+        position: relative;
+        display: inline-block;
+        
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: -12px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 3px;
+          background-color: @seal-red;
+        }
+      }
+
+      .section-subtitle {
+        font-size: 20px;
+        color: @text-color-secondary;
+        font-family: @font-serif;
+        font-style: italic;
+        margin-top: 24px;
+      }
+    }
+  }
+
+  // Corporate Cards (Reuse from Home with tweaks)
+  .corporate-grid {
+    .corp-package-card {
+      background: #fff;
+      border: 1px solid rgba(197, 160, 101, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      height: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+
+      .card-image {
+        height: 320px;
+        overflow: hidden;
+        position: relative;
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-overlay {
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: rgba(110, 10, 10, 0.1);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+      }
+
+      .card-info {
+        padding: 32px;
+        text-align: center;
+        
+        h3 {
+          font-family: @font-serif;
+          font-size: 24px;
+          font-weight: 800;
+          margin-bottom: 12px;
+          color: @seal-red;
+        }
+        
+        p {
+          font-size: 16px;
+          color: @text-color-secondary;
+          line-height: 1.6;
+          margin-bottom: 24px;
+          font-family: @font-serif;
+          font-style: italic;
+        }
+
+        .quote-btn {
+          .game-btn-primary();
+          width: 100%;
+          height: 50px;
+          font-size: 14px;
+          background: transparent;
+          border-color: @gold-border;
+          color: @text-color-primary;
+          box-shadow: none;
+          
+          &:hover {
+            background: @seal-red;
+            color: white !important;
+            border-color: @seal-red;
+          }
+        }
+      }
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(139, 29, 29, 0.1);
+        border-color: @seal-red;
+        
+        .card-image img { transform: scale(1.1); }
+        .card-image .image-overlay { opacity: 1; }
+      }
+    }
+  }
+
+  // Footer CTA
+  .products-footer-cta {
+    background-color: @seal-red;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+
+    h2 {
+      color: white !important;
+      font-family: @font-serif;
+      font-size: 42px !important;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    p {
+      font-size: 18px;
+      font-family: @font-serif;
+      font-style: italic;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .main-cta-btn {
+      .game-btn-primary();
+      background-color: @gold-color;
+      color: @seal-red !important;
+      border-color: @gold-border;
+      height: 64px;
+      padding: 0 60px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      }
+    }
+  }
+}

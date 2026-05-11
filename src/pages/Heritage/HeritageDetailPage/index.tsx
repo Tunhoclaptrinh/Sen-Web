@@ -76,6 +76,21 @@ const HeritageDetailPage = () => {
   const [showGame, setShowGame] = useState(false);
   const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
   const trackedProductIdRef = useRef<string | null>(null);
+  const [scrollY, setScrollY] = useState(0);
+  const [showFloatingBar, setShowFloatingBar] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+      if (window.scrollY > 500) {
+        setShowFloatingBar(true);
+      } else {
+        setShowFloatingBar(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Track view
   useViewTracker(ITEM_TYPES.HERITAGE, id);
@@ -94,6 +109,19 @@ const HeritageDetailPage = () => {
         checkFavoriteStatus(site.id);
       }
     }
+
+    // Make all images in article content clickable for preview
+    const handleImageClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'IMG' && target.closest('.article-body-content')) {
+        const src = (target as HTMLImageElement).src;
+        // Find if this image is in our existing gallery or show it individually
+        setPreviewVisible(true);
+      }
+    };
+
+    document.addEventListener('click', handleImageClick);
+    return () => document.removeEventListener('click', handleImageClick);
   }, [site, isAuthenticated]);
 
   useEffect(() => {
@@ -137,17 +165,54 @@ const HeritageDetailPage = () => {
         if (resRel.data) relatedSitesData = resRel.data;
       }
 
-      // If we don't have enough, fill with random ones
+      // If we don't have enough, fill with high-quality mock landmarks
       if (relatedSitesData.length < 3) {
-        const resAll = await heritageService.getAll({ limit: 6 });
-        if (resAll.data) {
-          const existingIds = new Set(relatedSitesData.map(s => s.id));
-          resAll.data.forEach(s => {
-            if (s.id !== Number(currentId) && !existingIds.has(s.id) && relatedSitesData.length < 3) {
-              relatedSitesData.push(s);
-            }
-          });
-        }
+        const mockLandmarks: HeritageSite[] = [
+          {
+            id: 101,
+            name: "Chùa Bái Đính",
+            region: "Bắc",
+            type: "historical",
+            image: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fcd1?w=800",
+            shortDescription: "Chùa Bái Đính thuộc quần thể danh thắng Tràng An (Ninh Bình), là một trong những quần thể chùa lớn nhất Việt Nam.",
+            address: "Gia Viễn, Ninh Bình",
+            createdAt: "2026-03-02T00:00:00Z",
+            authorName: "Admin Sen",
+            commentCount: 0,
+            views: 1250,
+            rating: 4.8
+          } as any,
+          {
+            id: 102,
+            name: "Đền Hùng",
+            region: "Bắc",
+            type: "historical",
+            image: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800",
+            shortDescription: "Đền Hùng là quần thể di tích lịch sử, văn hóa tọa lạc trên núi Nghĩa Lĩnh, tỉnh Phú Thọ, thờ các Vua Hùng Vương.",
+            address: "Hy Cương, Việt Trì, Phú Thọ",
+            createdAt: "2026-03-02T00:00:00Z",
+            authorName: "Admin Sen",
+            commentCount: 0,
+            views: 980,
+            rating: 4.9
+          } as any,
+          {
+            id: 103,
+            name: "Làng cổ Đường Lâm",
+            region: "Bắc",
+            type: "historical",
+            image: "https://images.unsplash.com/photo-1621252179027-94459d278660?w=800",
+            shortDescription: "Làng cổ Đường Lâm thuộc thị xã Sơn Tây, Hà Nội, được xem là một trong những ngôi làng cổ tiêu biểu còn bảo tồn nguyên vẹn cấu trúc làng Việt cổ.",
+            address: "Sơn Tây, Hà Nội",
+            createdAt: "2026-03-01T00:00:00Z",
+            authorName: "Admin Sen",
+            commentCount: 0,
+            views: 1560,
+            rating: 4.7
+          } as any
+        ];
+        
+        relatedSitesData = [...relatedSitesData, ...mockLandmarks].slice(0, 3);
       }
       setRelatedSites(relatedSitesData);
 
@@ -181,7 +246,7 @@ const HeritageDetailPage = () => {
         const resRelated = await historyService.getRelated(currentId, 6);
         if (resRelated.data) {
           const existingIds = new Set(relatedHistoryData.map((h) => h.id));
-          resRelated.data.forEach((h) => {
+          resRelated.data.forEach((h: any) => {
             if (!existingIds.has(h.id) && relatedHistoryData.length < 3) {
               relatedHistoryData.push(h);
             }
@@ -364,7 +429,14 @@ const HeritageDetailPage = () => {
 
       {/* 1. RESTORED HERO SECTION */}
       <section className="detail-hero">
-        <div className="hero-bg" style={{ backgroundImage: `url('${mainImage}')` }} />
+        <div 
+          className="hero-bg" 
+          style={{ 
+            backgroundImage: `url('${mainImage}')`,
+            cursor: 'pointer'
+          }} 
+          onClick={() => setPreviewVisible(true)}
+        />
         <div className="hero-overlay">
           <div className="hero-content">
             <Tag color="var(--primary-color)" style={{ border: "none", marginBottom: 16 }}>
@@ -375,14 +447,20 @@ const HeritageDetailPage = () => {
               <span>
                 <EnvironmentOutlined /> {site.address || site.region}
               </span>
-              {site.unescoListed && (
-                <span className="unesco-badge">
-                  <StarFilled style={{ color: "#FFD700" }} /> {t('heritage.detail.unescoTitle')}
+              {site.ticketPrice && (
+                <span className="price-badge" style={{ fontSize: '24px', fontWeight: 800, color: '#FFD700' }}>
+                   {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(site.ticketPrice)}
                 </span>
               )}
-              <span>
-                <HistoryOutlined /> {t('home.heroSubtitle', { count: site.views || 0 }).replace(/[^0-9]/g, '')} {t('common.views', { defaultValue: 'lượt xem' })}
-              </span>
+              <Button 
+                type="primary" 
+                size="large" 
+                icon={<ShopOutlined />} 
+                style={{ background: '#FFD700', color: '#6e0a0a', border: 'none', fontWeight: 700 }}
+                onClick={() => window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank")}
+              >
+                {t('heritage.detail.bookNow')}
+              </Button>
             </div>
           </div>
 
@@ -508,8 +586,8 @@ const HeritageDetailPage = () => {
                                 <ClockCircleOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('heritage.detail.openHours')}</span>
-                                <span className="value">{site.visitHours || t('common.noInfo')}</span>
+                                <span className="label">Hạn sử dụng</span>
+                                <span className="value">6 tháng kể từ ngày sản xuất</span>
                               </div>
                             </li>
                             <li>
@@ -519,7 +597,7 @@ const HeritageDetailPage = () => {
                               <div className="info-text">
                                 <span className="label">{t('heritage.detail.ticketPrice')}</span>
                                 <span className="value highlight">
-                                  {site.entranceFee ? t('format.currency', { amount: site.entranceFee }) || `${site.entranceFee.toLocaleString()} VNĐ` : t('common.noInfo')}
+                                  {site.ticketPrice ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(site.ticketPrice) : t('common.noInfo')}
                                 </span>
                               </div>
                             </li>
@@ -528,8 +606,8 @@ const HeritageDetailPage = () => {
                                 <CalendarOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('heritage.detail.yearEstablished')}</span>
-                                <span className="value">{site.yearEstablished || t('common.noInfo')}</span>
+                                <span className="label">Quy cách đóng gói</span>
+                                <span className="value">Hộp thiếc cao cấp 12 chiếc</span>
                               </div>
                             </li>
                             <li>
@@ -537,8 +615,8 @@ const HeritageDetailPage = () => {
                                 <BankOutlined />
                               </div>
                               <div className="info-text">
-                                <span className="label">{t('heritage.detail.culturalPeriod')}</span>
-                                <span className="value">{site.culturalPeriod || t('common.noInfo')}</span>
+                                <span className="label">Nguyên liệu chính</span>
+                                <span className="value">Bơ Pháp, Bột mì thượng hạng, Hương sen Tây Hồ</span>
                               </div>
                             </li>
                           </ul>
@@ -645,11 +723,10 @@ const HeritageDetailPage = () => {
                             size="large"
                             className="booking-btn-large"
                             onClick={() => {
-                              const bookingUrl = site.bookingLink || site.website || `https://www.google.com/search?q=đặt+vé+tham+quan+${encodeURIComponent(site.name)}`;
-                              window.open(bookingUrl, "_blank");
+                              window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank");
                             }}
                           >
-                            {t('heritage.detail.bookNow')}
+                            MUA NGAY TRÊN HARAVAN
                           </Button>
                         </div>
                       </div>
@@ -890,9 +967,12 @@ const HeritageDetailPage = () => {
       <div className="related-bottom-section">
         <div className="content-container">
           <Divider />
-          <Title level={3} className="section-title">
-            {t('heritage.detail.otherSites')}
-          </Title>
+          <div className="related-section-header" style={{ textAlign: 'center', marginBottom: 60 }}>
+            <Title level={2} style={{ fontFamily: 'var(--font-serif)', fontSize: 48, fontWeight: 800, marginBottom: 20 }}>
+              Bộ sưu tập khác
+            </Title>
+            <div style={{ width: 60, height: 4, background: 'var(--primary-color)', margin: '0 auto' }} />
+          </div>
           <Row gutter={[24, 24]}>
             {relatedSites.map((item) => (
               <Col xs={24} sm={12} md={8} key={item.id}>
@@ -900,6 +980,32 @@ const HeritageDetailPage = () => {
               </Col>
             ))}
           </Row>
+        </div>
+      </div>
+
+      {/* 4. PREMIUM FLOATING ACTION BAR */}
+      <div className={`premium-floating-bar ${showFloatingBar ? 'active' : ''}`}>
+        <div className="bar-container">
+          <div className="product-brief">
+            <div className="brief-img" style={{ backgroundImage: `url('${mainImage}')` }} />
+            <div className="brief-content">
+              <h4>{site.name}</h4>
+              <div className="brief-price">
+                {site.ticketPrice ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(site.ticketPrice) : '---'}
+              </div>
+            </div>
+          </div>
+          <div className="bar-actions">
+             <Button 
+                type="primary" 
+                size="large" 
+                icon={<ShopOutlined />} 
+                className="btn-buy-now"
+                onClick={() => window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank")}
+              >
+                MUA NGAY TRÊN HARAVAN
+              </Button>
+          </div>
         </div>
       </div>
     </div>

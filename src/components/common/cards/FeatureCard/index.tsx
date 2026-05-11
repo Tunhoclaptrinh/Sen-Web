@@ -8,15 +8,22 @@ import { ITEM_TYPES } from "@/config/constants";
 import { FeatureCardProps } from "./types";
 import "./styles.less";
 
-const FeatureCard: React.FC<FeatureCardProps> = ({ data, cardType = ITEM_TYPES.HERITAGE, variant = "landscape" }) => {
+const FeatureCard: React.FC<FeatureCardProps> = ({ data, cardType = ITEM_TYPES.HERITAGE, variant = "landscape", onDetailClick }) => {
   const { t } = useTranslation();
   const linkPath = cardType === ITEM_TYPES.HERITAGE ? `/heritage-sites/${data.id}` : `/artifacts/${data.id}`;
 
   const rawImage = resolveImage(data.image) || resolveImage(data.mainImage) || resolveImage(data.images);
   const imageUrl = getImageUrl(rawImage, "https://via.placeholder.com/300x400?text=No+Image");
 
+  const handleClick = (e: React.MouseEvent) => {
+    if (onDetailClick) {
+      e.preventDefault();
+      onDetailClick(data);
+    }
+  };
+
   return (
-    <Link to={linkPath} style={{ display: "block", height: "100%" }}>
+    <Link to={linkPath} style={{ display: "block", height: "100%" }} onClick={handleClick}>
       <div className={`feature-card ${variant} ${cardType}`}>
         {/* Cover Image Area */}
         <div className="card-cover">
@@ -65,6 +72,12 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ data, cardType = ITEM_TYPES.H
               <p className="card-desc-excerpt">
                 {data.description.length > 80 ? `${data.description.slice(0, 80)}...` : data.description}
               </p>
+            )}
+
+            {data.ticketPrice && (
+              <div className="card-price" style={{ marginTop: 8, color: '#6e0a0a', fontWeight: 800, fontSize: '16px' }}>
+                {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(data.ticketPrice)}
+              </div>
             )}
           </div>
 

@@ -1,18 +1,18 @@
 {
   "list": {
-    "title": "Bài viết văn hóa lịch sử",
-    "subtitle": "Hào hùng ngàn năm văn hiến - Kết nối quá khứ và hiện tại.",
-    "searchPlaceholder": "Tìm kiếm sự kiện, nhân vật...",
+    "title": "Hương vị & Ký ức",
+    "subtitle": "Kể câu chuyện về ẩm thực Hà Nội qua dòng chảy thời gian.",
+    "searchPlaceholder": "Tìm kiếm bài viết, hương vị...",
     "filters": {
-      "category": "Danh mục",
+      "category": "Chủ đề",
       "reset": "Xóa Lọc"
     },
     "sections": {
       "featured": "Tiêu điểm",
-      "explore": "Khám phá lịch sử"
+      "explore": "Khám phá ẩm thực"
     },
     "messages": {
-      "loading": "Đang tải dữ liệu...",
+      "loading": "Đang tải bài viết...",
       "empty": "Không tìm thấy bài viết nào"
     },
     "pagination": {
@@ -24,16 +24,16 @@
       "back": "Quay lại"
     },
     "hero": {
-      "tag": "BÀI VIẾT VĂN HÓA LỊCH SỬ",
-      "views": "{{count}} lượt xem"
+      "tag": "BÀI VIẾT VĂN HÓA ẨM THỰ",
+      "views": "{{count}} lượt đọc"
     },
     "tabs": {
-      "content": "Nội dung",
-      "timeline": "Dòng thời gian",
-      "discovery": "Khám phá & Trải nghiệm"
+      "content": "Câu chuyện",
+      "timeline": "Tiến trình",
+      "discovery": "Trải nghiệm Tương tác"
     },
     "content": {
-      "articleDetail": "Bài viết chi tiết",
+      "articleDetail": "Chi tiết bài viết",
       "references": "Nguồn tham khảo",
       "noContent": "Chưa có nội dung chi tiết.",
       "actions": {
@@ -44,31 +44,31 @@
       }
     },
     "timeline": {
-      "title": "Các Mốc Sự Kiện Quan Trọng",
+      "title": "Các Mốc Phát triển Hương vị",
       "empty": "Chưa có dữ liệu dòng thời gian"
     },
     "discovery": {
       "virtualTour": {
-        "title": "Tham quan Không gian 3D",
-        "cardTitle": "Triển lãm Thực tế ảo",
-        "subtitle": "Khám phá không gian di tích được tái hiện chân thực trong môi trường 3D.",
+        "title": "Tham quan Không gian Tiệm bánh 3D",
+        "cardTitle": "Showroom Thực tế ảo",
+        "subtitle": "Khám phá quy trình sản xuất và trưng bày bánh trong môi trường 3D.",
         "button": "Trải nghiệm ngay",
         "comingSoon": "SẮP RA MẮT"
       },
       "game": {
-        "title": "Trải nghiệm Lịch sử",
-        "subtitle": "Tham gia các màn chơi tương tác để hiểu rõ hơn về sự kiện này.",
+        "title": "Trải nghiệm Văn hóa",
+        "subtitle": "Tham gia các trò chơi tương tác để tìm hiểu về nguyên liệu và cách làm bánh.",
         "playNow": "Chơi ngay",
-        "ctaTitle": "Khám phá thế giới game lịch sử",
-        "ctaSubtitle": "Hàng chục màn chơi hấp dẫn đang chờ bạn khám phá!",
+        "ctaTitle": "Khám phá thế giới trò chơi Sen",
+        "ctaSubtitle": "Hàng chục thử thách hấp dẫn đang chờ bạn khám phá!",
         "ctaButton": "Khám phá ngay"
       },
       "related": {
-        "title": "Di sản & Hiện vật liên quan"
+        "title": "Sản phẩm & Câu chuyện liên quan"
       },
       "products": {
-        "title": "Sản phẩm Văn hóa",
-        "subtitle": "Quà lưu niệm và các tác phẩm văn hóa đặc sắc từ sự kiện này.",
+        "title": "Quà tặng Đặc sắc",
+        "subtitle": "Bộ sưu tập quà lưu niệm và bánh quy nghệ thuật.",
         "viewDetails": "Xem chi tiết"
       },
       "empty": "Đang cập nhật thêm các nội dung khám phá..."
@@ -79,7 +79,7 @@
       "favoriteError": "Lỗi khi cập nhật yêu thích"
     },
     "relatedBottom": {
-      "title": "Bài viết lịch sử khác"
+      "title": "Câu chuyện ẩm thực khác"
     }
   }
 }

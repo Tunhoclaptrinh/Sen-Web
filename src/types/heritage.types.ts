@@ -279,6 +279,7 @@ export interface HeritageSite extends BaseEntity, TimestampEntity {
   relatedHistory?: any[];
   references?: string;
   bookingLink?: string;
+  ticketPrice?: number;
 }
 
 // Heritage Site Create/Update DTO
@@ -310,6 +311,7 @@ export interface HeritageSiteDTO {
   relatedExhibitionIds?: number[];
   references?: string;
   bookingLink?: string;
+  ticketPrice?: number;
 }
 
 // Timeline Event

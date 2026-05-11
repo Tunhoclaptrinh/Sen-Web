@@ -62,6 +62,7 @@
       height: 100%;
       background-size: cover;
       background-position: center;
+      background-attachment: fixed;
       position: absolute;
       top: 0;
       left: 0;
@@ -221,6 +222,12 @@
         margin: 24px 0;
         display: block;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.02);
+        }
       }
 
       em {
@@ -798,17 +805,106 @@
             background: #fff;
             font-weight: 500;
             padding: 0 24px;
-
-            &:hover {
-              border-color: @primary-color;
-              color: @primary-color;
-              background: fade(@primary-color, 5%);
-            }
           }
         }
       }
     }
   }
+
+// PREMIUM FLOATING BAR
+.premium-floating-bar {
+  position: fixed;
+  bottom: -100px;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 16px 0;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  &.active {
+    bottom: 0;
+  }
+
+  .bar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .product-brief {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .brief-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .brief-content {
+        h4 {
+          margin: 0;
+          font-family: var(--font-serif);
+          font-size: 18px;
+          font-weight: 700;
+          color: var(--text-color-primary);
+        }
+        .brief-price {
+          font-size: 16px;
+          font-weight: 800;
+          color: @seal-red;
+        }
+      }
+    }
+
+    .bar-actions {
+      .btn-buy-now {
+        .game-btn-primary();
+        background: @seal-red;
+        border: none;
+        height: 52px;
+        padding: 0 32px !important;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: 0 8px 24px fade(@seal-red, 25%);
+
+        &:hover {
+          background: darken(@seal-red, 5%);
+          transform: translateY(-2px);
+          box-shadow: 0 12px 32px fade(@seal-red, 35%);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .premium-floating-bar {
+    padding: 12px 0;
+    .product-brief {
+      display: none; // Hide brief on small screens to save space
+    }
+    .bar-container {
+      justify-content: center;
+    }
+    .bar-actions .btn-buy-now {
+      width: 100%;
+    }
+  }
+}
+
+
   // Related Bottom
   .related-bottom-section {
     margin-top: 60px;

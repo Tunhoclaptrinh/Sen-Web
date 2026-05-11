@@ -1,16 +1,15 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useTranslation, Trans } from "react-i18next";
-import { Row, Col, Typography, Button } from "antd";
-import { ArrowRightOutlined } from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
+import { Row, Col, Typography, Button, Modal, Tag, Space, Divider, Image } from "antd";
+import { ArrowRightOutlined, ShopOutlined, CloseOutlined, EnvironmentOutlined, GlobalOutlined } from "@ant-design/icons";
 import { fetchHeritageSites } from "@store/slices/heritageSlice";
 import { fetchArtifacts } from "@store/slices/artifactSlice";
 import { RootState, AppDispatch } from "@/store";
 import FeatureCard from "@/components/common/cards/FeatureCard";
-import HomeMapSection from "@/components/Home/HomeMapSection";
-import HomeLeaderboardSection from "@/components/Home/HomeLeaderboardSection";
 import { ITEM_TYPES } from "@/config/constants";
+import { getImageUrl } from "@/utils/image.helper";
 import SeoHead from "@/components/common/SeoHead";
 import { buildAbsoluteUrl } from "@/utils/seo.utils";
 import { usePrerenderReady } from "@/hooks/usePrerenderReady";
@@ -18,6 +17,18 @@ import "./styles.less";
 const brandTitle = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774362654/sen_web/static/src/assets/images/logo2.png";
 const headerLogo = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774362654/sen_web/static/src/assets/images/logo.png";
 import Background from "@/components/Background";
+import HERO_COOKIES from "@/assets/images/products/hero_cookies.png";
+import MISSION_COOKIE from "@/assets/images/products/cookie_one_pillar.png";
+import COOKIE_GIFT_BOXES from "@/assets/images/products/cookie_gift_boxes.png";
+
+// Real Product Photos
+import DIY_KIT_REAL from "@/assets/images/products/diy_kit_real_photo_1778443070590.png";
+import CORP_RED_VELVET from "@/assets/images/products/corp_red_velvet_real_1778443087591.png";
+import CORP_SILK_CREAM from "@/assets/images/products/corp_silk_cream_real_1778443105110.png";
+import CORP_KRAFT_VINTAGE from "@/assets/images/products/corp_kraft_vintage_real_1778443123781.png";
+import CORP_LACQUER_LUXURY from "@/assets/images/products/corp_lacquer_luxury_real_1778443144088.png";
+import COOKIE_ONE_PILLAR from "@/assets/images/products/cookie_one_pillar_real_1778443319551.png";
+import COOKIE_KHUE_VAN_CAC from "@/assets/images/products/cookie_khue_van_cac_real_1778443340863.png";
 
 const { Title, Paragraph } = Typography;
 
@@ -26,12 +37,23 @@ const Home: React.FC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
   const { items: sites } = useSelector((state: RootState) => state.heritage);
-  const { items: artifacts } = useSelector((state: RootState) => state.artifact);
   const [isSeoReady, setIsSeoReady] = useState(false);
 
   // State for background animation
   const [isShaking, setIsShaking] = useState(false);
+  const [selectedSite, setSelectedSite] = useState<any>(null);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [heroPreviewVisible, setHeroPreviewVisible] = useState(false);
   const shakeTimer = useRef<NodeJS.Timeout | null>(null);
+
+  const handleOpenModal = (site: any) => {
+    setSelectedSite(site);
+    setIsModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalVisible(false);
+  };
 
   useEffect(() => {
     const handleInteraction = () => {
@@ -95,47 +117,123 @@ const Home: React.FC = () => {
   return (
     <div className="home-page">
       <SeoHead
-        title="SEN - Khám phá di sản văn hoá Việt Nam qua trải nghiệm tương tác"
-        description={t("home.heroSubtitle")}
+        title="EcomarTech - Bánh quy di sản & Câu chuyện văn hoá Hà Nội"
+        description="Mang ký ức Hà Nội về nhà qua những chiếc bánh quy tạo hình danh lam thắng cảnh."
         path="/"
-        image="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355946/sen_web/static/public/images/Zero_home.jpg"
+        image={HERO_COOKIES}
         keywords={[
-          "di san van hoa",
-          "lich su viet nam",
-          "kham pha di tich",
-          "hien vat lich su",
-          "sen",
+          "bánh quy hà nội",
+          "quà tặng văn hóa",
+          "hanoi souvenir",
+          "đặc sản hà nội",
+          "EcomarTech cookies",
         ]}
         jsonLd={homeJsonLd}
       />
 
-      {/* 1. Hero Section */}
-      <Background className="hero-section">
-        <section className="hero-sections">
-          <div className="hero-content">
-            <div className="brand-title">
-              <img src={brandTitle} alt="" />
-            </div>
-            <p className="hero-subtitle">{t('home.heroSubtitle')}</p>
-            <Button className="cta-button" onClick={() => navigate("/game/chapters")}>
-              {t('home.exploreNow')}
-            </Button>
+      <Modal
+        open={isModalVisible}
+        onCancel={handleCloseModal}
+        footer={null}
+        width={1200}
+        closeIcon={<CloseOutlined style={{ fontSize: 20, color: '#8b1d1d' }} />}
+        className="heritage-quickview-modal"
+        centered
+      >
+        {selectedSite && (
+          <div className="quickview-container">
+            <Row gutter={[0, 0]} align="stretch">
+              <Col xs={24} md={12}>
+                <div className="qv-image-wrapper">
+                  <Image src={getImageUrl(selectedSite.image)} alt={selectedSite.name} />
+                </div>
+              </Col>
+              <Col xs={24} md={12}>
+                <div className="qv-content">
+                  <Tag color="gold" className="qv-tag">{selectedSite.type === 'monument' ? 'Bánh Di Sản' : 'Sản phẩm'}</Tag>
+                  <Title level={2} className="qv-title">{selectedSite.name}</Title>
+                  <div className="qv-meta">
+                    <Space split={<Divider type="vertical" />}>
+                      <span><EnvironmentOutlined /> {selectedSite.region}</span>
+                      {selectedSite.unescoListed && <span><GlobalOutlined /> Di sản UNESCO</span>}
+                    </Space>
+                  </div>
+                  <Paragraph className="qv-price" style={{ color: '#8b1d1d', fontWeight: 800, fontSize: 24, margin: '16px 0' }}>
+                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(selectedSite.ticketPrice || 150000)}
+                  </Paragraph>
+                  <Paragraph className="qv-desc">
+                    {selectedSite.description}
+                  </Paragraph>
+                  <div className="qv-actions">
+                    <Button 
+                      type="primary" 
+                      size="large" 
+                      icon={<ShopOutlined />} 
+                      className="buy-btn"
+                      onClick={() => window.open("https://coolvietnam.myharavan.com/products/bo-suu-tap-banh-cookie-hinh-danh-lam-ha-noi", "_blank")}
+                    >
+                      MUA NGAY TRÊN HARAVAN
+                    </Button>
+                    <Button 
+                      size="large" 
+                      className="detail-btn"
+                      onClick={() => {
+                        handleCloseModal();
+                        navigate(`/heritage-sites/${selectedSite.id}`);
+                      }}
+                    >
+                      XEM CHI TIẾT CÂU CHUYỆN
+                    </Button>
+                  </div>
+                </div>
+              </Col>
+            </Row>
           </div>
-          {/* Optional decorative bottom elements can go here if provided */}
-        </section>
+        )}
+      </Modal>
+
+      {/* 1. Hero Section */}
+      <Background 
+        className="hero-section" 
+        useFullBackground={true}
+        showDrum={false} 
+        showLeaf={false}
+        showLotus={true}
+        wrapperStyle={{ minHeight: '100vh', cursor: 'zoom-in' }}
+        onClick={() => setHeroPreviewVisible(true)}
+      >
+        <div className="hero-content" onClick={(e) => e.stopPropagation()} style={{ cursor: 'default' }}>
+          <div className="brand-title">
+            <h1 className="brand-text-hero">EcomarTech</h1>
+          </div>
+          <p className="hero-subtitle">{t('home.heroSubtitle')}</p>
+          <Button className="cta-button" onClick={() => navigate("/products")}>
+            {t('home.exploreNow')}
+          </Button>
+        </div>
+        
+        {/* Hidden Image for Hero Preview */}
+        <div style={{ display: 'none' }}>
+          <Image
+            src={HERO_COOKIES}
+            preview={{
+              visible: heroPreviewVisible,
+              onVisibleChange: (value) => setHeroPreviewVisible(value),
+            }}
+          />
+        </div>
       </Background>
 
       {/* 2. Mission Section (Sứ mệnh của Sen) */}
       <section className="mission-section">
-        <img src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355964/sen_web/static/public/images/hoatiettrongdong.png" alt="drum" className="bg-drum" />
         <div className="mission-bg-container">
           <img src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355964/sen_web/static/public/images/hoatiettrongdong.png" alt="" className={`mission-drum-img ${isShaking ? "shaking" : ""}`} />
         </div>
         <div className="mission-container">
           <div className="mission-image-col">
-            <img
-              src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355923/sen_web/static/public/images/Image.png" // Using one of the provided assets
-              alt="Temple"
+            <Image
+              src={MISSION_COOKIE}
+              alt="Hanoi Heritage Cookie"
               className="mission-main-img"
             />
           </div>
@@ -150,105 +248,173 @@ const Home: React.FC = () => {
             <Paragraph className="mission-desc">
               {t('home.mission.desc2')}
             </Paragraph>
-            <div className="mission-actions">
-              <button className="action-btn green-btn" onClick={() => navigate("/history")}>
-                Bài viết
+              <button className="action-btn green-btn" onClick={() => navigate("/poster-4x5")}>
+                Về EcomarTech
               </button>
-              <button className="action-btn light-green-btn" onClick={() => navigate("/heritage-sites")}>
-                {t('home.actions.heritage')}
-              </button>
-              <button className="action-btn light-green-btn" onClick={() => navigate("/artifacts")}>
-                {t('home.actions.artifacts')}
-              </button>
-              <button className="action-btn green-btn" onClick={() => navigate("/game/learning")}>
-                {t('home.actions.learn')}
-              </button>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 2.5 Heritage Space (Map & Leaderboard) */}
-      <div className="heritage-space-block">
-        <div className="dot-pattern-overlay" />
-        <div className="heritage-pattern-overlay" />
-        <HomeMapSection />
-        <HomeLeaderboardSection />
-      </div>
+      {/* 2.5 Gap */}
+      <div style={{ height: 60 }} />
 
-      {/* 3. Featured Heritage Section */}
+      {/* 3. Featured Heritage Section (Cookie Collection) */}
       <section className="featured-heritage-section">
-        <Title level={2} className="header-title">
-          {t('home.heritage.title')}
-        </Title>
-        <Row gutter={[24, 24]} justify="center">
-          {sites?.slice(0, 4).map((site) => (
-            <Col xs={24} sm={12} md={6} key={site.id}>
-              <FeatureCard data={site} variant="portrait" cardType={ITEM_TYPES.HERITAGE} />
-            </Col>
-          ))}
-        </Row>
-      </section>
-
-      {/* 4. Featured Artifacts Section */}
-      <section className="featured-artifacts-section">
-        <div className="section-content">
+        <div className="section-container">
           <Title level={2} className="header-title">
-            {t('home.artifacts.title')}
+            Bộ sưu tập Bánh Di sản
           </Title>
           <Paragraph className="section-subtitle">
-            {t('home.artifacts.subtitle')}
+            Mỗi chiếc bánh là một tác phẩm nghệ thuật, mang tâm hồn và câu chuyện của mảnh đất Thăng Long.
           </Paragraph>
+          <Row gutter={[24, 24]} justify="center">
+            {sites?.slice(0, 4).map((site, index) => {
+              const realImages = [
+                COOKIE_ONE_PILLAR,
+                COOKIE_KHUE_VAN_CAC,
+                MISSION_COOKIE,
+                HERO_COOKIES
+              ];
+              const displaySite = { ...site, image: realImages[index] || site.image };
+              
+              return (
+                <Col xs={24} sm={12} md={6} key={site.id}>
+                  <div className="feature-card-wrapper">
+                    <FeatureCard 
+                      data={displaySite} 
+                      variant="portrait" 
+                      cardType={ITEM_TYPES.HERITAGE} 
+                      onDetailClick={() => handleOpenModal(displaySite)}
+                    />
+                  </div>
+                </Col>
+              );
+            })}
+          </Row>
+        </div>
+      </section>
 
-          <Row gutter={[24, 24]}>
-            {artifacts?.slice(0, 4).map((artifact) => (
-              <Col xs={24} sm={12} md={6} lg={6} xl={6} key={artifact.id}>
-                <FeatureCard data={artifact} variant="portrait" cardType={ITEM_TYPES.ARTIFACT} />
+      {/* 3.1 DIY Icing Kit Section */}
+      <section className="product-feature-section diy-kit">
+        <div className="product-feature-container">
+          <div className="feature-text-col">
+            <span className="sub-header">Sáng tạo cùng Di sản</span>
+            <Title level={2} className="header-title">Bộ Kit DIY Icing - Tự tay vẽ nên Ký ức</Title>
+            <Paragraph className="feature-desc">
+              Trở thành "nghệ nhân" tí hon khi tự tay trang trí những chiếc bánh quy danh lam thắng cảnh với bộ màu Icing rực rỡ. Một trải nghiệm văn hóa thú vị dành cho cả gia đình.
+            </Paragraph>
+            <Button className="action-btn" onClick={() => window.open("https://coolvietnam.myharavan.com", "_blank")}>
+              KHÁM PHÁ BỘ KIT
+            </Button>
+          </div>
+          <div className="feature-image-col">
+            <Image src={DIY_KIT_REAL} alt="DIY Icing Kit" className="feature-img" />
+          </div>
+        </div>
+      </section>
+
+      {/* 3.2 Signature Gift Collection (Grid Style) */}
+      <section className="featured-heritage-section gift-sets">
+        <div className="section-container">
+          <span className="sub-header">Tinh Hoa Quà Việt</span>
+          <Title level={2} className="header-title">Bộ sưu tập Quà tặng Tinh hoa</Title>
+          <Paragraph className="section-subtitle">
+            Sự kết hợp hoàn hảo giữa hương vị truyền thống và thiết kế bao bì nghệ thuật, sang trọng.
+          </Paragraph>
+          
+          <Row gutter={[24, 24]} justify="center">
+            {[
+              { id: 'g1', name: "Set Quà Hà Nội Hoài Niệm", price: "450.000 đ", desc: "Bộ 6 bánh di sản trong hộp thiếc phong cách Vintage", img: COOKIE_GIFT_BOXES },
+              { id: 'g2', name: "Set Quà Ký ức Thăng Long", price: "850.000 đ", desc: "Hộp lụa cao cấp kèm bộ trà sen Tây Hồ thượng hạng", img: HERO_COOKIES },
+              { id: 'g3', name: "Hộp Bánh Di Sản (Size L)", price: "320.000 đ", desc: "Tuyển tập 12 mẫu bánh thắng cảnh Hà Nội", img: MISSION_COOKIE },
+              { id: 'g4', name: "Set Quà Tết Đoàn Viên", price: "1.250.000 đ", desc: "Phiên bản giới hạn với khay sơn mài khảm trai", img: CORP_LACQUER_LUXURY },
+            ].map(item => (
+              <Col xs={24} sm={12} md={6} key={item.id}>
+                <div className="feature-card-wrapper">
+                  <FeatureCard 
+                    data={{
+                      id: item.id,
+                      name: item.name,
+                      image: item.img,
+                      price: item.price,
+                      desc: item.desc,
+                      type: 'gift'
+                    }} 
+                    variant="portrait" 
+                    cardType={ITEM_TYPES.HERITAGE} 
+                    onDetailClick={() => handleOpenModal({
+                      id: item.id,
+                      name: item.name,
+                      image: item.img,
+                      price: item.price,
+                      desc: item.desc,
+                      type: 'gift'
+                    })}
+                  />
+                </div>
               </Col>
             ))}
           </Row>
         </div>
-        <div className="artifacts-bg-container">
-          <img
-            src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355964/sen_web/static/public/images/hoatiettrongdong.png"
-            alt=""
-            className={`artifacts-drum-img ${isShaking ? "shaking" : ""}`}
-          />
+      </section>
+
+      {/* 3.3 Corporate Gifts Section (Grid Style) */}
+      <section className="corporate-gifts-section">
+        <div className="section-container">
+          <div className="section-header">
+            <span className="sub-header">Giải pháp Quà tặng Văn hóa</span>
+            <Title level={2} className="header-title">Quà tặng Doanh nghiệp - Gửi gắm Tinh hoa</Title>
+            <Paragraph className="section-subtitle">
+              Giải pháp quà tặng ngoại giao và đối tác đẳng cấp, mang đậm dấu ấn văn hóa Hà Nội.
+            </Paragraph>
+          </div>
+          
+          <Row gutter={[32, 32]} className="corporate-grid">
+            {[
+              { id: 1, name: "Tinh Hoa Thăng Long", desc: "Hộp nhung đỏ cao cấp & Bánh Trống Đồng", img: CORP_RED_VELVET },
+              { id: 2, name: "Hương Sen Hà Thành", desc: "Lụa tơ tằm & Bánh vị Trà Sen", img: CORP_SILK_CREAM },
+              { id: 3, name: "Ký ức Phố Cổ", desc: "Hộp giấy Kraft nghệ thuật & Landmark", img: CORP_KRAFT_VINTAGE },
+              { id: 4, name: "Quà tặng Ngoại Giao", desc: "Sơn mài khảm trai & Bộ Trà Thượng Hạng", img: CORP_LACQUER_LUXURY },
+            ].map(pkg => (
+              <Col xs={24} sm={12} lg={6} key={pkg.id}>
+                <div className="corp-package-card">
+                  <div className="card-image" onClick={() => handleOpenModal({ ...pkg, image: pkg.img, price: "Liên hệ" })}>
+                    <Image src={pkg.img} alt={pkg.name} preview={false} />
+                  </div>
+                  <div className="card-info">
+                    <h3>{pkg.name}</h3>
+                    <p>{pkg.desc}</p>
+                  </div>
+                </div>
+              </Col>
+            ))}
+          </Row>
+
+          <div style={{ textAlign: 'center', marginTop: 60 }}>
+            <Button className="action-btn" size="large" onClick={() => window.open("https://coolvietnam.myharavan.com", "_blank")}>
+              LIÊN HỆ TƯ VẤN QUÀ TẶNG
+            </Button>
+          </div>
         </div>
       </section>
 
-      {/* 5. Game Integration Section */}
+
+      {/* 5. Experience Section (Game as Storytelling) */}
       <section className="game-section">
-        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 80px" }}>
+        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 60px" }}>
           <div className="section-header" style={{ textAlign: "center", marginBottom: 60 }}>
             <Title level={2} className="header-title">
-              <Trans
-                i18nKey="home.gamification.title"
-                components={{
-                  1: <span style={{ color: "var(--primary-color)" }}>Gamification</span>
-                }}
-              >
-                Trải nghiệm <span style={{ color: "var(--primary-color)" }}>Gamification</span>
-              </Trans>
+              Trải nghiệm <span style={{ color: "var(--primary-color)" }}>Câu chuyện Di sản</span>
             </Title>
-            <Paragraph
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: 18,
-                color: "var(--text-color-secondary)",
-                maxWidth: 800,
-                margin: "0 auto",
-                fontStyle: "italic",
-              }}
-            >
-              {t('home.gamification.subtitle')}
+            <Paragraph className="section-subtitle">
+              Mỗi chiếc bánh không chỉ là hương vị, mà là một hành trình tương tác ngược dòng thời gian.
             </Paragraph>
           </div>
 
           <Row gutter={[48, 0]} align="stretch" className="game-container">
             <Col xs={24} lg={14}>
               <div className="game-image-wrapper">
-                <img src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355929/sen_web/static/public/images/MapGame.jpg" alt="Game World" />
+                <Image src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355929/sen_web/static/public/images/MapGame.jpg" alt="Interactive Journey" />
                 <div className="image-overlay-glow" />
               </div>
             </Col>
@@ -256,16 +422,16 @@ const Home: React.FC = () => {
             <Col xs={24} lg={10}>
               <div className="game-info-card">
                 <div className="card-icon-header">
-                  <img src={headerLogo} alt="Sen Logo" style={{ height: 48, marginBottom: 20 }} />
+                  {/* <img src={headerLogo} alt="Sen Logo" style={{ height: 48, marginBottom: 20 }} /> */}
                 </div>
-                <h3 className="card-title">{t('home.gamification.cardTitle')}</h3>
+                <h3 className="card-title">Hành trình Bánh Quy Danh Lam</h3>
 
                 <div className="card-description-box">
                   <Paragraph className="card-desc">
-                    {t('home.gamification.cardDesc1')}
+                    Sử dụng công nghệ tương tác để khám phá kiến trúc Khuê Văn Các, Tháp Rùa hay Chùa Một Cột ngay trên tay bạn.
                   </Paragraph>
                   <Paragraph className="card-desc">
-                    {t('home.gamification.cardDesc2')}
+                    Quét mã QR trên hộp bánh để mở ra những chương hồi lịch sử sống động và tham gia vào những thử thách văn hóa thú vị.
                   </Paragraph>
                 </div>
 
@@ -273,9 +439,9 @@ const Home: React.FC = () => {
                   className="experience-btn"
                   size="large"
                   icon={<ArrowRightOutlined />}
-                  onClick={() => navigate("/game")}
+                  onClick={() => navigate("/game/chapters")}
                 >
-                  {t('home.gamification.startBtn')}
+                  BẮT ĐẦU HÀNH TRÌNH
                 </Button>
               </div>
             </Col>
@@ -286,23 +452,23 @@ const Home: React.FC = () => {
       {/* 5. Bottom CTA Layout */}
       <section className="bottom-cta-section">
         <img src="https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355964/sen_web/static/public/images/hoatiettrongdong.png" alt="drum" className={`bg-drum-bottom ${isShaking ? "shaking" : ""}`} />
-        <div className="bg-circle-images">
-          {/* Using dummy images or reusing specific heritage/artifact images for the circle collage */}
-          {sites?.[0] && (
-            <div className="circle-img-wrapper side">
-              <img src={"https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355894/sen_web/static/public/images/Ellipse_3.png"} alt="Deco" />
-            </div>
-          )}
-          {sites?.[1] && (
-            <div className="circle-img-wrapper center">
-              <img src={"https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355899/sen_web/static/public/images/Ellipse_4.png"} alt="Deco Main" />
-            </div>
-          )}
-          {sites?.[2] && (
-            <div className="circle-img-wrapper side">
-              <img src={"https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355906/sen_web/static/public/images/Ellipse_5.png"} alt="Deco" />
-            </div>
-          )}
+        <div className="section-container">
+          <div className="bg-circle-images">
+            {/* Using dummy images or reusing specific heritage/artifact images for the circle collage */}
+            {sites?.[0] && (
+              <>
+                <div className="circle-img-wrapper side">
+                  <Image src={COOKIE_GIFT_BOXES} alt="Gift Box" />
+                </div>
+                <div className="circle-img-wrapper center">
+                  <Image src={HERO_COOKIES} alt="Heritage Cookie" />
+                </div>
+                <div className="circle-img-wrapper side">
+                  <Image src={MISSION_COOKIE} alt="One Pillar Cookie" />
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="cta-content">

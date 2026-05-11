@@ -6,394 +6,201 @@
   .game-page-background();
   overflow-x: hidden;
 
-  // General Typography
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-serif); // Use a serif font for headings if available, or fallback
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
   }
 
-  // Section specific
   section {
     position: relative;
     width: 100%;
   }
 
-  .header-title {
-    color: var(--primary-color) !important;
-  }
-
-  // Hero Section
+  // 1. Hero Section
   .hero-section {
     position: relative;
-    width: 100%;
-    // min-height: 800px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    padding: 200px 20px 180px;
-    background: url("https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355946/sen_web/static/public/images/Zero_home.jpg") no-repeat bottom center;
-    background-size: cover;
-    margin-bottom: 0;
+    width: 100vw;
+    height: 100vh !important;
+    overflow: hidden;
+    
+    .bg-base {
+      // Ensure the hero cookies image is used and covers perfectly
+      content: url("../../assets/images/products/hero_cookies.png");
+      object-fit: cover;
+      width: 100vw;
+      height: 100vh;
+      transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+    }
 
+    &:hover {
+      .bg-base {
+        transform: scale(1.05); // Subtle zoom on hover
+      }
+      .bg-content::before {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.4) 100%);
+      }
+    }
+
+    .bg-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px; // Removed vertical padding to let flex handle centering
+      height: 100vh;
+
+      // Overlay for contrast
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%);
+        z-index: -1;
+        transition: background 0.5s ease;
+      }
+    }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
 
       .brand-title {
-        img {
-          height: 240px;
-          object-fit: cover;
+        .brand-text-hero {
+          font-family: var(--font-serif);
+          font-size: 140px;
+          font-weight: 900;
+          color: #ffd700;
+          margin-bottom: 24px;
+          text-transform: uppercase;
+          letter-spacing: 16px;
+          line-height: 1;
+          
+          // Enhanced 3D/Glow text effect
+          text-shadow: 
+            0 5px 15px rgba(0, 0, 0, 0.8),
+            0 10px 30px rgba(0, 0, 0, 0.4),
+            0 0 20px rgba(255, 215, 0, 0.2);
+          
+          @media (max-width: 768px) {
+            font-size: 72px;
+            letter-spacing: 8px;
+          }
         }
       }
 
       .hero-subtitle {
         font-family: var(--font-serif);
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 600;
-        margin-bottom: 48px;
-        color: #e1ac66;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        margin-bottom: 56px;
+        color: #fff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        background: rgba(0, 0, 0, 0.3); // Subtle background for the text cluster
+        padding: 12px 40px;
+        display: inline-block;
+        border-radius: 4px;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        letter-spacing: 1px;
+
+        @media (max-width: 768px) {
+          font-size: 18px;
+          padding: 8px 20px;
+        }
       }
 
       .cta-button {
         .game-btn-primary();
-        background: #c4efa1;
-        color: #2d5a27;
-        border-color: #2d5a27;
-        box-shadow: 0 4px 0 #2d5a27;
-        width: 240px;
-        margin-top: 20px;
+        background: @seal-red;
+        color: #fff;
+        border-color: @seal-border;
+        box-shadow: 0 6px 0 darken(@seal-red, 15%);
+        width: 280px;
+        height: 60px;
+        font-size: 18px;
+        margin-top: 40px;
+        font-weight: 700;
+        letter-spacing: 2px;
 
         &:hover {
-          background: #d4f5ba;
-          color: #2d5a27 !important;
-          border-color: #2d5a27;
-          box-shadow: 0 2px 0 #2d5a27;
+          background: @gold-color;
+          color: @seal-red !important;
+          border-color: @gold-border;
+          box-shadow: 0 3px 0 darken(@gold-border, 15%);
+          transform: translateY(2px);
         }
       }
     }
 
-    // Lotus decorations at bottom
     .hero-decor-bottom {
       position: absolute;
       bottom: -2px;
       left: 0;
       width: 100%;
       z-index: 3;
-
-      img {
-        width: 100%;
-        height: auto;
-      }
+      img { width: 100%; height: auto; }
     }
   }
 
-  // Mission Section (Sứ mệnh của Sen)
-  .mission-section {
-    padding: 120px 0; // Slightly tighter padding for better flow
-    background: transparent;
-    z-index: 10;
-
-    // Fading border at the bottom
-    &::after {
-      content: "";
-      position: absolute;
-      // bottom: -36px;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 36px;
-      background: linear-gradient(to bottom, #e232325e, rgba(255, 250, 226, 0));
-      z-index: 10;
-    }
-
-
-    // Decorative spinning drum background
-    .bg-drum {
-      position: absolute;
-      top: -100px;
-      left: -200px;
-      width: 600px;
-      height: 600px;
-      opacity: 0.1;
-      animation: spin 60s linear infinite;
-      z-index: -1;
-
-      @media (max-width: 1024px) {
-        width: 400px;
-        height: 400px;
-        left: -100px;
-      }
-    }
-
-    .mission-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      gap: 80px;
-      align-items: center;
-
-      @media (max-width: 992px) {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .mission-image-col {
-        flex: 1.1;
-        position: relative;
-        padding-bottom: 24px;
-
-        &::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 3px;
-          background: @seal-red;
-        }
-
-        .mission-main-img {
-          width: 100%;
-          border-radius: 8px;
-          border: 1.5px solid @gold-border;
-          box-shadow: 8px 8px 0 rgba(141, 110, 99, 0.05);
-        }
-      }
-
-      .mission-text-col {
-        flex: 0.9;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-
-        .sub-header {
-          color: fade(@text-color-primary, 50%);
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 3px;
-          margin-bottom: 12px;
-          display: block;
-          font-family: @font-serif;
-          font-size: 13px;
-        }
-
-        h2 {
-          .game-title-style();
-          font-size: 56px !important;
-          text-align: left;
-          margin-bottom: 32px;
-          line-height: 1.1;
-
-          @media (max-width: 768px) {
-            font-size: 36px !important;
-          }
-        }
-
-        .mission-desc {
-          font-size: 16px;
-          line-height: 1.8;
-          color: fade(@text-color-primary, 80%);
-          margin-bottom: 24px; // Spacing between split paragraphs
-          font-family: @font-serif;
-          max-width: 520px;
-
-          &:last-of-type {
-            margin-bottom: 40px; // Spacing before the buttons
-          }
-        }
-
-        .mission-actions {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 16px;
-          max-width: 480px;
-
-          .action-btn {
-            .game-btn-primary();
-            padding: 0 20px;
-            font-size: 13px;
-            height: 48px;
-            width: 100%;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-
-            &.green-btn {
-              background: #2d5a27;
-              border-color: darken(#2d5a27, 10%);
-              box-shadow: 0 4px 0 darken(#2d5a27, 10%);
-              color: #fff;
-
-              &:hover {
-                background: lighten(#2d5a27, 5%);
-                color: #fff !important;
-              }
-            }
-
-            &.light-green-btn {
-              background: #c4efa1;
-              color: #2d5a27;
-              border-color: #2d5a27;
-              box-shadow: 0 4px 0 #2d5a27;
-
-              &:hover {
-                background: #d4f5ba;
-                color: #2d5a27 !important;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
-  .mission-bg-container {
-    position: absolute;
-    top: 0;
-    left: 0;
+  // Common Heritage Section Patterns (Full Width)
+  .mission-section, .featured-heritage-section, .product-feature-section, .corporate-gifts-section {
     width: 100%;
-    height: 160%;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden; // Prevent scrollbars if image spins out
-  }
+    background-image: radial-gradient(#d4a574 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    background-color: #fdfaf5; // Warm paper background
 
-  .mission-drum-img {
-    position: absolute;
-    top: -10%;
-    left: -20%; // Adjust to position it similarly to before
-    width: 100%; // Large size
-    max-width: 1000px; // Constraint
-    opacity: 0.6;
-    transition: transform 1s ease-out;
-    transform-origin: center center; // Spin around its own center
-
-    &.shaking {
-      animation: wobble 4s ease-in-out infinite;
-    }
-  }
-
-  @keyframes wobble {
-    0% {
-      transform: rotate(0deg);
-    }
-
-    25% {
-      transform: rotate(3deg);
-    }
-
-    // Slightly more visible rotation
-    50% {
-      transform: rotate(0deg);
-    }
-
-    75% {
-      transform: rotate(-3deg);
-    }
-
-    100% {
-      transform: rotate(0deg);
-    }
-  }
-
-  // Featured Heritage Overlay Section
-  .featured-heritage-section {
-    padding: 80px 0;
-    text-align: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 5;
-
-    h2 {
-      .game-title-style();
-      font-size: 48px !important;
-      text-align: center;
-      margin-bottom: 48px;
-      position: relative;
-      display: inline-block;
-
-      &::after {
-        content: "";
-        display: block;
-        width: 100%;
-        height: 3px;
-        background: var(--primary-color);
-        margin: 16px auto 0;
-      }
-    }
-
-    .heritage-card {
-      border: none;
-      background: transparent;
-
-      .ant-card-cover {
-        border-radius: 16px;
-        overflow: hidden;
-        border: 2px solid @gold-border;
-
-        img {
-          height: 300px;
-          object-fit: cover;
-          transition: transform 0.5s ease;
-        }
-      }
+    .action-btn {
+      .game-btn-primary();
+      background: @seal-red;
+      color: #fff;
+      border: 1px solid @seal-border;
+      padding: 16px 48px;
+      height: auto;
+      font-size: 16px;
+      font-family: @font-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      transition: all 0.4s ease;
 
       &:hover {
-        .ant-card-cover img {
-          transform: scale(1.1);
-        }
-      }
-
-      .ant-card-body {
-        padding: 16px 0 0;
-        text-align: center;
-      }
-
-      .heritage-name {
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--text-color-primary);
-        margin-top: 12px;
+        background: @gold-color;
+        color: @seal-red !important;
+        border-color: @gold-border;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
       }
     }
   }
 
-  // Featured Artifacts Section (Drum Background)
-  .featured-artifacts-section {
-    padding: 100px 0;
+  // 2. Mission Section
+  .mission-section {
+    padding: 120px 0;
     position: relative;
-    z-index: 1;
+    overflow: hidden;
+    background-color: #f8f1e7;
 
-    .artifacts-bg-container {
+    .mission-bg-container {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      z-index: 0;
+      height: 160%;
+      z-index: -1;
       pointer-events: none;
-      overflow: visible; // Allow overlapping upwards
+      overflow: hidden;
     }
 
-    .artifacts-drum-img {
+    .mission-drum-img {
       position: absolute;
-      top: -250px; // Strong overlap to previous section
-      right: -100px; // Position on right
-      left: auto;
-      width: 800px;
-      opacity: 0.5; // Increased visibility
+      top: -10%;
+      left: -20%;
+      width: 100%;
+      max-width: 1000px;
+      opacity: 0.15; // Subtle background
       transition: transform 1s ease-out;
       transform-origin: center center;
 
@@ -402,222 +209,455 @@
       }
     }
 
-    .section-content {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
+    .mission-container {
+      max-width: 1400px;
       margin: 0 auto;
-      text-align: center;
+      display: flex;
+      gap: 100px;
+      align-items: center;
+      padding: 0 60px;
 
-      h2 {
-        .game-title-style();
-        font-size: 48px !important;
+      @media (max-width: 992px) {
+        flex-direction: column;
+        gap: 60px;
         text-align: center;
-        margin-bottom: 16px;
       }
 
-      .section-subtitle {
-        max-width: 600px;
-        margin: 0 auto 60px;
-        color: var(--text-color-secondary);
-        font-size: 16px;
-        font-family: var(--font-serif);
-      }
+      .mission-image-col {
+        flex: 1;
+        position: relative;
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          transform: translate(-15px, -15px);
+          border: 1px solid @gold-border;
+          z-index: 0;
+        }
+        .mission-main-img {
+          width: 100%;
+          display: block;
+          position: relative;
+          z-index: 1;
+          box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.1);
+          border: 4px solid #fff;
+          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          cursor: zoom-in;
 
-      .artifact-card {
-        background: transparent;
-        border: none;
-
-        .artifact-img-wrapper {
-          border-radius: 8px;
-          overflow: hidden;
-          margin-bottom: 16px;
-          border: 2px solid @gold-border;
-          box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
-          aspect-ratio: 1;
-
-          img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+          &:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(139, 29, 29, 0.15);
+            border-color: @gold-border;
           }
+        }
+      }
+
+      .mission-text-col {
+        flex: 1;
+        .sub-header {
+          color: @seal-red;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 4px;
+          margin-bottom: 16px;
+          display: block;
+          font-family: @font-serif;
+          font-size: 14px;
+        }
+        h2.header-title {
+          font-family: @font-serif;
+          font-size: 48px !important;
+          color: @text-color-primary;
+          margin-bottom: 40px;
+          line-height: 1.2;
+          font-weight: 800;
+        }
+        .mission-desc {
+          font-size: 20px;
+          line-height: 1.6;
+          color: #5d4037;
+          margin-bottom: 24px;
+          font-family: @font-serif;
+          font-style: italic;
         }
       }
     }
   }
 
-  // CTA / Footer Pre-section
-  // ==========================================
-  // Game Integration Section
-  // ==========================================
+  // 3. Featured Heritage
+  .featured-heritage-section {
+    padding: 120px 0;
+    text-align: center;
+    background-color: #fdfaf5;
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    h2.header-title {
+      .game-title-style();
+      font-size: 48px !important;
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      font-family: @font-serif;
+      font-size: 20px;
+      color: @text-color-secondary;
+      margin-bottom: 60px;
+      font-style: italic;
+    }
+  }
+
+  // Product Feature Sections (DIY & Corporate)
+  .product-feature-section {
+    padding: 120px 0;
+    position: relative;
+    background-color: #f8f1e7;
+    
+    .product-feature-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 120px;
+      align-items: center;
+      padding: 0 60px;
+
+      &.alternate {
+        flex-direction: row-reverse;
+      }
+
+      .feature-image-col {
+        flex: 1.2;
+        position: relative;
+        &::before {
+          content: "";
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          transform: translate(15px, 15px);
+          border: 1px solid @gold-border;
+          z-index: 0;
+        }
+        .feature-img {
+          width: 100%;
+          border-radius: 4px;
+          box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.1);
+          position: relative;
+          z-index: 1;
+          border: 4px solid #fff;
+          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          cursor: zoom-in;
+
+          &:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 30px 60px rgba(139, 29, 29, 0.15);
+            border-color: @gold-border;
+          }
+        }
+      }
+
+      .feature-text-col {
+        flex: 1;
+        .sub-header {
+          color: @seal-red;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 3px;
+          margin-bottom: 12px;
+          display: block;
+          font-family: @font-serif;
+          font-size: 14px;
+        }
+        h2.header-title {
+          font-family: @font-serif;
+          font-size: 48px !important;
+          color: @text-color-primary;
+          margin-bottom: 32px;
+          line-height: 1.2;
+          font-weight: 800;
+        }
+        .feature-desc {
+          font-size: 20px;
+          line-height: 1.6;
+          color: #5d4037;
+          margin-bottom: 40px;
+          font-family: @font-serif;
+          font-style: italic;
+        }
+      }
+    }
+  }
+
+  // 3.2 Corporate Gifts Section (Grid Style)
+  .corporate-gifts-section {
+    padding: 120px 0;
+    background-color: #fdfaf5;
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+      .sub-header {
+        color: @seal-red;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+        display: block;
+        font-family: @font-serif;
+      }
+      h2.header-title {
+        .game-title-style();
+        font-size: 48px !important;
+        margin-bottom: 24px;
+      }
+      .header-desc {
+        font-size: 20px;
+        color: @text-color-secondary;
+        font-family: @font-serif;
+        font-style: italic;
+      }
+    }
+
+    .corporate-grid {
+      .corp-package-card {
+        background: #fff;
+        border: 1px solid rgba(197, 160, 101, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        height: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+
+        .card-image {
+          height: 280px;
+          overflow: hidden;
+          cursor: zoom-in; // Signal clickable
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+        }
+
+        .card-info {
+          padding: 24px;
+          text-align: center;
+          h3 {
+            font-family: @font-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: @text-color-primary;
+          }
+          p {
+            font-size: 14px;
+            color: @text-color-secondary;
+            line-height: 1.5;
+            margin: 0;
+          }
+        }
+
+        &:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+          border-color: @gold-border;
+          .card-image img { transform: scale(1.1); }
+        }
+      }
+    }
+
+    .contact-btn {
+      .game-btn-primary();
+      background: @seal-red;
+      color: #fff;
+      border: 1px solid @seal-border;
+      padding: 16px 48px;
+      height: auto;
+      font-size: 16px;
+      &:hover {
+        background: @gold-color;
+        color: @seal-red !important;
+        border-color: @gold-border;
+      }
+    }
+  }
+
+  // 4. Game Section
   .game-section {
     padding: 100px 20px;
-    background: transparent; // Synchronized with global page background
-    position: relative;
-
     .header-title {
       .game-title-style();
-      font-size: 56px !important;
+      font-size: 48px !important;
       text-align: center;
       margin-bottom: 20px;
-      line-height: 1.25;
     }
 
-    .game-container {
-      position: relative;
+    .section-subtitle {
+      font-family: @font-serif;
+      font-size: 20px;
+      color: @text-color-secondary;
+      max-width: 800px;
+      margin: 0 auto 60px;
+      font-style: italic;
+      text-align: center;
     }
-
     .game-image-wrapper {
       position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(197, 160, 101, 0.3);
-
+      border: 4px solid #fff;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: zoom-in;
+      
       img {
         width: 100%;
-        height: 100%;
-        object-fit: contain;
         display: block;
         transition: transform 0.6s ease;
       }
 
+      &:hover {
+        transform: scale(1.02) translateY(-5px);
+        border-color: @gold-border;
+        box-shadow: 0 40px 80px rgba(139, 29, 29, 0.2);
+        
+        img {
+          transform: scale(1.05);
+        }
+      }
+
       .image-overlay-glow {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(45deg, rgba(139, 29, 29, 0.1), transparent);
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(circle at center, transparent 30%, rgba(139,29,29,0.15) 100%);
         pointer-events: none;
       }
 
       &:hover img {
-        transform: scale(1.05);
+        transform: scale(1.02);
       }
     }
 
     .game-info-card {
       .game-card-style();
       padding: 60px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-radius: 8px !important;
       background: @paper-bg !important;
       border: 2px solid @gold-border !important;
-      box-shadow: 15px 15px 0 rgba(197, 160, 101, 0.1) !important;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
 
       .card-title {
         font-size: 32px;
         font-weight: 800;
-        color: @text-color-primary;
         margin-bottom: 32px;
         font-family: @font-serif;
-        line-height: 1.3;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        color: @seal-red;
       }
-
-      .card-description-box {
-        margin-bottom: 40px;
-      }
-
       .card-desc {
         color: @text-color-secondary;
-        margin-bottom: 20px;
-        line-height: 1.8;
-        font-size: 16px;
+        line-height: 1.6;
+        font-size: 20px;
         font-family: @font-serif;
-        text-align: justify;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
+        margin-bottom: 20px;
       }
 
       .experience-btn {
+        margin-top: auto;
         .game-btn-primary();
-        padding: 0 40px;
-        font-size: 15px;
+        background: @seal-red;
+        border-color: @seal-border;
+        color: #fff;
         height: 54px;
-        width: fit-content;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        border-radius: 4px;
-        letter-spacing: 1.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        &:hover {
+          background: @gold-color;
+          color: @seal-red !important;
+          border-color: @gold-border;
+        }
       }
     }
   }
 
-  // ==========================================
-  // CTA Section
-  // ==========================================
+  // 5. Bottom CTA
   .bottom-cta-section {
-    position: relative;
     padding: 100px 0;
     text-align: center;
+    position: relative;
     overflow: hidden;
 
-    // Divider
-    &::before {
-      content: "";
-      display: block;
-      width: 60%;
-      height: 4px;
-      background: var(--primary-color);
-      margin: 0 auto 60px;
-      border-radius: 2px;
+    .bg-drum-bottom {
+      position: absolute;
+      bottom: -160px;
+      left: 50%;
+      margin-left: -500px;
+      width: 1000px;
+      opacity: 0.1;
+      z-index: 0;
+      &.shaking { animation: wobble 4s ease-in-out infinite; }
+    }
+
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
     }
 
     .bg-circle-images {
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      margin-bottom: 40px;
+      margin-bottom: 80px;
       position: relative;
-      height: 460px;
+      height: 520px;
+      z-index: 1;
 
       .circle-img-wrapper {
         border-radius: 50%;
         overflow: hidden;
-        border: 4px solid #fff;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        border: 6px solid #fff;
+        box-shadow: 0 20px 60px rgba(139, 29, 29, 0.15);
         position: relative;
-        transition: transform 0.4s ease;
-        top: 0; // Fix alignment
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #fff;
+        cursor: zoom-in;
 
-        img {
+        .ant-image, img {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          display: block;
         }
 
         &.center {
-          width: 460px;
-          height: 460px;
+          width: 520px;
+          height: 520px;
           z-index: 10;
-          border: 6px solid #fff;
-          margin-bottom: 0;
         }
 
         &.side {
-          width: 260px;
-          height: 260px;
+          width: 320px;
+          height: 320px;
           z-index: 1;
-          filter: brightness(0.95);
-          margin: 0 -60px;
-          margin-bottom: 0;
+          filter: brightness(0.9);
+          margin: 0 -100px;
         }
 
         &:hover {
-          transform: scale(1.05);
+          transform: translateY(-15px) scale(1.05);
           z-index: 11;
           filter: brightness(1);
+          border-color: @gold-border;
         }
       }
     }
@@ -625,64 +665,187 @@
     .cta-content {
       position: relative;
       z-index: 10;
-
       h2 {
         .game-title-style();
         font-size: 56px !important;
-        line-height: 1.1;
         margin-bottom: 24px;
-        position: relative;
       }
-
       .cta-desc {
-        font-size: 18px;
-        color: var(--text-color-secondary);
-        margin-bottom: 32px;
-        font-family: var(--font-serif);
+        font-size: 20px;
+        color: @text-color-secondary;
+        margin-bottom: 40px;
+        font-family: @font-serif;
+        font-style: italic;
       }
-
       .main-cta-btn {
         .game-btn-primary();
-        background: #c4efa1;
-        color: #2d5a27;
-        border-color: #2d5a27;
-        box-shadow: 0 4px 0 #2d5a27;
-        width: 240px;
-
+        background: @seal-red;
+        border-color: @seal-border;
+        color: #fff;
+        width: 280px;
+        height: 60px;
+        font-size: 18px;
         &:hover {
-          background: #d4f5ba;
-          color: #2d5a27 !important;
-          border-color: #2d5a27;
-          box-shadow: 0 2px 0 #2d5a27;
+          background: @gold-color;
+          color: @seal-red !important;
+          border-color: @gold-border;
         }
       }
     }
+  }
+}
 
-    // Drum decoration background
-    .bg-drum-bottom {
-      position: absolute;
-      bottom: -160px;
-      left: 50%;
-      margin-left: -500px;
-      width: 1000px;
-      opacity: 0.3;
-      z-index: 0;
-      transition: transform 1s ease-out;
-      transform-origin: center center;
+// Global Modal Styles
+.heritage-quickview-modal {
+  .ant-modal-content, .ant-modal-body {
+    padding: 0 !important;
+    background-color: @paper-bg;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .quickview-container {
+    padding: 0;
+    
+    .ant-row {
+      margin: 0 !important;
+      align-items: stretch;
+    }
 
-      &.shaking {
-        animation: wobble 4s ease-in-out infinite;
+    .qv-image-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+
+      .ant-image {
+        width: 100%;
+        height: 100%;
+        cursor: zoom-in; // Signal clickable
+
+        img { 
+          width: 100%; 
+          height: 100%; 
+          object-fit: cover; 
+          display: block;
+          transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        &:hover img {
+          transform: scale(1.05);
+        }
+      }
+    }
+    
+    .qv-content {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      background-color: @paper-bg;
+
+      .qv-tag {
+        align-self: flex-start;
+        font-family: @font-serif;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        border-radius: 2px;
+        padding: 4px 12px;
+        margin-bottom: 12px;
+        background: @gold-color;
+        border: none;
+        color: @seal-red;
+        font-size: 11px;
+      }
+
+      .qv-title {
+        font-family: @font-serif;
+        font-size: 32px !important; // Smaller for long names
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: @text-color-primary;
+        line-height: 1.2;
+      }
+
+      .qv-meta {
+        margin-bottom: 20px;
+        color: @text-color-secondary;
+        font-family: @font-serif;
+        font-size: 15px;
+        .anticon { color: @seal-red; }
+      }
+
+      .qv-price {
+        font-family: @font-serif;
+        color: @seal-red;
+        font-weight: 900;
+        font-size: 28px !important;
+        margin-bottom: 24px !important;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(197, 160, 101, 0.2);
+      }
+      .qv-desc {
+        font-family: @font-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+      .qv-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .buy-btn {
+          .game-btn-primary();
+          background: @seal-red;
+          border-color: @seal-border;
+          width: 100%;
+          height: 52px;
+          transition: all 0.3s ease;
+          &:hover {
+            background: @gold-color;
+            border-color: @gold-border;
+            color: @seal-red !important;
+            transform: translateY(-2px);
+          }
+        }
+
+        .detail-btn {
+          .game-btn-primary();
+          background: transparent;
+          border: 1px solid @gold-border;
+          color: @text-color-primary;
+          width: 100%;
+          height: 52px;
+          box-shadow: none;
+          
+          &:hover {
+            background: rgba(197, 160, 101, 0.1);
+            color: @seal-red !important;
+            border-color: @seal-red;
+          }
+        }
       }
     }
   }
 }
 
 @keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+// Global UI Sync: Hide default Ant Image masks for cleaner look
+.ant-image-mask {
+  display: none !important;
 }

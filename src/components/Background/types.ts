@@ -27,4 +27,5 @@ export interface BackgroundProps {
     /** Custom style */
     wrapperStyle?: CSSProperties;
     contentStyle?: CSSProperties;
+    onClick?: () => void;
 }

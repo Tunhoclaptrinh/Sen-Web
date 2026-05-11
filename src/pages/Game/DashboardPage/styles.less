@@ -357,88 +357,189 @@
     }
   }
 
-  .shortcut-card {
-    .game-card-style();
-    text-align: center;
-    padding: 16px;
-    cursor: pointer;
-    height: 180px; // Enforce equal height
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    .hover-lift-shadow();
-
-    .shortcut-title {
-      margin-top: 12px;
-      font-family: @font-serif;
-      font-weight: 700;
-      color: @seal-red;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-    }
-  }
-
-  .promo-card {
-    .game-card-style();
-    height: 180px; // Enforce equal height
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    // margin-top: 24px; // Removed as layout handles spacing now
-    background: radial-gradient(circle at center, @seal-red-light, @seal-red) !important;
-    border: 2px solid @gold-border !important;
+  .dashboard-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px;
     position: relative;
-    overflow: hidden;
+    z-index: 1;
 
-    &::after {
-      content: '';
-      position: absolute;
-      top: -30%;
-      right: -20%;
-      width: 150px;
-      height: 150px;
-      background: radial-gradient(circle, rgba(255, 215, 0, 0.25), transparent 70%);
-      pointer-events: none;
+    .welcome-section {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInDown 0.8s ease-out;
+
+      .welcome-title {
+        font-family: @font-serif;
+        font-size: 42px;
+        color: @text-color-primary;
+        margin-bottom: 12px;
+
+        .highlight {
+          color: @seal-red;
+          position: relative;
+          display: inline-block;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: fade(@gold-color, 30%);
+            z-index: -1;
+          }
+        }
+      }
+
+      .welcome-subtitle {
+        font-family: @font-serif;
+        font-size: 18px;
+        color: @text-color-secondary;
+        max-width: 600px;
+        margin: 0 auto;
+      }
     }
 
-    .ant-statistic-title,
-    .ant-typography {
-      color: @gold-color !important;
-      font-family: @font-serif;
+    .hero-actions-row {
+      perspective: 1000px;
     }
 
-    h4.ant-typography {
-      font-size: 1.4rem;
-      text-transform: uppercase;
-      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
-      margin-bottom: 8px !important;
-      letter-spacing: 0.5px;
-    }
+    .premium-action-card {
+      height: 520px;
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      background: @paper-bg;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
 
-    .promo-btn {
-      margin-top: 10px;
-      background: linear-gradient(180deg, #fff1b8, @gold-color) !important;
-      color: #5d4037 !important;
-      border: 1px solid #fff !important;
-      font-weight: 700;
-      font-family: @font-sans;
-      height: 38px;
-      padding: 0 24px;
-      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      &.journey-card {
+        .card-image-bg {
+          background-image: url('https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355929/sen_web/static/public/images/MapGame.jpg');
+        }
+      }
+
+      &.scan-card {
+        .card-image-bg {
+          background-image: url('https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355931/sen_web/static/public/images/MapGameDetail.jpg');
+        }
+      }
+
+      .card-image-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.8s ease;
+        z-index: 0;
+      }
+
+      .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.05) 40%, @paper-bg 90%);
+        z-index: 1;
+      }
+
+      .card-main-content {
+        position: relative;
+        z-index: 2;
+        padding: 48px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+
+        .icon-wrapper {
+          width: 80px;
+          height: 80px;
+          background: @paper-bg;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 40px;
+          color: @seal-red;
+          margin-bottom: 24px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+          border: 1px solid @gold-border;
+          transition: all 0.4s ease;
+        }
+
+        h3.ant-typography {
+          font-family: @font-serif;
+          font-size: 32px;
+          color: @text-color-primary;
+          margin-bottom: 16px;
+          font-weight: 700;
+        }
+
+        p.ant-typography {
+          font-family: @font-serif;
+          font-size: 16px;
+          color: @text-color-secondary;
+          margin-bottom: 32px;
+          line-height: 1.6;
+        }
+
+        .action-btn {
+          width: 100%;
+          height: 56px;
+          border-radius: 12px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          background: @seal-red;
+          border-color: @seal-border;
+
+          &.scan-btn {
+            background: #13c2c2;
+            border-color: #08979c;
+          }
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 29, 29, 0.2);
+          }
+        }
+      }
 
       &:hover {
-        background: linear-gradient(180deg, #fff, #ffe58f) !important;
-        color: @seal-red !important;
-        transform: translateY(-2px) scale(1.05);
-        box-shadow: 0 6px 16px rgba(255, 215, 0, 0.6);
-      }
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
 
-      &:active {
-        transform: translateY(1px) scale(0.98);
+        .card-image-bg {
+          transform: scale(1.1);
+        }
+
+        .icon-wrapper {
+          transform: scale(1.1) rotate(10deg);
+          border-color: @seal-red;
+          color: @seal-red;
+        }
       }
     }
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  
   }
 }

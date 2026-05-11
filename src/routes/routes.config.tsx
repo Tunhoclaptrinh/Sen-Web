@@ -15,6 +15,7 @@ import HeritageSiteManagement from "@/pages/Admin/HeritageSiteManagement";
 
 // Lazy load pages
 const Home = lazy(() => import("@/pages/Home"));
+const Products = lazy(() => import("@/pages/Products"));
 const Login = lazy(() => import("@/pages/Auth"));
 
 // Public Browse Pages (User Friendly)
@@ -137,6 +138,10 @@ const routes: RouteObject[] = [
       {
         index: true,
         element: <Home />,
+      },
+      {
+        path: "products",
+        element: <Products />,
       },
       {
         path: "heritage-sites",

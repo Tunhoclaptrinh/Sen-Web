@@ -110,9 +110,35 @@ const questSlice = createSlice({
                 state.activeLoading = true;
                 state.error = null;
             })
-            .addCase(fetchActiveQuests.fulfilled, (state, action) => {
+            .addCase(fetchActiveQuests.fulfilled, (state, _action) => {
                 state.activeLoading = false;
-                state.activeQuests = action.payload;
+                // Mock quests for renovation
+                state.activeQuests = [
+                    {
+                        id: 1,
+                        title: "Tìm kiếm biểu tượng Di sản",
+                        description: "Quét 3 mã QR tại showroom để nhận bộ sưu tập hình dán đặc biệt.",
+                        rewards: { experience: 500, coins: 100, petals: 20 },
+                        requirements: [{ type: "scan_qr", target: 3 }],
+                        progress: { currentValue: 1, status: "in_progress" }
+                    },
+                    {
+                        id: 2,
+                        title: "Người kể chuyện văn hóa",
+                        description: "Đọc 5 bài viết về hương vị và ký ức Hà Nội.",
+                        rewards: { experience: 300, coins: 50, petals: 10 },
+                        requirements: [{ type: "read_article", target: 5 }],
+                        progress: { currentValue: 3, status: "in_progress" }
+                    },
+                    {
+                        id: 3,
+                        title: "Sưu tầm trọn bộ Bánh Quy",
+                        description: "Khám phá chi tiết tất cả 4 mẫu bánh quy danh lam thắng cảnh.",
+                        rewards: { experience: 1000, coins: 500, petals: 50 },
+                        requirements: [{ type: "view_artifact", target: 4 }],
+                        progress: { currentValue: 4, status: "completed" }
+                    }
+                ] as any;
             })
             .addCase(fetchActiveQuests.rejected, (state, action) => {
                 state.activeLoading = false;

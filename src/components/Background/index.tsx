@@ -36,9 +36,14 @@ const Background: React.FC<BackgroundProps> = ({
 
   wrapperStyle,
   contentStyle,
+  onClick,
 }) => {
   return (
-    <div className={"bg-wrapper" + (className ? " " + className : "")} style={wrapperStyle}>
+    <div 
+      className={"bg-wrapper" + (className ? " " + className : "")} 
+      style={wrapperStyle}
+      onClick={onClick}
+    >
       {/* Base Background */}
       {showBase && (
         <img

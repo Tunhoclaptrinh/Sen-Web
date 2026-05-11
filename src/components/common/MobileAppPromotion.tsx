@@ -21,7 +21,7 @@ const MobileAppPromotion: React.FC = () => {
       if (!hasSeenPoster) {
         // First time mobile visit: redirect to poster
         localStorage.setItem(MOBILE_REDIRECT_KEY, "true");
-        navigate("/poster");
+        navigate("/poster-4x5");
         return;
       }
 

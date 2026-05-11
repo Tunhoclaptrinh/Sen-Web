@@ -86,6 +86,7 @@ const Header: React.FC = () => {
     if (location.pathname.startsWith('/artifacts')) return 'artifacts';
     if (location.pathname.startsWith('/history')) return 'history';
     if (location.pathname.startsWith('/exhibitions')) return 'exhibitions';
+    if (location.pathname.startsWith('/products')) return 'products';
     if (location.pathname.startsWith('/game')) return 'game';
     if (location.pathname.startsWith('/map')) return 'map';
     if (location.pathname.startsWith('/support')) return 'support';
@@ -127,50 +128,27 @@ const Header: React.FC = () => {
       label: <Link to="/">{t('nav.home')}</Link>,
     },
     {
-      key: 'exploration',
-      label: t('nav.exploration'),
-      popupClassName: "heritage-submenu-popup",
-      children: [
-        {
-          key: 'heritage',
-          label: <Link to="/heritage-sites">{t('nav.heritage')}</Link>,
-        },
-        {
-          key: 'artifacts',
-          label: <Link to="/artifacts">{t('nav.artifacts')}</Link>,
-        },
-        {
-          key: 'history',
-          label: <Link to="/history">{t('nav.history')}</Link>,
-        },
-      ],
+      key: 'products',
+      label: <Link to="/products">Sản phẩm</Link>,
     },
     {
       key: 'game',
-      label: <Link to="/game/chapters">{t('nav.learn_game')}</Link>,
-    },
-    {
-      key: 'map',
-      label: <Link to="/map">{t('nav.map')}</Link>,
-    },
-    {
-      key: 'exhibitions',
-      label: <Link to="/exhibitions">{t('nav.exhibitions')}</Link>,
-    },
-    {
-      key: 'other',
-      label: t('nav.other'),
+      label: t('nav.experience'), // "Trải nghiệm"
       popupClassName: "heritage-submenu-popup",
       children: [
         {
-          key: 'support',
-          label: <Link to="/support">{t('nav.support')}</Link>,
+          key: 'chapters',
+          label: <Link to="/game/chapters">Hành trình Di sản</Link>,
         },
         {
-          key: 'poster',
-          label: <Link to="/poster">{t('nav.poster')}</Link>,
+          key: 'scan',
+          label: <Link to="/game/scan">Quét QR Tầm Bảo</Link>,
         },
-      ],
+      ]
+    },
+    {
+      key: 'poster',
+      label: <Link to="/poster-4x5">{t('nav.poster')}</Link>,
     },
   ];
 
@@ -218,7 +196,7 @@ const Header: React.FC = () => {
         <div className="header-left">
           {/* Logo */}
           <Link to="/" className="logo-container">
-            <img src={logo} alt="Sen Logo" className="logo-img" />
+            <span className="brand-text">EcomarTech</span>
           </Link>
         </div>
 

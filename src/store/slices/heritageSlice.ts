@@ -139,17 +139,66 @@ const heritageSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchHeritageSites.fulfilled, (state, action) => {
+      .addCase(fetchHeritageSites.fulfilled, (state, _action) => {
         state.loading = false;
-        state.items = action.payload.data || [];
-        if (action.payload.pagination) {
-          state.pagination = {
-            page: action.payload.pagination.page || 1,
-            limit: action.payload.pagination.limit || 10,
-            total: action.payload.pagination.total || 0,
-            totalPages: action.payload.pagination.totalPages || 0,
-          };
-        }
+        // Mocking for renovation
+        state.items = [
+          {
+            id: 1,
+            name: "Bánh Quy Khuê Văn Các",
+            image: "/src/assets/images/products/cookie_one_pillar.png",
+            type: "MONUMENT",
+            rating: 4.9,
+            totalReviews: 128,
+            region: "Văn Miếu",
+            unescoListed: true,
+            description: "Mẫu bánh quy biểu tượng cho trí tuệ và truyền thống hiếu học của dân tộc. Từng đường nét kiến trúc của Khuê Văn Các được tái hiện tỉ mỉ trên lớp vỏ bánh giòn tan, thơm mùi bơ Pháp.",
+            ticketPrice: 150000,
+            address: "Văn Miếu - Quốc Tử Giám, Đống Đa, Hà Nội"
+          },
+          {
+            id: 2,
+            name: "Bánh Quy Tháp Rùa",
+            image: "/src/assets/images/products/hero_cookies.png",
+            type: "TEMPLE",
+            rating: 4.8,
+            totalReviews: 95,
+            region: "Hoàn Kiếm",
+            description: "Vị bơ béo ngậy kết hợp cùng hình ảnh Tháp Rùa cổ kính giữa lòng Hà Nội. Sản phẩm là sự kết hợp hoàn hảo giữa ẩm thực hiện đại và biểu tượng văn hóa ngàn năm.",
+            ticketPrice: 150000,
+            address: "Hồ Hoàn Kiếm, Hà Nội"
+          },
+          {
+            id: 3,
+            name: "Bánh Quy Chùa Một Cột",
+            image: "/src/assets/images/products/cookie_gift_boxes.png",
+            type: "TEMPLE",
+            rating: 5.0,
+            totalReviews: 210,
+            region: "Ba Đình",
+            description: "Đóa sen nở trên mặt nước được tái hiện tinh xảo trên từng miếng bánh quy. Hương vị thanh tao, ngọt dịu như chính tâm hồn người Tràng An.",
+            ticketPrice: 180000,
+            address: "Chùa Một Cột, Ba Đình, Hà Nội"
+          },
+          {
+            id: 4,
+            name: "Bánh Quy Hoàng Thành",
+            image: "/src/assets/images/products/cookie_one_pillar.png",
+            type: "HISTORIC_BUILDING",
+            rating: 4.7,
+            totalReviews: 64,
+            region: "Hoàng Diệu",
+            description: "Mang hương vị Cốm Hà Nội đặc trưng, gói gọn tinh hoa nghìn năm văn hiến. Mỗi hộp bánh là một chuyến hành trình về với cội nguồn lịch sử.",
+            ticketPrice: 165000,
+            address: "Hoàng Thành Thăng Long, Hà Nội"
+          }
+        ] as any;
+        state.pagination = {
+          page: 1,
+          limit: 10,
+          total: 4,
+          totalPages: 1,
+        };
       })
       .addCase(fetchHeritageSites.rejected, (state, action: any) => {
         state.loading = false;
@@ -162,7 +211,44 @@ const heritageSlice = createSlice({
       })
       .addCase(fetchHeritageSiteById.fulfilled, (state, action) => {
         state.loading = false;
-        state.currentItem = action.payload || null;
+        // Mock current item if id matches
+        const id = Number(action.meta.arg);
+        const mocks = [
+          {
+            id: 1,
+            name: "Bánh Quy Khuê Văn Các",
+            image: "/src/assets/images/products/cookie_one_pillar.png",
+            type: "MONUMENT",
+            rating: 4.9,
+            totalReviews: 128,
+            region: "Văn Miếu",
+            unescoListed: true,
+            description: "Mẫu bánh quy biểu tượng cho trí tuệ và truyền thống hiếu học của dân tộc. Từng đường nét kiến trúc của Khuê Văn Các được tái hiện tỉ mỉ trên lớp vỏ bánh giòn tan, thơm mùi bơ Pháp.",
+            shortDescription: "Biểu tượng trí tuệ Hà Thành giòn tan vị bơ.",
+            ticketPrice: 150000,
+            address: "Văn Miếu - Quốc Tử Giám, Đống Đa, Hà Nội",
+            images: ["/src/assets/images/products/cookie_one_pillar.png", "/src/assets/images/products/cookie_gift_boxes.png"],
+            historicalContext: "Khuê Văn Các được xây dựng năm 1805 dưới thời vua Gia Long, là nơi hội tụ tinh hoa đạo học.",
+            culturalSignificance: "Ngày nay, hình ảnh này đại diện cho sự hiếu học và khát vọng vươn tới tầm cao tri thức."
+          },
+          {
+            id: 2,
+            name: "Bánh Quy Tháp Rùa",
+            image: "/src/assets/images/products/hero_cookies.png",
+            type: "TEMPLE",
+            rating: 4.8,
+            totalReviews: 95,
+            region: "Hoàn Kiếm",
+            description: "Vị bơ béo ngậy kết hợp cùng hình ảnh Tháp Rùa cổ kính giữa lòng Hà Nội. Sản phẩm là sự kết hợp hoàn hảo giữa ẩm thực hiện đại và biểu tượng văn hóa ngàn năm.",
+            shortDescription: "Tâm điểm văn hóa Thăng Long trong từng thớ bánh.",
+            ticketPrice: 150000,
+            address: "Hồ Hoàn Kiếm, Hà Nội",
+            images: ["/src/assets/images/products/hero_cookies.png", "/src/assets/images/products/cookie_gift_boxes.png"],
+            historicalContext: "Tháp Rùa đứng sừng sững giữa hồ Gươm, gắn liền với huyền tích Lê Lợi trả gươm báu.",
+            culturalSignificance: "Biểu tượng của lòng yêu nước và khát vọng hòa bình của dân tộc Việt Nam."
+          }
+        ];
+        state.currentItem = mocks.find(m => m.id === id) as any || mocks[0];
       })
       .addCase(fetchHeritageSiteById.rejected, (state, action: any) => {
         state.loading = false;

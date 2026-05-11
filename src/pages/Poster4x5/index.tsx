@@ -15,6 +15,7 @@ import KIM_PHOTO from "../Poster/Photo/Kim.jpg";
 import BOX_PHOTO from "./Photo/Box.jpg";
 import BOX_PUZZLE_PHOTO from "./Photo/BoxPuzzle.jpg";
 import COOKIE_PHOTO from "./Photo/Cookie.jpg";
+import NEW_POSTER_PHOTO from "./Photo/NewPoster4x5.png";
 import COOKIE1_PHOTO from "./Photo/Cookie1.png";
 import COOKIE2_PHOTO from "./Photo/Cookie2.png";
 import COOKIE3_PHOTO from "./Photo/Cookie3.png";
@@ -102,7 +103,7 @@ const toTranslatedArray = <T,>(value: unknown, fallback: T[]): T[] => {
 const QR_FALLBACK_VALUE = "https://sen.vn";
 const defaultPosterAppUrl = import.meta.env.VITE_POSTER_ANDROID_URL || "https://example.com/sen-android-app";
 const defaultPosterWebsiteUrl = import.meta.env.VITE_POSTER_WEBSITE_URL || import.meta.env.VITE_SITE_URL || QR_FALLBACK_VALUE;
-const defaultMockupImage = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774359072/sen_web/static/src/pages/Poster/ImageProd/Mockup.jpg";
+const defaultMockupImage = NEW_POSTER_PHOTO;
 
 const teamMembers: TeamMember[] = [
   {
@@ -584,6 +585,20 @@ const eduSentiaQrItems: QrItem[] = [
       "Xem các bài đăng về văn hóa và di sản Hà Nội.",
     ],
   },
+  {
+    id: 3,
+    label: "KHẢO SÁT",
+    badge: "SURVEY",
+    title: "Khảo sát ý kiến khách hàng",
+    summary: "Quét mã để đóng góp ý kiến giúp EcomarTech hoàn thiện sản phẩm hơn.",
+    destination: "Google Forms Survey",
+    defaultUrl: "https://forms.gle/VDng9rM1vVzW6bvSA",
+    details: [
+      "Ý kiến của bạn rất quan trọng để chúng tôi cải thiện chất lượng.",
+      "Chỉ mất chưa đầy 2 phút để hoàn thành khảo sát.",
+      "Cảm ơn bạn đã đồng hành cùng hành trình di sản của chúng tôi.",
+    ],
+  },
 ];
 
 const getMemberNameClass = (name: string) => {
@@ -701,6 +716,7 @@ const PosterPage: React.FC<PosterPageProps> = ({ standalone = false }) => {
       { path: "./Photo/BoxPuzzle.jpg", url: BOX_PUZZLE_PHOTO },
       { path: "./Photo/Box.jpg", url: BOX_PHOTO },
       { path: "./Photo/Cookie.jpg", url: COOKIE_PHOTO },
+      { path: "./Photo/NewPoster4x5.png", url: NEW_POSTER_PHOTO },
     ];
   }, []);
 

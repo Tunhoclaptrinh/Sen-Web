@@ -31,8 +31,8 @@ export const getImageUrl = (path: string | string[] | undefined | null, fallback
         return resolvedPath;
     }
 
-    // If it's a local static asset in the public folder (e.g., /sounds/), return it directly
-    if (resolvedPath.startsWith('/sounds/')) {
+    // If it's a local static asset in the public folder or a Vite imported asset, return it directly
+    if (resolvedPath.startsWith('/sounds/') || resolvedPath.startsWith('/src/') || resolvedPath.includes('/assets/') || resolvedPath.startsWith('/corp_') || resolvedPath.startsWith('/diy_') || resolvedPath.startsWith('/cookie_')) {
         return resolvedPath;
     }
 

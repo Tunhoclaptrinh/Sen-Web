@@ -1,18 +1,13 @@
 import React, { useState } from "react";
 import { Button } from "antd";
 import {
-  TrophyOutlined,
-  GiftOutlined,
-  MessageOutlined,
   UserOutlined,
   BookOutlined,
-  DollarOutlined,
 } from "@ant-design/icons";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { RootState } from "@/store";
-import { setOverlayOpen } from "@/store/slices/aiSlice";
 import { fetchProgress } from "@/store/slices/gameSlice";
 import { SOUND_ASSETS } from "@/hooks/useSound";
 import { getImageUrl } from "@/utils/image.helper";
@@ -22,8 +17,6 @@ import { SoundOutlined, MutedOutlined } from "@ant-design/icons";
 import UnifiedLayout from "../UnifiedLayout";
 import "./styles.less";
 import { customerMenu } from "@/config/menu.config";
-import NotificationPopover from "@/components/common/NotificationPopover";
-import DailyRewardModal from "@/components/common/DailyRewardModal";
 import GameLanguageSwitcher from "@/components/Game/GameLanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
@@ -32,11 +25,7 @@ const CustomerLayout: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state: RootState) => state.auth);
-  const { progress } = useSelector((state: RootState) => state.game);
-
-  const [dailyRewardVisible, setDailyRewardVisible] = useState(false);
   const location = useLocation();
-  const { playClick } = useGameSounds();
 
   // BGM Logic
   const { isMuted, bgmVolume, selectedBgmKey, isBgmAutoMuted, userInteracted } = useSelector((state: RootState) => state.audio);
@@ -215,47 +204,6 @@ const CustomerLayout: React.FC = () => {
         navTheme="light"
         actionsRender={() => [
           <GameLanguageSwitcher key="lang" />,
-
-          <div
-            className="progress-stats"
-            key="stats"
-            style={{ display: "flex", gap: 16, alignItems: "center", marginRight: 12, pointerEvents: "none" }}
-          >
-            <div className="stat-item" style={{ display: "flex", gap: 4, alignItems: "center" }}>
-              <TrophyOutlined style={{ color: "#ffd700" }} />
-              <span>{progress?.totalPoints || 0}</span>
-            </div>
-            <div className="stat-item" style={{ display: "flex", gap: 4, alignItems: "center" }}>
-              <span style={{ fontSize: 16 }}>🌸</span>
-              <span>{progress?.totalSenPetals || 0}</span>
-            </div>
-            <div className="stat-item" style={{ display: "flex", gap: 4, alignItems: "center" }}>
-              <DollarOutlined style={{ fontSize: 16, color: "#ffd700" }} />
-              <span>{progress?.coins || 0}</span>
-            </div>
-          </div>,
-
-          <Button
-            key="gift"
-            type="text"
-            className="header-action-btn"
-            icon={<GiftOutlined />}
-            onClick={() => {
-              playClick();
-              setDailyRewardVisible(true);
-            }}
-          />,
-          <Button
-            key="chat"
-            type="text"
-            className="header-action-btn"
-            icon={<MessageOutlined />}
-            onClick={() => {
-              playClick();
-              dispatch(setOverlayOpen({ open: true, mode: "fixed" }));
-            }}
-          />,
-          <NotificationPopover key="bell" />,
           <AudioSettingsPopover key="audio">
             <Button
               type="text"
@@ -268,8 +216,6 @@ const CustomerLayout: React.FC = () => {
       >
         <Outlet />
       </UnifiedLayout>
-
-      <DailyRewardModal visible={dailyRewardVisible} onClose={() => setDailyRewardVisible(false)} />
     </div>
   );
 };
