@@ -44,6 +44,7 @@ const Poster = lazy(() => import("@/pages/Poster"));
 const PosterOnlyPage = lazy(() => import("@/pages/PosterOnly"));
 const Poster4x5 = lazy(() => import("@/pages/Poster4x5"));
 const PosterOnly4x5Page = lazy(() => import("@/pages/PosterOnly4x5"));
+const StoryLanding = lazy(() => import("@/pages/StoryLanding"));
 
 // Admin/Manager Pages (DataTables)
 const Dashboard = lazy(() => import("@/pages/Admin/Dashboard"));
@@ -122,6 +123,14 @@ const routes: RouteObject[] = [
     element: (
       <LazyLoadWrapper>
         <PosterOnly4x5Page />
+      </LazyLoadWrapper>
+    ),
+  },
+  {
+    path: "/story/:id",
+    element: (
+      <LazyLoadWrapper>
+        <StoryLanding />
       </LazyLoadWrapper>
     ),
   },

@@ -18,6 +18,7 @@ const brandTitle = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_a
 const headerLogo = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774362654/sen_web/static/src/assets/images/logo.png";
 import Background from "@/components/Background";
 import HERO_COOKIES from "@/assets/images/products/hero_cookies.png";
+import QRModal from "@/components/Story/QRModal";
 import MISSION_COOKIE from "@/assets/images/products/cookie_one_pillar.png";
 import COOKIE_GIFT_BOXES from "@/assets/images/products/cookie_gift_boxes.png";
 
@@ -38,6 +39,7 @@ const Home: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { items: sites } = useSelector((state: RootState) => state.heritage);
   const [isSeoReady, setIsSeoReady] = useState(false);
+  const [isQRVisible, setIsQRVisible] = useState(false);
 
   // State for background animation
   const [isShaking, setIsShaking] = useState(false);
@@ -481,6 +483,19 @@ const Home: React.FC = () => {
           </button>
         </div>
       </section>
+
+      {/* Floating QR AR Story Test Button */}
+      <Button 
+        type="primary" 
+        shape="round" 
+        size="large" 
+        onClick={() => setIsQRVisible(true)} 
+        style={{ position: 'fixed', bottom: 30, right: 30, zIndex: 9999, boxShadow: '0 4px 12px rgba(0,0,0,0.3)', background: '#15803d', borderColor: '#15803d' }} 
+      >
+        Trải nghiệm Hộp quà 3D
+      </Button>
+
+      <QRModal visible={isQRVisible} onClose={() => setIsQRVisible(false)} />
     </div>
   );
 };
