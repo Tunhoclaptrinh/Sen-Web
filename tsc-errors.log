@@ -1,0 +1,96 @@
+src/components/Footer/index.tsx(7,7): error TS6133: 'logo' is declared but its value is never read.
+src/components/GlobalCharacterOverlay/index.tsx(28,9): error TS6133: 'location' is declared but its value is never read.
+src/components/Header/index.tsx(21,7): error TS6133: 'logo' is declared but its value is never read.
+src/components/common/AddToCollectionModal/index.tsx(4,31): error TS2307: Cannot find module '@/services/collection.service' or its corresponding type declarations.
+src/components/common/NotificationPopover/index.tsx(18,37): error TS2307: Cannot find module '@/services/notification.service' or its corresponding type declarations.
+src/hooks/useCategories.ts(2,41): error TS2307: Cannot find module '@/services/category.service' or its corresponding type declarations.
+src/hooks/useViewTracker.ts(4,28): error TS2307: Cannot find module '@/services/history.service' or its corresponding type declarations.
+src/layouts/CustomerLayout/index.tsx(1,17): error TS6133: 'useState' is declared but its value is never read.
+src/layouts/CustomerLayout/index.tsx(15,1): error TS6133: 'useGameSounds' is declared but its value is never read.
+src/main.tsx(7,10): error TS2614: Module '"./config/axios.config"' has no exported member 'injectStore'. Did you mean to use 'import injectStore from "./config/axios.config"' instead?
+src/pages/Artifact/ArtifactDetailPage/index.tsx(32,29): error TS2307: Cannot find module '@/services/favorite.service' or its corresponding type declarations.
+src/pages/Artifact/ArtifactDetailPage/index.tsx(35,28): error TS2307: Cannot find module '@/services/history.service' or its corresponding type declarations.
+src/pages/Artifact/ArtifactDetailPage/index.tsx(82,10): error TS6133: 'scrollY' is declared but its value is never read.
+src/pages/Artifact/ArtifactDetailPage/index.tsx(204,43): error TS2551: Property 'getByIds' does not exist on type 'HeritageService'. Did you mean 'getById'?
+src/pages/Artifact/ArtifactDetailPage/index.tsx(258,47): error TS2339: Property 'getAll' does not exist on type 'GameService'.
+src/pages/Artifact/ArtifactDetailPage/index.tsx(369,9): error TS6133: '_conditionLabel' is declared but its value is never read.
+src/pages/Exhibition/ExhibitionBrowsePage/index.tsx(20,47): error TS2307: Cannot find module '@/services/exhibition.service' or its corresponding type declarations.
+src/pages/Exhibition/ExhibitionDetailPage/index.tsx(17,47): error TS2307: Cannot find module '@/services/exhibition.service' or its corresponding type declarations.
+src/pages/Exhibition/ExhibitionDetailPage/index.tsx(410,65): error TS7006: Parameter 'res' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/LearningDetail.tsx(7,49): error TS2307: Cannot find module '@/services/learning.service' or its corresponding type declarations.
+src/pages/Game/LearningPathPage/LearningDetail.tsx(109,24): error TS7006: Parameter 'q' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/LearningDetail.tsx(109,27): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/components/LessonContent.tsx(6,32): error TS2307: Cannot find module '@/services/learning.service' or its corresponding type declarations.
+src/pages/Game/LearningPathPage/components/QuizContent.tsx(5,32): error TS2307: Cannot find module '@/services/learning.service' or its corresponding type declarations.
+src/pages/Game/LearningPathPage/components/QuizContent.tsx(62,32): error TS7006: Parameter 'q' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/components/QuizContent.tsx(62,35): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/components/QuizContent.tsx(84,37): error TS7006: Parameter 'option' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/components/QuizContent.tsx(84,45): error TS7006: Parameter 'optIdx' implicitly has an 'any' type.
+src/pages/Game/LearningPathPage/components/QuizSidebar.tsx(9,32): error TS2307: Cannot find module '@/services/learning.service' or its corresponding type declarations.
+src/pages/Game/LearningPathPage/index.tsx(33,49): error TS2307: Cannot find module '@/services/learning.service' or its corresponding type declarations.
+src/pages/Heritage/HeritageDetailPage/index.tsx(36,29): error TS2307: Cannot find module '@/services/favorite.service' or its corresponding type declarations.
+src/pages/Heritage/HeritageDetailPage/index.tsx(39,28): error TS2307: Cannot find module '@/services/history.service' or its corresponding type declarations.
+src/pages/Heritage/HeritageDetailPage/index.tsx(79,10): error TS6133: 'scrollY' is declared but its value is never read.
+src/pages/Heritage/HeritageDetailPage/index.tsx(117,15): error TS6133: 'src' is declared but its value is never read.
+src/pages/Heritage/HeritageDetailPage/index.tsx(267,47): error TS2339: Property 'getAll' does not exist on type 'GameService'.
+src/pages/History/HistoryDetailPage/index.tsx(23,28): error TS2307: Cannot find module '@/services/history.service' or its corresponding type declarations.
+src/pages/History/HistoryDetailPage/index.tsx(24,29): error TS2307: Cannot find module '@/services/favorite.service' or its corresponding type declarations.
+src/pages/History/HistoryDetailPage/index.tsx(109,49): error TS2339: Property 'getAll' does not exist on type 'GameService'.
+src/pages/History/HistoryDetailPage/index.tsx(132,37): error TS7006: Parameter 'h' implicitly has an 'any' type.
+src/pages/History/HistoryListPage/index.tsx(5,28): error TS2307: Cannot find module '@/services/history.service' or its corresponding type declarations.
+src/pages/Home/index.tsx(17,7): error TS6133: 'brandTitle' is declared but its value is never read.
+src/pages/Home/index.tsx(18,7): error TS6133: 'headerLogo' is declared but its value is never read.
+src/pages/Notifications/index.tsx(28,37): error TS2307: Cannot find module '@/services/notification.service' or its corresponding type declarations.
+src/pages/Products/index.tsx(1,28): error TS6133: 'useState' is declared but its value is never read.
+src/pages/Products/index.tsx(2,40): error TS6133: 'Space' is declared but its value is never read.
+src/pages/Products/index.tsx(10,1): error TS6133: 'getImageUrl' is declared but its value is never read.
+src/pages/Products/index.tsx(100,29): error TS2339: Property 'price' does not exist on type 'HeritageSite'.
+src/pages/Profile/Collections/CollectionDetailPage.tsx(5,31): error TS2307: Cannot find module '@/services/collection.service' or its corresponding type declarations.
+src/pages/Profile/Collections/CollectionsPage.tsx(8,31): error TS2307: Cannot find module '@/services/collection.service' or its corresponding type declarations.
+src/pages/Profile/FavoritesPage.tsx(31,29): error TS2307: Cannot find module '@/services/favorite.service' or its corresponding type declarations.
+src/pages/Profile/Profile/index.tsx(33,25): error TS2307: Cannot find module '@services/user.service' or its corresponding type declarations.
+src/pages/Profile/Profile/index.tsx(34,31): error TS2307: Cannot find module '@services/collection.service' or its corresponding type declarations.
+src/pages/Profile/Profile/index.tsx(37,48): error TS2307: Cannot find module '@services/favorite.service' or its corresponding type declarations.
+src/pages/Profile/ProfileHeader.tsx(7,25): error TS2307: Cannot find module '@services/user.service' or its corresponding type declarations.
+src/pages/Profile/WelfareCenter/index.tsx(33,28): error TS2307: Cannot find module '@/services/welfare.service' or its corresponding type declarations.
+src/pages/StoryLanding/index.tsx(29,9): error TS6133: 'id' is declared but its value is never read.
+src/routes/routes.config.tsx(2,23): error TS6133: 'Navigate' is declared but its value is never read.
+src/routes/routes.config.tsx(9,1): error TS6133: 'AuthGuard' is declared but its value is never read.
+src/routes/routes.config.tsx(30,7): error TS6133: 'Profile' is declared but its value is never read.
+src/routes/routes.config.tsx(31,7): error TS6133: 'LibraryPage' is declared but its value is never read.
+src/routes/routes.config.tsx(32,7): error TS6133: 'FavoritesPage' is declared but its value is never read.
+src/routes/routes.config.tsx(33,7): error TS6133: 'CollectionDetailPage' is declared but its value is never read.
+src/routes/routes.config.tsx(34,7): error TS6133: 'NotificationsPage' is declared but its value is never read.
+src/services/auth.service.ts(15,3): error TS2322: Type '"user"' is not assignable to type 'UserRole'.
+src/store/slices/artifactSlice.ts(73,46): error TS2339: Property 'create' does not exist on type 'ArtifactService'.
+src/store/slices/artifactSlice.ts(85,46): error TS2339: Property 'update' does not exist on type 'ArtifactService'.
+src/store/slices/artifactSlice.ts(97,29): error TS2339: Property 'delete' does not exist on type 'ArtifactService'.
+src/store/slices/artifactSlice.ts(131,9): error TS2322: Type 'Pagination | WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+  Type 'Pagination' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+    Types of property 'totalPages' are incompatible.
+      Type 'number | undefined' is not assignable to type 'number'.
+        Type 'undefined' is not assignable to type 'number'.
+src/store/slices/authSlice.ts(159,5): error TS2322: Type '"user"' is not assignable to type 'UserRole'.
+src/store/slices/collectionSlice.ts(2,31): error TS2307: Cannot find module '../../services/collection.service' or its corresponding type declarations.
+src/store/slices/heritageSlice.ts(85,46): error TS2339: Property 'create' does not exist on type 'HeritageService'.
+src/store/slices/heritageSlice.ts(97,46): error TS2339: Property 'update' does not exist on type 'HeritageService'.
+src/store/slices/heritageSlice.ts(109,29): error TS2339: Property 'delete' does not exist on type 'HeritageService'.
+src/store/slices/heritageSlice.ts(144,9): error TS2322: Type 'Pagination | WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+  Type 'Pagination' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+    Types of property 'totalPages' are incompatible.
+      Type 'number | undefined' is not assignable to type 'number'.
+        Type 'undefined' is not assignable to type 'number'.
+src/store/slices/heritageSlice.ts(171,9): error TS2322: Type 'Pagination | WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+  Type 'Pagination' is not assignable to type 'WritableNonArrayDraft<{ page: number; limit: number; total: number; totalPages: number; }>'.
+    Types of property 'totalPages' are incompatible.
+      Type 'number | undefined' is not assignable to type 'number'.
+        Type 'undefined' is not assignable to type 'number'.
+src/store/slices/learningSlice.ts(2,10): error TS2305: Module '"@/services"' has no exported member 'learningService'.
+src/store/slices/learningSlice.ts(3,15): error TS2305: Module '"@/types"' has no exported member 'LearningPath'.
+src/store/slices/learningSlice.ts(3,29): error TS2305: Module '"@/types"' has no exported member 'LearningModule'.
+src/store/slices/questSlice.ts(2,10): error TS2305: Module '"@/services"' has no exported member 'questService'.
+src/types/game.types.ts(7,15): error TS2307: Cannot find module '../services/learning.service' or its corresponding type declarations.
+src/utils/seeder.ts(150,38): error TS2339: Property 'update' does not exist on type 'ArtifactService'.
+src/utils/seeder.ts(152,38): error TS2339: Property 'create' does not exist on type 'ArtifactService'.
+src/utils/seeder.ts(167,39): error TS2339: Property 'update' does not exist on type 'HeritageService'.
+src/utils/seeder.ts(169,39): error TS2339: Property 'create' does not exist on type 'HeritageService'.

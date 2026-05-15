@@ -1,0 +1,44 @@
+
+> sen-web@2.0.0 dev /home/dandy/trash/Sen/Sen-Web
+> npm run seo && vite
+
+
+> sen-web@2.0.0 seo
+> npm run seo:routes && npm run seo:sitemap
+
+
+> sen-web@2.0.0 seo:routes
+> node ./scripts/generate-prerender-routes.mjs
+
+[seo] Skip dynamic routes from heritage-sites: fetch failed
+[seo] Skip dynamic routes from artifacts: fetch failed
+[seo] Skip dynamic routes from history: fetch failed
+[seo] Skip dynamic routes from exhibitions: fetch failed
+[seo] Generated 7 prerender routes -> /home/dandy/trash/Sen/Sen-Web/scripts/prerender-routes.json
+
+> sen-web@2.0.0 seo:sitemap
+> node ./scripts/generate-sitemap.mjs
+
+[seo] Skip dynamic routes from heritage-sites: fetch failed
+[seo] Skip dynamic routes from artifacts: fetch failed
+[seo] Skip dynamic routes from history: fetch failed
+[seo] Skip dynamic routes from exhibitions: fetch failed
+[seo] Generated sitemap with 7 URLs -> /home/dandy/trash/Sen/Sen-Web/public/sitemap.xml
+Port 3001 is in use, trying another one...
+
+  VITE v5.4.21  ready in 138 ms
+
+  ➜  Local:   http://localhost:3002/
+  ➜  Network: http://172.16.11.123:3002/
+  ➜  Network: http://192.168.240.1:3002/
+3:01:52 PM [vite] page reload src/main.tsx
+3:05:36 PM [vite] page reload src/services/mock-game-data.ts
+3:18:06 PM [vite] hmr update /src/styles/premium-ui.less, /src/components/Footer/styles.less
+4:39:57 PM [vite] page reload src/locales/vi/game_menu.json
+4:40:00 PM [vite] page reload src/locales/en/game_menu.json
+4:40:02 PM [vite] hmr update /src/components/Footer/index.tsx
+4:40:03 PM [vite] page reload src/locales/vi/header.json
+4:40:05 PM [vite] page reload src/locales/en/header.json
+4:40:24 PM [vite] page reload src/locales/vi/support.json
+4:40:26 PM [vite] page reload src/locales/en/support.json
+ ELIFECYCLE  Command failed.

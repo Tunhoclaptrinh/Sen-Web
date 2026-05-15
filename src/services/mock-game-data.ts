@@ -28,7 +28,8 @@ const IMAGES = {
   // Văn Miếu — Unsplash public URLs
   vanMieu1: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Hanoi_Temple_of_Literature_%28cropped%29.jpg/1280px-Hanoi_Temple_of_Literature_%28cropped%29.jpg",
   vanMieu2: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Hanoi_Temple_of_Literature_%28cropped%29.jpg/1280px-Hanoi_Temple_of_Literature_%28cropped%29.jpg",
-  khuVanCac: "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355929/sen_web/static/public/images/MapGame.jpg",
+  khuVanCac: "https://lalago.vn/wp-content/uploads/2025/08/Khue-Van-Cac-4.jpg",
+  biaTienSi: "https://bcp.cdnchinhphu.vn/thumb_w/777/Uploaded_VGP/hatheluc/20100309/P1012812.jpg",
 };
 
 // ─── Level 1 Screens: Cookie Cool Vietnam ──────────────────────────────
@@ -227,7 +228,7 @@ export const LEVEL_2_SCREENS: Screen[] = [
       title: "82 Tấm Bia Tiến Sĩ — Di sản Tư liệu Thế giới",
       description:
         "Năm 1484, vua Lê Thánh Tông cho dựng bia đề danh tiến sĩ đầu tiên. Tổng cộng 82 tấm bia đá khắc tên 1.307 vị tiến sĩ đỗ đạt qua 82 kỳ thi từ năm 1442 đến 1779. Mỗi tấm bia được đặt trên lưng rùa đá — biểu tượng cho sự trường tồn của tri thức. Năm 2010, UNESCO công nhận 82 bia Tiến sĩ là Di sản Tư liệu Thế giới.",
-      imageUrl: IMAGES.vanMieu1,
+      imageUrl: IMAGES.biaTienSi,
     },
   },
   // Screen 5: Timeline
@@ -314,7 +315,7 @@ export const LEVEL_2_SCREENS: Screen[] = [
     content: [
       {
         speaker: "AI",
-        text: "Xuất sắc! Bạn đã hoàn thành chuyến tham quan Văn Miếu – Quốc Tử Giám. Gần 1000 năm lịch sử hiếu học của dân tộc được gìn giữ và tôn vinh tại nơi đây.",
+        text: "Xuất sắc! Bạn đã hoàn thành một phần của chuyến đi tham quan Văn Miếu – Quốc Tử Giám. Gần 1000 năm lịch sử hiếu học của dân tộc được gìn giữ và tôn vinh tại nơi đây. Hãy chờ đón nhiều điều thú vị hơn từ EcomarTech nha!",
         emotion: "happy",
       },
       {

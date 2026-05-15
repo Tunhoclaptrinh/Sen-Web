@@ -232,9 +232,19 @@ const AuthPage = () => {
             <Paragraph
               style={{
                 color: "#d4a574",
-                fontWeight: 500,
-                marginBottom: 0,
+                fontWeight: 700,
+                marginBottom: 4,
                 marginTop: 12,
+              }}
+            >
+              Về chúng tôi
+            </Paragraph>
+            <Paragraph
+              style={{
+                color: "#d4a574",
+                fontWeight: 500,
+                marginTop: 0,
+                marginBottom: 0,
               }}
             >
               Kiến tạo trải nghiệm lịch sử, văn hoá bằng công nghệ

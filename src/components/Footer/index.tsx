@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
             <div className="footer-logo-section">
               <div className="footer-brand-text">EcomarTech</div>
               <Paragraph className="footer-contact">
-                Email: <span className="highlight">sen.culture.contact@gmail.com</span>
+                Email: <span className="highlight">coolvietnam123@gmail.com</span>
               </Paragraph>
             </div>
           </Col>
