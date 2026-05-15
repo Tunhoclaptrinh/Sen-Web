@@ -15,7 +15,6 @@ import {
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import NotificationDetailModal from "@/components/common/NotificationDetailModal";
-import { notificationService } from "@/services/notification.service";
 import type { Notification } from "@/types/notification.types";
 import { formatRelativeTime } from "@/utils/formatters";
 import { ITEM_TYPES } from "@/config/constants";
@@ -48,11 +47,9 @@ const NotificationPopover: React.FC<Props> = ({ isMobile }) => {
     if (!isAuthenticated) return;
     setLoading(true);
     try {
-      // If activeTab is 'unread', filter by is_read=false
-      const filter = activeTab === "unread" ? { isRead: false } : {};
-      const data = await notificationService.getNotifications(1, 10, filter);
-      setNotifications(data.items);
-      dispatch(setGlobalUnreadCount(data.unreadCount));
+      // Removed for static web
+      setNotifications([]);
+      dispatch(setGlobalUnreadCount(0));
     } catch (error) {
       console.error("Failed to fetch notifications", error);
     } finally {
@@ -71,8 +68,7 @@ const NotificationPopover: React.FC<Props> = ({ isMobile }) => {
     if (!isAuthenticated) return;
     const pollUnread = async () => {
       try {
-        const data = await notificationService.getNotifications(1, 1);
-        dispatch(setGlobalUnreadCount(data.unreadCount));
+        dispatch(setGlobalUnreadCount(0));
       } catch (e) { }
     };
 
@@ -92,7 +88,7 @@ const NotificationPopover: React.FC<Props> = ({ isMobile }) => {
 
     if (!item.isRead) {
       try {
-        await notificationService.markAsRead(item.id);
+        // Removed for static web
         // Optimistic update
         setNotifications((prev) => prev.map((n) => (n.id === item.id ? { ...n, isRead: true } : n)));
         dispatch(decrementGlobalUnreadCount());
@@ -104,7 +100,7 @@ const NotificationPopover: React.FC<Props> = ({ isMobile }) => {
 
   const handleMarkAllRead = async () => {
     setLoading(true);
-    await notificationService.markAllAsRead();
+    // Removed for static web
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     dispatch(clearGlobalUnreadCount());
     setLoading(false);

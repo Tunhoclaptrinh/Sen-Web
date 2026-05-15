@@ -1,4 +1,3 @@
-import apiClient from "@/config/axios.config";
 import type {
   AuthResponse,
   LoginCredentials,
@@ -7,281 +6,108 @@ import type {
   User,
   BaseApiResponse,
 } from "@/types";
-import { logger } from "@/utils/logger.utils";
 
-/**
- * Auth Service
- * Handles all authentication-related operations
- */
+const STATIC_GUEST_USER: User = {
+  id: 0,
+  email: "guest@sen-web.local",
+  name: "Khách (Guest)",
+  role: "customer" as any,
+  isActive: true,
+  points: 100,
+  senPetals: 10,
+  coins: 50,
+} as any;
+
+const STATIC_TOKEN = "static-guest-token-xyz";
+
 class AuthService {
-  /**
-   * Login user
-   */
-  async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    try {
-      const response = await apiClient.post<AuthResponse>(
-        "/auth/login",
-        credentials,
-      );
-
-      if (!response.success) {
-        throw new Error(response.message || "Đăng nhập thất bại");
-      }
-
-      const { user, token } = response.data;
-
-      // Validate response data
-      if (!user || !token) {
-        throw new Error("Dữ liệu phản hồi không hợp lệ");
-      }
-
-      return response;
-    } catch (error: any) {
-      logger.error("[Auth] login error:", error);
-      // Không hiển thị message ở đây nữa vì axios interceptor đã xử lý
-      throw error;
-    }
+  async login(_credentials: LoginCredentials): Promise<AuthResponse> {
+    return {
+      success: true,
+      message: "Đăng nhập thành công (Static)",
+      data: {
+        user: STATIC_GUEST_USER,
+        token: STATIC_TOKEN,
+      },
+    };
   }
 
-  /**
-   * Register new user
-   */
-  async register(userData: RegisterData): Promise<AuthResponse> {
-    try {
-      const response = await apiClient.post<AuthResponse>(
-        "/auth/register",
-        userData,
-      );
-
-      if (!response.success) {
-        throw new Error(response.message || "Đăng ký thất bại");
-      }
-
-      // Backend no longer returns token after registration
-      return response;
-    } catch (error: any) {
-      logger.error("[Auth] register error:", error);
-      // Không hiển thị message ở đây nữa vì axios interceptor đã xử lý
-      throw error;
-    }
+  async register(_userData: RegisterData): Promise<AuthResponse> {
+    return {
+      success: true,
+      message: "Đăng ký thành công (Static)",
+      data: {
+        user: STATIC_GUEST_USER,
+        token: STATIC_TOKEN,
+      },
+    };
   }
 
-  /**
-   * Logout current user
-   */
   async logout(): Promise<BaseApiResponse<void>> {
-    try {
-      const response =
-        await apiClient.post<BaseApiResponse<void>>("/auth/logout");
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Đăng xuất thành công",
-      };
-    } catch (error) {
-      logger.error("[Auth] logout error:", error);
-      // Don't throw error on logout - always succeed locally
-      return {
-        success: true,
-        message: "Đăng xuất thành công",
-      };
-    }
+    return {
+      success: true,
+      message: "Đăng xuất thành công",
+    };
   }
 
-  /**
-   * Get current user info
-   */
   async getMe(): Promise<BaseApiResponse<User>> {
-    try {
-      const response = await apiClient.get<BaseApiResponse<User>>("/auth/me");
-
-      if (!response.success) {
-        throw new Error(response.message || "Lỗi khi tải thông tin người dùng");
-      }
-
-      return {
-        success: response.success,
-        data: response.data ?? (response as any),
-        message: response.message,
-      };
-    } catch (error: any) {
-      logger.error("[Auth] getMe error:", error);
-      throw error;
-    }
+    return {
+      success: true,
+      data: STATIC_GUEST_USER,
+      message: "Thành công",
+    };
   }
 
-  /**
-   * Change password
-   */
-  async changePassword(
-    data: ChangePasswordData,
-  ): Promise<BaseApiResponse<void>> {
-    try {
-      const response = await apiClient.put<BaseApiResponse<void>>(
-        "/auth/change-password",
-        data,
-      );
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Đổi mật khẩu thành công",
-      };
-    } catch (error: any) {
-      logger.error("[Auth] changePassword error:", error);
-      throw error;
-    }
+  async changePassword(_data: ChangePasswordData): Promise<BaseApiResponse<void>> {
+    return { success: true, message: "Đổi mật khẩu thành công" };
   }
 
-  /**
-   * Request password reset
-   */
-  async forgotPassword(email: string): Promise<BaseApiResponse<void>> {
-    try {
-      const response = await apiClient.post<BaseApiResponse<void>>(
-        "/auth/forgot-password",
-        { email },
-      );
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Đã gửi email đặt lại mật khẩu",
-      };
-    } catch (error: any) {
-      logger.error("[Auth] forgotPassword error:", error);
-      throw error;
-    }
+  async forgotPassword(_email: string): Promise<BaseApiResponse<void>> {
+    return { success: true, message: "Đã gửi email" };
   }
 
-  /**
-   * Reset password with token
-   */
-  async resetPassword(
-    token: string,
-    newPassword: string,
-  ): Promise<BaseApiResponse<void>> {
-    try {
-      const response = await apiClient.post<BaseApiResponse<void>>(
-        "/auth/reset-password",
-        { token, newPassword },
-      );
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Đặt lại mật khẩu thành công",
-      };
-    } catch (error: any) {
-      logger.error("[Auth] resetPassword error:", error);
-      throw error;
-    }
+  async resetPassword(_token: string, _newPassword: string): Promise<BaseApiResponse<void>> {
+    return { success: true, message: "Đặt lại mật khẩu thành công" };
   }
 
-  /**
-   * Verify email with token
-   */
-  async verifyEmail(token: string): Promise<BaseApiResponse<void>> {
-    try {
-      const response = await apiClient.post<BaseApiResponse<void>>(
-        "/auth/verify-email",
-        { token },
-      );
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Xác thực email thành công",
-      };
-    } catch (error: any) {
-      logger.error("[Auth] verifyEmail error:", error);
-      throw error;
-    }
+  async verifyEmail(_token: string): Promise<BaseApiResponse<void>> {
+    return { success: true, message: "Xác thực email thành công" };
   }
 
-  /**
-   * Resend verification email
-   */
-  async resendVerification(email: string): Promise<BaseApiResponse<void>> {
-    try {
-      const response = await apiClient.post<BaseApiResponse<void>>(
-        "/auth/resend-verification",
-        { email },
-      );
-
-      return {
-        success: response.success ?? true,
-        message: response.message ?? "Đã gửi lại email xác thực",
-      };
-    } catch (error: any) {
-      logger.error("[Auth] resendVerification error:", error);
-      throw error;
-    }
+  async resendVerification(_email: string): Promise<BaseApiResponse<void>> {
+    return { success: true, message: "Đã gửi lại email xác thực" };
   }
 
-  /**
-   * Refresh access token
-   */
   async refreshToken(): Promise<AuthResponse> {
-    try {
-      const response = await apiClient.post<AuthResponse>("/auth/refresh");
-
-      if (!response.success) {
-        throw new Error(response.message || "Làm mới token thất bại");
-      }
-
-      return response;
-    } catch (error: any) {
-      logger.error("[Auth] refreshToken error:", error);
-      throw error;
-    }
+    return {
+      success: true,
+      message: "Refresh token thành công",
+      data: {
+        user: STATIC_GUEST_USER,
+        token: STATIC_TOKEN,
+      },
+    };
   }
 
-  /**
-   * Check if email exists
-   */
-  async checkEmailExists(email: string): Promise<boolean> {
-    try {
-      const response = await apiClient.post<{ exists: boolean }>(
-        "/auth/check-email",
-        { email },
-      );
-
-      return response.exists ?? false;
-    } catch (error) {
-      logger.error("[Auth] checkEmailExists error:", error);
-      return false;
-    }
+  async checkEmailExists(_email: string): Promise<boolean> {
+    return false;
   }
 
-  /**
-   * Validate token
-   */
-  async validateToken(token: string): Promise<boolean> {
-    try {
-      const response = await apiClient.post<{ valid: boolean }>(
-        "/auth/validate-token",
-        { token },
-      );
-
-      return response.valid ?? false;
-    } catch (error) {
-      logger.error("[Auth] validateToken error:", error);
-      return false;
-    }
+  async validateToken(_token: string): Promise<boolean> {
+    return true;
   }
 
-  async googleLogin(token: string | { idToken?: string; accessToken?: string }): Promise<AuthResponse> {
-    try {
-      const payload = typeof token === 'string' ? { idToken: token } : token;
-      const response = await apiClient.post<AuthResponse>("/auth/google", payload);
-
-      if (!response.success) {
-        throw new Error(response.message || "Đăng nhập Google thất bại");
-      }
-
-      return response;
-    } catch (error: any) {
-      logger.error("[Auth] googleLogin error:", error);
-      throw error;
-    }
+  async googleLogin(_token: string | { idToken?: string; accessToken?: string }): Promise<AuthResponse> {
+    return {
+      success: true,
+      message: "Đăng nhập Google thành công (Static)",
+      data: {
+        user: STATIC_GUEST_USER,
+        token: STATIC_TOKEN,
+      },
+    };
   }
 }
 
 export default new AuthService();
+

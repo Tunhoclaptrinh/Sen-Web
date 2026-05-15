@@ -56,6 +56,8 @@ export interface ChatResponse {
     suggestions?: string[];
 }
 
+const IS_MOCK = import.meta.env.VITE_ENABLE_MOCK === 'true';
+
 class AIService extends BaseService {
     constructor() {
         super('/ai');
@@ -103,6 +105,7 @@ class AIService extends BaseService {
 
     // Get chat history
     async getChatHistory(characterId?: number, limit: number = 50, levelId?: number): Promise<ChatMessage[]> {
+        if (IS_MOCK) return [];
         const params: any = { limit };
         if (characterId) params.characterId = characterId;
         if (levelId) params.levelId = levelId;
@@ -146,6 +149,7 @@ class AIService extends BaseService {
 
     // Clear chat history
     async clearHistory(characterId?: number, levelId?: number): Promise<{ success: boolean }> {
+        if (IS_MOCK) return { success: true };
         // Build query params
         const params = new URLSearchParams();
         if (characterId) params.append('characterId', characterId.toString());
@@ -159,12 +163,14 @@ class AIService extends BaseService {
 
     // Get owned characters
     async getCharacters(): Promise<AICharacter[]> {
+        if (IS_MOCK) return [];
         const response = await this.get('/characters');
         return response.data;
     }
 
     // Get characters available for purchase (unlocked but not owned)
     async getAvailableCharacters(): Promise<AICharacter[]> {
+        if (IS_MOCK) return [];
         const response = await this.get('/characters/available');
         return response.data;
     }

@@ -1,242 +1,141 @@
-import ReviewableBaseService from './reviewable.service';
-import apiClient from '@/config/axios.config';
 import type {
   Artifact,
-  ArtifactDTO,
-  ArtifactType,
-  ArtifactCondition,
-  ArtifactSearchParams,
   BaseApiResponse,
-  QueryParams,
 } from '@/types';
-import { logger } from '@/utils/logger.utils';
 
-/**
- * Artifact Service
- * Handles all operations related to Artifacts
- */
-class ArtifactService extends ReviewableBaseService<Artifact, ArtifactDTO, ArtifactDTO> {
-  constructor() {
-    super('/artifacts');
+const MOCK_ARTIFACTS = [
+  {
+    id: 1,
+    name: "Sự tích Hồ Gươm",
+    image: "/src/assets/images/products/hero_cookies.png",
+    type: "STORY",
+    currentLocation: "Hoàn Kiếm",
+    dynasty: "Hậu Lê",
+    description: "Câu chuyện về vua Lê Lợi trả gươm báu cho Rùa Thần sau khi dẹp loạn quân Minh, biểu tượng cho khát vọng hòa bình. Một câu chuyện bất hủ đi cùng năm tháng.",
+    shortDescription: "Gươm báu trả lại hồ xanh, ngàn năm còn đó bóng hình Rùa Thần.",
+    historicalContext: "Thế kỷ XV, đất nước bị giặc Minh đô hộ. Lê Lợi phất cờ khởi nghĩa Lam Sơn...",
+    culturalSignificance: "Hồ Gươm không chỉ là cảnh đẹp mà còn là linh hồn của thủ đô Hà Nội.",
+    images: ["/src/assets/images/products/hero_cookies.png", "/src/assets/images/products/cookie_gift_boxes.png"]
+  },
+  {
+    id: 2,
+    name: "Kiến trúc Chùa Một Cột",
+    image: "/src/assets/images/products/cookie_one_pillar.png",
+    type: "STORY",
+    currentLocation: "Ba Đình",
+    dynasty: "Nhà Lý",
+    description: "Công trình kiến trúc độc đáo tái hiện hình ảnh bông sen nở giữa hồ, mang đậm triết lý nhân sinh và sự thanh cao thoát tục.",
+    shortDescription: "Đóa sen nghìn tuổi giữa lòng Hà Nội.",
+    historicalContext: "Vua Lý Thái Tông nằm mộng thấy Phật Bà Quan Âm dắt tay lên tòa sen...",
+    culturalSignificance: "Biểu tượng tâm linh và kiến trúc độc nhất vô nhị của Việt Nam.",
+    images: ["/src/assets/images/products/cookie_one_pillar.png", "/src/assets/images/products/cookie_gift_boxes.png"]
+  },
+  {
+    id: 3,
+    name: "Văn Miếu Quốc Tử Giám",
+    image: "/src/assets/images/products/cookie_gift_boxes.png",
+    type: "STORY",
+    currentLocation: "Đống Đa",
+    dynasty: "Nhà Lý",
+    description: "Biểu tượng của truyền thống hiếu học và trọng dụng nhân tài của dân tộc Việt Nam qua hàng thế kỷ. Nơi hội tụ của các bậc hiền tài."
+  },
+  {
+    id: 4,
+    name: "Gốm sứ Bát Tràng",
+    image: "/src/assets/images/products/hero_cookies.png",
+    type: "STORY",
+    currentLocation: "Gia Lâm",
+    dynasty: "Nhà Trần",
+    description: "Làng nghề truyền thống với những sản phẩm tinh xảo, kể lại câu chuyện về bàn tay khéo léo và khối óc sáng tạo của nghệ nhân Việt."
+  }
+] as any[];
+
+class ArtifactService {
+  async getAll(_params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return {
+      success: true,
+      data: MOCK_ARTIFACTS,
+      message: "Success",
+      pagination: {
+        page: 1, limit: 10, total: MOCK_ARTIFACTS.length, totalPages: 1
+      }
+    };
   }
 
-  /**
-   * Get multiple artifacts by IDs
-   */
-  async getByIds(ids: number[] | string[]): Promise<BaseApiResponse<Artifact[]>> {
-    const idString = Array.isArray(ids) ? ids.join(",") : ids;
-    return this.getAll({ids: idString});
+  async getByIds(_ids: number[] | string[]): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get related artifacts (same heritage site or category)
-   */
-  async getRelated(
-    id: number | string,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    try {
-      const queryString = this.buildQueryString(params);
-      const url = queryString
-        ? `${this.endpoint}/${id}/related?${queryString}`
-        : `${this.endpoint}/${id}/related`;
-
-      const response = await apiClient.get<BaseApiResponse<Artifact[]>>(url);
-
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-        message: response.message,
-      };
-    } catch (error) {
-      logger.error('[Artifact] getRelated error:', error);
-      throw error;
-    }
+  async getById(id: number | string): Promise<BaseApiResponse<Artifact>> {
+    const item = MOCK_ARTIFACTS.find(a => a.id === Number(id)) || MOCK_ARTIFACTS[0];
+    return { success: true, data: item, message: "Success" };
   }
 
-  /**
-   * Get artifacts by category
-   */
-  async getByCategory(
-    categoryId: number,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      categoryId: categoryId,
-      ...params,
-    });
+  async search(_query: string, _filters: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by period
-   */
-  async getByPeriod(
-    period: string,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      period,
-      ...params,
-    });
+  async getRelated(_id: number | string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by type
-   */
-  async getByType(
-    type: ArtifactType,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      artifactType: type,
-      ...params,
-    });
+  async getByCategory(_categoryId: number, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by condition
-   */
-  async getByCondition(
-    condition: ArtifactCondition,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      condition,
-      ...params,
-    });
+  async getByPeriod(_period: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get featured artifacts (sorted by rating)
-   */
-  async getFeatured(limit: number = 10): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      _sort: 'views,rating',
-      _order: 'desc,desc',
-      _limit: limit,
-    });
+  async getByType(_type: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get trending artifacts (sorted by views)
-   */
-  async getTrending(limit: number = 10): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      _sort: 'views,rating',
-      _order: 'desc,desc',
-      _limit: limit,
-    });
+  async getByCondition(_condition: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Search artifacts with advanced filters
-   */
-  async searchWithFilters(
-    query: string,
-    filters: ArtifactSearchParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.search(query, filters);
+  async getFeatured(_limit: number = 10): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by heritage site
-   */
-  async getByHeritageSite(
-    heritageId: number | string,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      heritageSiteId: heritageId,
-      ...params,
-    });
+  async getTrending(_limit: number = 10): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts on display
-   */
-  async getOnDisplay(params: QueryParams = {}): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      isOnDisplay: true,
-      ...params,
-    });
+  async searchWithFilters(_query: string, _filters: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by material
-   */
-  async getByMaterial(
-    material: string,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      material,
-      ...params,
-    });
+  async getByHeritageSite(_heritageId: number | string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifacts by year range
-   */
-  async getByYearRange(
-    minYear: number,
-    maxYear: number,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      minYear,
-      maxYear,
-      ...params,
-    });
+  async getOnDisplay(_params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Increment view count
-   */
-  async incrementViews(id: number | string): Promise<void> {
-    try {
-      await apiClient.post(`${this.endpoint}/${id}/view`);
-    } catch (error) {
-      logger.warn('[Artifact] incrementViews failed:', error);
-    }
+  async getByMaterial(_material: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 
-  /**
-   * Get artifact images
-   */
+  async getByYearRange(_minYear: number, _maxYear: number, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
+  }
+
+  async incrementViews(_id: number | string): Promise<void> {}
+
   async getImages(id: number | string): Promise<BaseApiResponse<string[]>> {
-    try {
-      const artifact = await this.getById(id);
-      return {
-        success: true,
-        data: artifact.data?.images ?? [],
-      };
-    } catch (error) {
-      logger.error('[Artifact] getImages error:', error);
-      throw error;
-    }
+    const item = MOCK_ARTIFACTS.find(a => a.id === Number(id)) || MOCK_ARTIFACTS[0];
+    return { success: true, data: item.images || [] };
   }
 
-  /**
-   * Update artifact images
-   */
-  async updateImages(
-    id: number | string,
-    images: string[]
-  ): Promise<BaseApiResponse<Artifact>> {
-    return this.patch(id, { images } as any);
+  async updateImages(_id: number | string, _images: string[]): Promise<BaseApiResponse<Artifact>> {
+    return this.getById(_id);
   }
 
-  /**
-   * Get artifacts by creator
-   */
-  async getByCreator(
-    creator: string,
-    params: QueryParams = {}
-  ): Promise<BaseApiResponse<Artifact[]>> {
-    return this.getAll({
-      creator,
-      ...params,
-    });
+  async getByCreator(_creator: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
+    return this.getAll();
   }
 }
 

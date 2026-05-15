@@ -4,8 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import store from "./store";
-import { injectStore } from "./config/axios.config";
-
 // Import CSS
 import "./assets/styles/variables.css";
 import "./styles/global.less";
@@ -14,8 +12,6 @@ import "./styles/premium-ui.less";
 import "./assets/styles/antd-override.css";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
-// Inject store vào axios config để tránh circular dependency
-injectStore(store);
 
 // i18n
 import "./i18n";

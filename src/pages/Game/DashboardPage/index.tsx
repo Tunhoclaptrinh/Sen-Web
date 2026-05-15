@@ -24,7 +24,7 @@ const DashboardPage: React.FC = () => {
         {/* Welcome Section */}
         <div className="welcome-section">
           <Title level={2} className="welcome-title">
-            Chào mừng bạn đến với <span className="highlight">Hành trình Sen</span>
+            Chào mừng bạn đến với <span className="highlight">EcomarTech</span>
           </Title>
           <Paragraph className="welcome-subtitle">
             Khám phá tinh hoa văn hóa Hà Nội qua từng câu chuyện và hiện vật sống động.
@@ -39,14 +39,15 @@ const DashboardPage: React.FC = () => {
               className="premium-action-card journey-card" 
               onClick={() => navigate("/game/chapters")}
             >
+              <div className="card-accent" />
               <div className="card-image-bg" />
               <div className="card-overlay" />
               <div className="card-main-content">
                 <div className="icon-wrapper">
                   <RocketOutlined />
                 </div>
-                <Title level={3}>Hành trình Di sản</Title>
-                <Paragraph>Bắt đầu chuyến du hành thời gian, khám phá câu chuyện đằng sau những chiếc bánh quy nghệ thuật.</Paragraph>
+                <Title level={3} style={{ color: '#ffffff', marginBottom: 8 }}>Hành trình Di sản</Title>
+                <Paragraph style={{ color: 'rgba(255,255,255,0.85)', marginBottom: 24 }}>Bắt đầu chuyến du hành thời gian, khám phá câu chuyện đằng sau những chiếc bánh quy nghệ thuật.</Paragraph>
                 <Button variant="primary" buttonSize="large" className="action-btn">
                   KHÁM PHÁ NGAY
                 </Button>
@@ -60,14 +61,15 @@ const DashboardPage: React.FC = () => {
               className="premium-action-card scan-card" 
               onClick={() => navigate("/game/scan")}
             >
+              <div className="card-accent" />
               <div className="card-image-bg" />
               <div className="card-overlay" />
               <div className="card-main-content">
                 <div className="icon-wrapper">
                   <QrcodeOutlined />
                 </div>
-                <Title level={3}>Quét QR Tầm Bảo</Title>
-                <Paragraph>Quét mã trên vỏ hộp để mở khóa những bí mật lịch sử và thu thập hiện vật số độc bản.</Paragraph>
+                <Title level={3} style={{ color: '#ffffff', marginBottom: 8 }}>Quét QR Tầm Bảo</Title>
+                <Paragraph style={{ color: 'rgba(255,255,255,0.85)', marginBottom: 24 }}>Quét mã trên vỏ hộp để mở khóa những bí mật lịch sử và thu thập hiện vật số độc bản.</Paragraph>
                 <Button variant="primary" buttonSize="large" className="action-btn scan-btn">
                   MỞ CAMERA
                 </Button>

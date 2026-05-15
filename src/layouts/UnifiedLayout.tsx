@@ -43,9 +43,8 @@ const UnifiedLayout: React.FC<UnifiedLayoutProps> = ({
 
   return (
     <ProLayout
-      // title="Sen Heritage"
-      title=""
-      logo={logo}
+      title="EcomarTech"
+      logo={null}
       layout="mix"
       splitMenus={false}
       fixedHeader

@@ -3,5 +3,7 @@
   "/artifacts",
   "/exhibitions",
   "/heritage-sites",
-  "/history"
+  "/history",
+  "/poster",
+  "/poster-only"
 ]

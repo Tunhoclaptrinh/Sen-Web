@@ -387,7 +387,7 @@
             left: 0;
             width: 100%;
             height: 8px;
-            background: fade(@gold-color, 30%);
+            background: fade(@gold-border, 30%);
             z-index: -1;
           }
         }
@@ -407,125 +407,151 @@
     }
 
     .premium-action-card {
-      height: 520px;
-      border: none;
-      border-radius: 20px;
+      height: 420px;
+      border: 2px solid @gold-border !important;
+      border-radius: 16px !important;
       overflow: hidden;
       background: @paper-bg;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
       position: relative;
+      cursor: pointer;
+
+      // Remove antd card padding
+      .ant-card-body {
+        padding: 0 !important;
+        height: 100%;
+      }
 
       &.journey-card {
         .card-image-bg {
           background-image: url('https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355929/sen_web/static/public/images/MapGame.jpg');
         }
+        .card-accent { background: @seal-red; }
       }
 
       &.scan-card {
         .card-image-bg {
           background-image: url('https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774355931/sen_web/static/public/images/MapGameDetail.jpg');
         }
+        .card-accent { background: #0d7377; }
+        .action-btn { background: #0d7377 !important; border-color: #0a5c5f !important; }
       }
 
+      // Full-card background image
       .card-image-bg {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         background-size: cover;
         background-position: center;
-        transition: transform 0.8s ease;
+        transition: transform 0.6s ease;
         z-index: 0;
       }
 
+      // Strong bottom gradient so text is always readable
       .card-overlay {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.05) 40%, @paper-bg 90%);
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0,0,0,0.05) 0%,
+          rgba(0,0,0,0.15) 30%,
+          rgba(0,0,0,0.72) 70%,
+          rgba(0,0,0,0.88) 100%
+        );
         z-index: 1;
       }
 
+      // Top accent bar
+      .card-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        z-index: 3;
+      }
+
       .card-main-content {
-        position: relative;
+        position: absolute;
+        inset: 0;
         z-index: 2;
-        padding: 48px;
-        height: 100%;
+        padding: 28px 32px;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: flex-end;
-        text-align: center;
+        text-align: left;
 
         .icon-wrapper {
-          width: 80px;
-          height: 80px;
-          background: @paper-bg;
-          border-radius: 50%;
+          width: 52px;
+          height: 52px;
+          background: rgba(255, 255, 255, 0.15);
+          backdrop-filter: blur(8px);
+          border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 40px;
-          color: @seal-red;
-          margin-bottom: 24px;
-          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-          border: 1px solid @gold-border;
-          transition: all 0.4s ease;
-        }
-
-        h3.ant-typography {
-          font-family: @font-serif;
-          font-size: 32px;
-          color: @text-color-primary;
+          font-size: 24px;
+          color: #fff;
           margin-bottom: 16px;
-          font-weight: 700;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          transition: all 0.3s ease;
         }
 
-        p.ant-typography {
+        h3.ant-typography,
+        h3.ant-typography span,
+        .ant-typography h3 {
           font-family: @font-serif;
-          font-size: 16px;
-          color: @text-color-secondary;
-          margin-bottom: 32px;
-          line-height: 1.6;
+          font-size: 26px;
+          color: #ffffff !important;
+          margin-bottom: 8px;
+          font-weight: 700;
+          text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+          line-height: 1.2;
+        }
+
+        p.ant-typography,
+        .ant-typography p,
+        .ant-typography {
+          font-family: @font-sans;
+          font-size: 14px;
+          color: rgba(255,255,255,0.85) !important;
+          margin-bottom: 24px;
+          line-height: 1.5;
+          text-shadow: 0 1px 4px rgba(0,0,0,0.4);
         }
 
         .action-btn {
-          width: 100%;
-          height: 56px;
-          border-radius: 12px;
+          height: 44px;
+          border-radius: 8px;
           font-weight: 700;
           letter-spacing: 1px;
-          background: @seal-red;
-          border-color: @seal-border;
-
-          &.scan-btn {
-            background: #13c2c2;
-            border-color: #08979c;
-          }
+          background: @seal-red !important;
+          border-color: @seal-border !important;
+          padding: 0 28px !important;
+          width: auto !important;
+          font-size: 13px !important;
 
           &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(139, 29, 29, 0.2);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
           }
         }
       }
 
       &:hover {
-        transform: translateY(-15px);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2) !important;
+        border-color: @seal-red !important;
 
         .card-image-bg {
-          transform: scale(1.1);
+          transform: scale(1.05);
         }
 
         .icon-wrapper {
-          transform: scale(1.1) rotate(10deg);
-          border-color: @seal-red;
-          color: @seal-red;
+          background: rgba(255, 255, 255, 0.25);
+          transform: scale(1.1);
         }
       }
     }

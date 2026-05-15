@@ -3,16 +3,32 @@
 .scanner-wrapper {
   position: relative;
   width: 100%;
-  max-width: 500px;
+  max-width: 380px;
   margin: 0 auto;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  background: #000;
 
   #reader {
     width: 100% !important;
     border: none !important;
+    display: flex !important;
+    flex-direction: column !important; 
+
+    #reader__scan_region {
+      order: 1 !important;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    div[id^="reader__dashboard"] {
+      order: 99 !important;
+      padding-top: 16px;
+      text-align: center;
+    }
 
     // Hide html5-qrcode's default styling
     img[alt="Info icon"],

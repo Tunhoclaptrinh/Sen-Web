@@ -3,15 +3,11 @@ import { RouteObject, Navigate } from "react-router-dom";
 
 // Layouts
 import MainLayout from "@/layouts/MainLayout";
-import AdminLayout from "@/layouts/AdminLayout";
 import CustomerLayout from "@/layouts/CustomerLayout";
-import ResearcherLayout from "@/layouts/ResearcherLayout";
 import AuthLayout from "@/layouts/AuthLayout";
 import Loading from "@/components/common/Loading";
 import AuthGuard from "@/components/common/guards/AuthGuard";
 import { RoleGuard } from "./RouteGuards";
-import ArtifactManagement from "@/pages/Admin/ArtifactManagement";
-import HeritageSiteManagement from "@/pages/Admin/HeritageSiteManagement";
 
 // Lazy load pages
 const Home = lazy(() => import("@/pages/Home"));
@@ -46,32 +42,7 @@ const Poster4x5 = lazy(() => import("@/pages/Poster4x5"));
 const PosterOnly4x5Page = lazy(() => import("@/pages/PosterOnly4x5"));
 const StoryLanding = lazy(() => import("@/pages/StoryLanding"));
 
-// Admin/Manager Pages (DataTables)
-const Dashboard = lazy(() => import("@/pages/Admin/Dashboard"));
-const HistoryManagement = lazy(() => import("@/pages/Admin/HistoryManagement"));
-const UserManagement = lazy(() => import("@/pages/Admin/UserManagement"));
-const ReviewManagement = lazy(() => import("@/pages/Admin/ReviewManagement"));
-const CategoryManagement = lazy(() => import("@/pages/Admin/CategoryManagement"));
-const CharacterManagement = lazy(() => import("@/pages/Admin/GameManagement/CharacterManagement"));
-const AssetManagement = lazy(() => import("@/pages/Admin/AssetManagement"));
-const QuestManagement = lazy(() => import("@/pages/Admin/QuestManagement"));
-const LearningManagement = lazy(() => import("@/pages/Admin/LearningManagement"));
-const ExhibitionManagement = lazy(() => import("@/pages/Admin/ExhibitionManagement"));
-const LevelManagement = lazy(() => import("@/pages/Admin/GameManagement/LevelManagement"));
-const ResearcherHeritageManagement = lazy(() => import("@/pages/Researcher/HeritageManagement"));
-const ResearcherArtifactManagement = lazy(() => import("@/pages/Researcher/ArtifactManagement"));
-const BadgeManagement = lazy(() => import("@/pages/Admin/GameManagement/BadgeManagement"));
-const LeaderboardPage = lazy(() => import("@/pages/Admin/GameManagement/LeaderboardManagement"));
-const ShopManagement = lazy(() => import("@/pages/Admin/GameManagement/ShopManagement"));
-const ChapterManagement = lazy(() => import("@/pages/Admin/GameManagement/ChapterManagement"));
-const ResearcherExhibitionManagement = lazy(() => import("@/pages/Researcher/ExhibitionManagement"));
-const ExhibitionDetailPage = lazy(() => import("@/pages/Admin/ExhibitionManagement/ExhibitionDetailPage"));
-const ResearcherHistoryManagement = lazy(() => import("@/pages/Researcher/HistoryManagement"));
-const ResearcherChapterManagement = lazy(() => import("@/pages/Researcher/ChapterManagement"));
-const ResearcherLevelManagement = lazy(() => import("@/pages/Researcher/LevelManagement"));
-const ResearcherLearningManagement = lazy(() => import("@/pages/Researcher/LearningManagement"));
-const NotificationManagement = lazy(() => import("@/pages/Admin/NotificationManagement"));
-const WelfareManagement = lazy(() => import("@/pages/Admin/WelfareManagement"));
+// Admin and Researcher Pages removed for static web
 
 // Game Pages
 const ChaptersPage = lazy(() => import("@/pages/Game/ChaptersPage"));
@@ -306,207 +277,7 @@ const routes: RouteObject[] = [
     ],
   },
 
-  // ============ RESEARCHER ROUTES ============
-  {
-    path: "/researcher",
-    element: (
-      <RoleGuard allowedRoles={["researcher"]} redirectTo="/">
-        <LazyLoadWrapper>
-          <ResearcherLayout />
-        </LazyLoadWrapper>
-      </RoleGuard>
-    ),
-    children: [
-      {
-        index: true,
-        element: <Navigate to="/researcher/heritage-sites" replace />,
-      },
-      {
-        path: "heritage-sites",
-        element: <ResearcherHeritageManagement />,
-      },
-      {
-        path: "artifacts",
-        element: <ResearcherArtifactManagement />,
-      },
-      {
-        path: "exhibitions",
-        element: <ResearcherExhibitionManagement />,
-      },
-      {
-        path: "exhibitions/:id",
-        element: <ExhibitionDetailPage />,
-      },
-      {
-        path: "history",
-        element: <ResearcherHistoryManagement />,
-      },
-      {
-        path: "learning",
-        element: <ResearcherLearningManagement />,
-      },
-      {
-        path: "chapters",
-        element: <ResearcherChapterManagement />,
-      },
-      {
-        path: "levels",
-        element: <ResearcherLevelManagement />,
-      },
-    ],
-  },
 
-  // ============ PROTECTED USER ROUTES ============
-  {
-    path: "/profile",
-    element: (
-      <AuthGuard requireAuth={true}>
-        <LazyLoadWrapper>
-          <MainLayout />
-        </LazyLoadWrapper>
-      </AuthGuard>
-    ),
-    children: [
-      {
-        index: true,
-        element: <Profile />,
-      },
-      {
-        path: "library",
-        element: <LibraryPage />,
-      },
-      // {
-      //   path: "collections", // Deprecated, redirect or keep for legacy URL support if needed
-      //   element: <LibraryPage />, // Or redirect to library? For now let's just use Library
-      // },
-      {
-        path: "favorites",
-        element: <FavoritesPage />,
-      },
-      {
-        path: "collections/:id",
-        element: <CollectionDetailPage />,
-      },
-      //   element: <ReviewsPage />,
-      // },
-    ],
-  },
-
-  // ============ NOTIFICATIONS ============
-  {
-    path: "/notifications",
-    element: (
-      <AuthGuard requireAuth={true}>
-        <LazyLoadWrapper>
-          <MainLayout />
-        </LazyLoadWrapper>
-      </AuthGuard>
-    ),
-    children: [
-      {
-        index: true,
-        element: <NotificationsPage />,
-      },
-    ],
-  },
-
-  // ============ ADMIN ROUTES ============
-  {
-    path: "/admin",
-    element: (
-      <AuthGuard requireAuth={true} requiredRoles={["admin"]}>
-        <LazyLoadWrapper>
-          <AdminLayout />
-        </LazyLoadWrapper>
-      </AuthGuard>
-    ),
-    children: [
-      {
-        index: true,
-        element: <Navigate to="dashboard" replace />,
-      },
-      {
-        path: "dashboard",
-        element: <Dashboard />,
-      },
-      {
-        path: "heritage-sites",
-        element: <HeritageSiteManagement />,
-      },
-      {
-        path: "artifacts",
-        element: <ArtifactManagement />,
-      },
-      {
-        path: "categories",
-        element: <CategoryManagement />,
-      },
-      {
-        path: "exhibitions",
-        element: <ExhibitionManagement />,
-      },
-      {
-        path: "exhibitions/:id",
-        element: <ExhibitionDetailPage />,
-      },
-      {
-        path: "history",
-        element: <HistoryManagement />,
-      },
-      {
-        path: "chapters",
-        element: <ChapterManagement />,
-      },
-      {
-        path: "levels",
-        element: <LevelManagement />,
-      },
-      {
-        path: "characters",
-        element: <CharacterManagement />,
-      },
-      {
-        path: "quests",
-        element: <QuestManagement />,
-      },
-      {
-        path: "assets",
-        element: <AssetManagement />,
-      },
-      {
-        path: "badges",
-        element: <BadgeManagement />,
-      },
-      {
-        path: "shop",
-        element: <ShopManagement />,
-      },
-      {
-        path: "leaderboard",
-        element: <LeaderboardPage />,
-      },
-      {
-        path: "learning",
-        element: <LearningManagement />,
-      },
-      {
-        path: "reviews",
-        element: <ReviewManagement />,
-      },
-      {
-        path: "users",
-        element: <UserManagement />,
-      },
-      {
-        path: "notifications",
-        element: <NotificationManagement />,
-      },
-      {
-        path: "welfare",
-        element: <WelfareManagement />,
-      },
-    ],
-  },
 
   // ============ 404 ============
   {

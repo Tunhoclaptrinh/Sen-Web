@@ -151,26 +151,19 @@ export const logout = createAsyncThunk("auth/logout", async () => {
 });
 
 export const initializeAuth = createAsyncThunk("auth/initialize", async () => {
-  const token = getTokenFromStorage();
-  if (!token) {
-    return { isAuthenticated: false, user: null, token: null };
-  }
-
-  try {
-    const response = await authService.getMe();
-    if (response.success && response.data) {
-      return {
-        isAuthenticated: true,
-        user: response.data,
-        token,
-      };
-    }
-  } catch (error) {
-    // Token expired or invalid
-  }
-
-  clearAuthFromStorage();
-  return { isAuthenticated: false, user: null, token: null };
+  const STATIC_GUEST_USER: User = {
+    id: 0,
+    email: "guest@sen-web.local",
+    name: "Khách (Guest)",
+    role: "customer" as any,
+    isActive: true,
+  } as any;
+  
+  return { 
+    isAuthenticated: true, 
+    user: STATIC_GUEST_USER, 
+    token: "static-guest-token-xyz" 
+  };
 });
 
 // SLICE

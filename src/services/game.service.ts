@@ -1,4 +1,3 @@
-import BaseService from "./base.service";
 import type {
   GameProgress,
   Chapter,
@@ -9,381 +8,147 @@ import type {
   Achievement,
   CompleteLevelResponse,
 } from "@/types/game.types";
+import {
+  MOCK_CHAPTERS,
+  MOCK_LEVELS,
+  MOCK_PROGRESS,
+  mockStartLevel,
+  mockNavigateToNextScreen,
+  mockSubmitAnswer,
+  mockSubmitTimeline,
+  mockCompleteLevel,
+} from "./mock-game-data";
 
-class GameService extends BaseService {
-  constructor() {
-    super("/game");
-  }
-
-  // ==================== Progress ====================
+class GameService {
   async getProgress(): Promise<GameProgress> {
-    const response = await this.get("/progress");
-    return response.data;
+    return MOCK_PROGRESS;
   }
 
-  // ==================== Chapters ====================
   async getChapters(): Promise<Chapter[]> {
-    const response = await this.get("/chapters");
-    return response.data;
+    return MOCK_CHAPTERS;
   }
 
   async getChapterDetail(id: number): Promise<Chapter> {
-    const response = await this.get(`/chapters/${id}`);
-    return response.data;
+    return MOCK_CHAPTERS.find(c => c.id === id) || MOCK_CHAPTERS[0];
   }
 
-  async unlockChapter(id: number): Promise<{ success: boolean; message: string; data: any }> {
-    const response = await this.post(`/chapters/${id}/unlock`);
-    return response;
+  async unlockChapter(_id: number): Promise<{ success: boolean; message: string; data: any }> {
+    return { success: true, message: "Chapter unlocked statically", data: {} };
   }
 
-  // ==================== Levels ====================
   async getLevelsByChapter(chapterId: number): Promise<Level[]> {
-    const response = await this.get(`/levels/${chapterId}`);
-    return response.data;
+    return MOCK_LEVELS.filter(l => l.chapterId === chapterId).map(l => ({ ...l, screens: undefined }));
   }
 
   async getLevelDetail(id: number): Promise<Level> {
-    const response = await this.get(`/levels/${id}/detail`);
-    return response.data;
+    const level = MOCK_LEVELS.find(l => l.id === id);
+    if (level) return { ...level, screens: undefined };
+    throw new Error("Level not found");
   }
 
   async startLevel(id: number): Promise<{ sessionId: number; level: Level; currentScreen: Screen }> {
-    const response = await this.post(`/levels/${id}/start`);
-    return response.data;
+    return mockStartLevel(id);
   }
 
-  // ==================== Session Management ====================
-  /**
-   * Navigate to next screen in game session
-   * @param sessionId - Game session ID
-   */
-  async navigateToNextScreen(sessionId: number): Promise<{
-    sessionId: number;
-    currentScreen: Screen;
-    progress: {
-      completedScreens: number;
-      totalScreens: number;
-      percentage: number;
+  async navigateToNextScreen(sessionId: number): Promise<any> {
+    return mockNavigateToNextScreen(sessionId);
+  }
+
+  async submitAnswer(sessionId: number, answerId: string | string[]): Promise<any> {
+    return mockSubmitAnswer(sessionId, answerId);
+  }
+
+  async submitTimeline(sessionId: number, eventOrder: string[]): Promise<any> {
+    return mockSubmitTimeline(sessionId, eventOrder);
+  }
+
+  async collectClue(_levelId: number, clueId: string): Promise<any> {
+    return {
+      item: { id: clueId, name: "Static Item", factPopup: "Mock Fact" },
+      pointsEarned: 10,
+      totalScore: 10,
+      progress: { collected: 1, required: 1, allCollected: true }
     };
-    levelFinished?: boolean;
-    finalScore?: number;
-    pointsEarned?: number; // ⚡ Added for animation
-  }> {
-    const response = await this.post(`/sessions/${sessionId}/next-screen`);
-    return response.data;
   }
 
-  /**
-   * Submit answer for QUIZ screen
-   * @param sessionId - Game session ID
-   * @param answerId - Selected answer ID
-   */
-  async submitAnswer(
-    sessionId: number,
-    answerId: string | string[],
-  ): Promise<{
-    isCorrect: boolean;
-    pointsEarned: number;
-    totalScore: number;
-    explanation?: string;
-    correctAnswer?: string;
-  }> {
-    const response = await this.post(`/sessions/${sessionId}/submit-answer`, { answerId });
-    return response.data;
+  async completeLevel(levelId: number, score: number, timeSpent: number): Promise<CompleteLevelResponse> {
+    return mockCompleteLevel(levelId, score, timeSpent);
   }
 
-  /**
-   * Submit timeline order for TIMELINE screen
-   * @param sessionId - Game session ID
-   * @param eventOrder - Array of event IDs in order
-   */
-  async submitTimeline(
-    sessionId: number,
-    eventOrder: string[],
-  ): Promise<{
-    isCorrect: boolean;
-    pointsEarned?: number;
-    totalScore?: number;
-    correctOrder?: string[];
-  }> {
-    const response = await this.post(`/sessions/${sessionId}/submit-timeline`, { eventOrder });
-    return response.data;
-  }
-
-  /**
-   * Collect clue/item for HIDDEN_OBJECT screen
-   * @param levelId - Level ID
-   * @param clueId - Clue/item ID to collect
-   */
-  async collectClue(
-    levelId: number,
-    clueId: string,
-  ): Promise<{
-    item: {
-      id: string;
-      name: string;
-      factPopup: string;
-    };
-    pointsEarned: number;
-    totalScore: number;
-    progress: {
-      collected: number;
-      required: number;
-      allCollected: boolean;
-    };
-  }> {
-    const response = await this.post(`/levels/${levelId}/collect-clue`, { clueId });
-    return response.data;
-  }
-
-  /**
-   * Complete level
-   * @param levelId - Level ID
-   * @param score - Final score
-   * @param timeSpent - Time spent in seconds
-   */
-  async completeLevel(
-    levelId: number,
-    score: number,
-    timeSpent: number,
-  ): Promise<CompleteLevelResponse> {
-    const response = await this.post(`/levels/${levelId}/complete`, { score, timeSpent });
-    return response.data;
-  }
-
-  // ==================== Leaderboard ====================
-  async getLeaderboard(
-    type: "global" | "points" | "level" | "checkins" = "points",
-    limit: number = 20,
-  ): Promise<LeaderboardEntry[]> {
-    const response = await this.get("/leaderboard", { type, limit });
-    return response.data;
+  async getLeaderboard(_type: string = "points", _limit: number = 20): Promise<LeaderboardEntry[]> {
+    return [];
   }
 
   async claimDailyReward(): Promise<{ coins: number; petals: number }> {
-    const response = await this.get("/daily-reward");
-    return response.data;
+    return { coins: 10, petals: 1 };
   }
 
-  // ==================== Admin Leaderboard Actions ====================
-  async resetUserScore(userId: number): Promise<{ success: boolean; message: string }> {
-    const response = await this.post("/leaderboard/reset", { userId });
-    return response.data;
+  async resetUserScore(_userId: number): Promise<{ success: boolean; message: string }> {
+    return { success: true, message: "Reset" };
   }
 
-  // ==================== Museum ====================
-  async getMuseum(): Promise<{
-    isOpen: boolean;
-    level: number;
-    incomePerHour: number;
-    totalIncomeGenerated: number;
-    pendingIncome: number;
-    hoursAccumulated: number;
-    capped: boolean;
-    characters: string[];
-    artifacts: {
-      artifactId: number;
-      name: string;
-      image: string;
-      acquiredAt: string;
-    }[];
-    views: number;
-    canCollect: boolean;
-    nextCollectionIn: string;
-  }> {
-    const response = await this.get("/museum");
-    return response.data;
+  async getMuseum(): Promise<any> {
+    return {
+      isOpen: true, level: 1, incomePerHour: 0, totalIncomeGenerated: 0, pendingIncome: 0,
+      hoursAccumulated: 0, capped: false, characters: [], artifacts: [], views: 0,
+      canCollect: false, nextCollectionIn: ""
+    };
   }
 
-  /**
-   * Toggle museum open/close status
-   * @param isOpen - true to open, false to close
-   */
-  async toggleMuseum(isOpen: boolean): Promise<{
-    isOpen: boolean;
-    incomePerHour: number;
-  }> {
-    const response = await this.post("/museum/toggle", { isOpen });
-    return response.data;
+  async toggleMuseum(isOpen: boolean): Promise<any> {
+    return { isOpen, incomePerHour: 0 };
   }
 
-  /**
-   * Collect accumulated museum income
-   */
-  async collectMuseumIncome(): Promise<{
-    collected: number;
-    totalCoins: number;
-    totalMuseumIncome: number;
-    nextCollectionIn: string;
-  }> {
-    const response = await this.post("/museum/collect");
-    return response.data;
+  async collectMuseumIncome(): Promise<any> {
+    return { collected: 0, totalCoins: 0, totalMuseumIncome: 0, nextCollectionIn: "" };
   }
 
-  // ==================== Badges & Achievements ====================
   async getBadges(): Promise<Badge[]> {
-    const response = await this.get("/badges");
-    return response.data;
+    return [];
   }
 
   async getAchievements(): Promise<Achievement[]> {
-    const response = await this.get("/achievements");
-    return response.data;
+    return [];
   }
 
-  // ==================== Shop & Inventory ====================
   async getShopItems(): Promise<any[]> {
-    const response = await this.get("/shop");
-    return response.data;
+    return [];
   }
 
-  /**
-   * Purchase item from shop
-   * @param itemId - Item ID to purchase
-   * @param quantity - Quantity to purchase (default: 1)
-   */
-  async purchaseItem(
-    itemId: number,
-    quantity: number = 1,
-  ): Promise<{
-    item: {
-      id: number;
-      name: string;
-      type: string;
-    };
-    quantity: number;
-    totalCost: number;
-    remainingCoins: number;
-  }> {
-    const response = await this.post("/shop/purchase", { itemId, quantity });
-    return response.data;
+  async purchaseItem(itemId: number, quantity: number = 1): Promise<any> {
+    return { item: { id: itemId, name: "Item", type: "item" }, quantity, totalCost: 0, remainingCoins: 100 };
   }
 
-  /**
-   * Get user inventory
-   */
-  async getInventory(): Promise<{
-    items: Array<{
-      itemId: number;
-      name: string;
-      type: string;
-      quantity: number;
-      acquiredAt: string;
-    }>;
-  }> {
-    const response = await this.get("/inventory");
-    return response.data;
+  async getInventory(): Promise<any> {
+    return { items: [] };
   }
 
-  /**
-   * Use item from inventory
-   * @param itemId - Item ID to use
-   * @param targetId - Target ID (e.g., level ID for hint)
-   */
-  async useItem(
-    itemId: number,
-    targetId?: number,
-  ): Promise<{
-    item: {
-      id: number;
-      name: string;
-    };
-    effect: string;
-  }> {
-    const response = await this.post("/inventory/use", { itemId, targetId });
-    return response.data;
+  async useItem(itemId: number, _targetId?: number): Promise<any> {
+    return { item: { id: itemId, name: "Used Item" }, effect: "None" };
   }
 
-  // ==================== QR Scanning ====================
-  /**
-   * Scan QR code at heritage site
-   * @param code - QR code value
-   * @param latitude - User's latitude
-   * @param longitude - User's longitude
-   */
-  async scanObject(
-    code: string,
-    latitude?: number,
-    longitude?: number,
-  ): Promise<{
-    artifact: {
-      id: number;
-      name: string;
-      description: string;
-      image: string;
+  async scanObject(_code: string, _latitude?: number, _longitude?: number): Promise<any> {
+    return {
+      artifact: { id: 1, name: "Mock Artifact", description: "Mock", image: "" },
+      rewards: { coins: 10, petals: 1 },
+      newTotals: { coins: 100, petals: 10 },
+      isNewDiscovery: false
     };
-    rewards: {
-      coins: number;
-      petals: number;
-      character?: string;
-    };
-    newTotals: {
-      coins: number;
-      petals: number;
-    };
-    isNewDiscovery: boolean;
-  }> {
-    const response = await this.post("/scan", { code, latitude, longitude });
-    return response.data;
   }
 
-  /**
-   * Check-in at location via QR
-   */
-  async checkIn(locationId: number): Promise<{
-    pointsEarned: number;
-    locationName: string;
-    totalCheckins: number;
-  }> {
-    const response = await this.post("/checkin", { locationId });
-    return response.data;
+  async checkIn(_locationId: number): Promise<any> {
+    return { pointsEarned: 10, locationName: "Mock Location", totalCheckins: 1 };
   }
 
-  /**
-   * Get user scan and check-in history
-   */
-  async getScanHistory(): Promise<{
-    history: Array<{
-      id: number;
-      userId: number;
-      objectId: number;
-      type: "checkin" | "collect_artifact";
-      scannedAt: string;
-      scanCode: string;
-      objectName: string;
-      objectImage: string;
-      rewards: Array<{ amount: number; currency: string }>;
-    }>;
-    stats: {
-      totalCheckins: number;
-      totalArtifacts: number;
-      uniqueSites: number;
-      totalCoinsEarned: number;
-      totalPetalsEarned: number;
-    };
-  }> {
-    const response = await this.get("/scan-history");
-    return response.data;
+  async getScanHistory(): Promise<any> {
+    return { history: [], stats: { totalCheckins: 0, totalArtifacts: 0, uniqueSites: 0, totalCoinsEarned: 0, totalPetalsEarned: 0 } };
   }
 
-  /**
-   * Use a hint charge to get a spoiler/hint
-   * @param levelId - Current level ID
-   */
-  async useHintCharge(levelId: number): Promise<{
-    success: boolean;
-    hint: string;
-    remainingCharges: number;
-    newTotals?: {
-      coins: number;
-      petals: number;
-    };
-  }> {
-    const response = await this.post(`/levels/${levelId}/use-hint`);
-    return response.data;
+  async useHintCharge(_levelId: number): Promise<any> {
+    return { success: true, hint: "This is a static mock hint.", remainingCharges: 3 };
   }
 }
 
 export const gameService = new GameService();
 export default gameService;
+

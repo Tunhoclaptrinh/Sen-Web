@@ -21,6 +21,12 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
 }) => {
     const { user, isAuthenticated } = useSelector((state: RootState) => state.auth);
 
+    // Mock mode: bypass auth check entirely to allow guest access
+    const isMockMode = import.meta.env.VITE_ENABLE_MOCK === 'true';
+    if (isMockMode) {
+        return <>{children}</>;
+    }
+
     // Not authenticated - redirect to login
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;

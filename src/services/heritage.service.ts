@@ -1,267 +1,142 @@
-import ReviewableBaseService from "./reviewable.service";
-import apiClient from "@/config/axios.config";
 import type {
   HeritageSite,
-  HeritageSiteDTO,
-  HeritageType,
-  HeritageSearchParams,
-  HeritageWithDistance,
-  TimelineEvent,
   BaseApiResponse,
-  QueryParams,
 } from "@/types";
-import {logger} from "@/utils/logger.utils";
 
-/**
- * Heritage Service
- * Handles all operations related to Heritage Sites
- */
-class HeritageService extends ReviewableBaseService<HeritageSite, HeritageSiteDTO, HeritageSiteDTO> {
-  constructor() {
-    super("/heritage-sites");
+const MOCK_HERITAGE_SITES = [
+  {
+    id: 1,
+    name: "Bánh Quy Khuê Văn Các",
+    image: "/src/assets/images/products/cookie_one_pillar.png",
+    type: "MONUMENT",
+    rating: 4.9,
+    totalReviews: 128,
+    region: "Văn Miếu",
+    unescoListed: true,
+    description: "Mẫu bánh quy biểu tượng cho trí tuệ và truyền thống hiếu học của dân tộc. Từng đường nét kiến trúc của Khuê Văn Các được tái hiện tỉ mỉ trên lớp vỏ bánh giòn tan, thơm mùi bơ Pháp.",
+    shortDescription: "Biểu tượng trí tuệ Hà Thành giòn tan vị bơ.",
+    ticketPrice: 150000,
+    address: "Văn Miếu - Quốc Tử Giám, Đống Đa, Hà Nội",
+    images: ["/src/assets/images/products/cookie_one_pillar.png", "/src/assets/images/products/cookie_gift_boxes.png"],
+    historicalContext: "Khuê Văn Các được xây dựng năm 1805 dưới thời vua Gia Long, là nơi hội tụ tinh hoa đạo học.",
+    culturalSignificance: "Ngày nay, hình ảnh này đại diện cho sự hiếu học và khát vọng vươn tới tầm cao tri thức."
+  },
+  {
+    id: 2,
+    name: "Bánh Quy Tháp Rùa",
+    image: "/src/assets/images/products/hero_cookies.png",
+    type: "TEMPLE",
+    rating: 4.8,
+    totalReviews: 95,
+    region: "Hoàn Kiếm",
+    description: "Vị bơ béo ngậy kết hợp cùng hình ảnh Tháp Rùa cổ kính giữa lòng Hà Nội. Sản phẩm là sự kết hợp hoàn hảo giữa ẩm thực hiện đại và biểu tượng văn hóa ngàn năm.",
+    shortDescription: "Tâm điểm văn hóa Thăng Long trong từng thớ bánh.",
+    ticketPrice: 150000,
+    address: "Hồ Hoàn Kiếm, Hà Nội",
+    images: ["/src/assets/images/products/hero_cookies.png", "/src/assets/images/products/cookie_gift_boxes.png"],
+    historicalContext: "Tháp Rùa đứng sừng sững giữa hồ Gươm, gắn liền với huyền tích Lê Lợi trả gươm báu.",
+    culturalSignificance: "Biểu tượng của lòng yêu nước và khát vọng hòa bình của dân tộc Việt Nam."
+  },
+  {
+    id: 3,
+    name: "Bánh Quy Chùa Một Cột",
+    image: "/src/assets/images/products/cookie_gift_boxes.png",
+    type: "TEMPLE",
+    rating: 5.0,
+    totalReviews: 210,
+    region: "Ba Đình",
+    description: "Đóa sen nở trên mặt nước được tái hiện tinh xảo trên từng miếng bánh quy. Hương vị thanh tao, ngọt dịu như chính tâm hồn người Tràng An.",
+    ticketPrice: 180000,
+    address: "Chùa Một Cột, Ba Đình, Hà Nội"
+  },
+  {
+    id: 4,
+    name: "Bánh Quy Hoàng Thành",
+    image: "/src/assets/images/products/cookie_one_pillar.png",
+    type: "HISTORIC_BUILDING",
+    rating: 4.7,
+    totalReviews: 64,
+    region: "Hoàng Diệu",
+    description: "Mang hương vị Cốm Hà Nội đặc trưng, gói gọn tinh hoa nghìn năm văn hiến. Mỗi hộp bánh là một chuyến hành trình về với cội nguồn lịch sử.",
+    ticketPrice: 165000,
+    address: "Hoàng Thành Thăng Long, Hà Nội"
   }
+] as any[];
 
-  /**
-   * Get multiple heritage sites by IDs
-   */
-  async getByIds(ids: number[] | string[]): Promise<BaseApiResponse<HeritageSite[]>> {
-    const idString = Array.isArray(ids) ? ids.join(",") : ids;
-    return this.getAll({ids: idString});
-  }
-
-  /**
-   * Get nearby heritage sites based on coordinates
-   */
-  async getNearby(
-    latitude: number,
-    longitude: number,
-    radius: number = 10,
-    params: QueryParams = {},
-  ): Promise<BaseApiResponse<HeritageWithDistance[]>> {
-    try {
-      const queryParams = {
-        latitude,
-        longitude,
-        radius,
-        ...params,
-      };
-
-      const queryString = this.buildQueryString(queryParams);
-      const url = `${this.endpoint}/nearby?${queryString}`;
-
-      const response = await apiClient.get<BaseApiResponse<HeritageWithDistance[]>>(url);
-
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-        message: response.message,
-      };
-    } catch (error) {
-      logger.error("[Heritage] getNearby error:", error);
-      throw error;
-    }
-  }
-
-  /**
-   * Get artifacts of a heritage site
-   */
-  async getArtifacts(id: number | string, params: QueryParams = {}): Promise<BaseApiResponse<any[]>> {
-    try {
-      const queryString = this.buildQueryString(params);
-      const url = queryString ? `${this.endpoint}/${id}/artifacts?${queryString}` : `${this.endpoint}/${id}/artifacts`;
-
-      const response = await apiClient.get<BaseApiResponse<any[]>>(url);
-
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-        pagination: response.pagination ?? response.metadata,
-        message: response.message,
-      };
-    } catch (error) {
-      logger.error("[Heritage] getArtifacts error:", error);
-      throw error;
-    }
-  }
-
-  /**
-   * Get timeline events of a heritage site
-   */
-  async getTimeline(id: number | string): Promise<BaseApiResponse<TimelineEvent[]>> {
-    try {
-      const response = await apiClient.get<BaseApiResponse<TimelineEvent[]>>(`${this.endpoint}/${id}/timeline`);
-
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-        message: response.message,
-      };
-    } catch (error) {
-      logger.error("[Heritage] getTimeline error:", error);
-      throw error;
-    }
-  }
-
-  /**
-   * Get heritage sites by region
-   */
-  async getByRegion(region: string, params: QueryParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      region,
-      ...params,
-    });
-  }
-
-  /**
-   * Get heritage sites by type
-   */
-  async getByType(type: HeritageType, params: QueryParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      type,
-      ...params,
-    });
-  }
-
-  /**
-   * Get UNESCO listed heritage sites
-   */
-  async getUNESCO(params: QueryParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      unescoListed: true,
-      ...params,
-    });
-  }
-
-  /**
-   * Get featured heritage sites (sorted by rating)
-   */
-  async getFeatured(limit: number = 10): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      _sort: "views,rating",
-      _order: "desc,desc",
-      _limit: limit,
-    });
-  }
-
-  /**
-   * Get popular heritage sites (sorted by views)
-   */
-  async getPopular(limit: number = 10): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      _sort: "views",
-      _order: "desc",
-      _limit: limit,
-    });
-  }
-
-  /**
-   * Search heritage sites with advanced filters
-   */
-  async searchWithFilters(query: string, filters: HeritageSearchParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.search(query, filters);
-  }
-
-  /**
-   * Get heritage sites by cultural period
-   */
-  async getByCulturalPeriod(period: string, params: QueryParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    return this.getAll({
-      culturalPeriod: period,
-      ...params,
-    });
-  }
-
-  /**
-   * Get heritage sites with entrance fee filter
-   */
-  async getByEntranceFee(maxFee: number, params: QueryParams = {}): Promise<BaseApiResponse<HeritageSite[]>> {
-    const allSites = await this.getAll(params);
-
-    if (!allSites.data) return allSites;
-
-    const filtered = allSites.data.filter((site) => !site.entranceFee || site.entranceFee <= maxFee);
-
+class HeritageService {
+  async getAll(_params: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
     return {
-      ...allSites,
-      data: filtered,
+      success: true,
+      data: MOCK_HERITAGE_SITES,
+      message: "Success",
+      pagination: {
+        page: 1, limit: 10, total: MOCK_HERITAGE_SITES.length, totalPages: 1
+      }
     };
   }
 
-  /**
-   * Increment view count
-   */
-  async incrementViews(id: number | string): Promise<void> {
-    try {
-      await apiClient.post(`${this.endpoint}/${id}/view`);
-    } catch (error) {
-      logger.warn("[Heritage] incrementViews failed:", error);
-    }
+  async getById(id: number | string): Promise<BaseApiResponse<HeritageSite>> {
+    const item = MOCK_HERITAGE_SITES.find(s => s.id === Number(id)) || MOCK_HERITAGE_SITES[0];
+    return {
+      success: true,
+      data: item,
+      message: "Success"
+    };
   }
 
-  /**
-   * Get related heritage sites (same type or region)
-   */
-  async getRelated(id: number | string, limit: number = 6): Promise<BaseApiResponse<HeritageSite[]>> {
-    try {
-      const response = await apiClient.get<BaseApiResponse<HeritageSite[]>>(
-        `${this.endpoint}/${id}/related?_limit=${limit}`,
-      );
-
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-      };
-    } catch (error) {
-      logger.error("[Heritage] getRelated error:", error);
-      throw error;
-    }
+  async search(_query: string, _filters: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
   }
-  /**
-   * Get heritage site statistics
-   * Aggregates data by making parallel requests for counts
-   */
+
+  async getNearby(_lat: number, _lng: number, _rad: number = 10, _params: any = {}): Promise<BaseApiResponse<any[]>> {
+    return { success: true, data: MOCK_HERITAGE_SITES, message: "Success" };
+  }
+
+  async getArtifacts(_id: number | string, _params: any = {}): Promise<BaseApiResponse<any[]>> {
+    return { success: true, data: [], message: "Success" };
+  }
+
+  async getTimeline(_id: number | string): Promise<BaseApiResponse<any[]>> {
+    return { success: true, data: [], message: "Success" };
+  }
+
+  async getByRegion(_region: string, _params: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async getByType(_type: string, _params: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async getUNESCO(_params: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async getFeatured(_limit: number = 10): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async getPopular(_limit: number = 10): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async getRelated(_id: number | string, _limit: number = 6): Promise<BaseApiResponse<HeritageSite[]>> {
+    return this.getAll();
+  }
+
+  async incrementViews(_id: number | string): Promise<void> {}
+
   async getStats(): Promise<BaseApiResponse<any>> {
-    try {
-      const [total, unesco, north, center, south] = await Promise.all([
-        this.getAll({limit: 1}),
-        this.getUNESCO({limit: 1}),
-        this.getByRegion("Bắc", {limit: 1}),
-        this.getByRegion("Trung", {limit: 1}),
-        this.getByRegion("Nam", {limit: 1}),
-      ]);
-
-      return {
-        success: true,
-        data: {
-          total: total.pagination?.total || 0,
-          unesco: unesco.pagination?.total || 0,
-          region: {
-            north: north.pagination?.total || 0,
-            center: center.pagination?.total || 0,
-            south: south.pagination?.total || 0,
-          },
-        },
-      };
-    } catch (error) {
-      return {success: false, message: "Failed to load stats", data: null};
-    }
+    return {
+      success: true,
+      data: { total: MOCK_HERITAGE_SITES.length, unesco: 1, region: { north: 4, center: 0, south: 0 } }
+    };
   }
 
-  /**
-   * Get heritage locations for map
-   */
   async getLocations(): Promise<BaseApiResponse<any[]>> {
-    try {
-      const response = await apiClient.get<BaseApiResponse<any[]>>(`${this.endpoint}/locations`);
-      return {
-        success: response.success ?? true,
-        data: response.data ?? [],
-      };
-    } catch (error) {
-      logger.error("[Heritage] getLocations error:", error);
-      return {success: false, message: "Failed to load locations", data: []};
-    }
+    return { success: true, data: MOCK_HERITAGE_SITES };
   }
 }
 
 export default new HeritageService();
+
