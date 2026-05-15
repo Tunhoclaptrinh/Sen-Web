@@ -13,6 +13,7 @@ export * from "./notification.types";
 export * from "./history.types";
 export * from "./quest.types";
 export * from "./review.types";
+export * from "./learning.types";
 
 // Common Types
 

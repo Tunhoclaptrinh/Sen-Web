@@ -1,44 +1,242 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sen.vn/</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sen.vn/artifacts</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/artifacts</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sen.vn/exhibitions</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/artifacts/1</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/10</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/11</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/12</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/2</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/3</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/4</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/5</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/6</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/7</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/8</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/artifacts/9</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/exhibitions</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sen.vn/heritage-sites</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/exhibitions/1</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/exhibitions/2</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sen.vn/history</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/1</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/10</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/11</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/12</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/13</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/2</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/3</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/4</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/6</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/7</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/8</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/heritage-sites/9</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sen.vn/poster</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/history/1</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/11</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/2</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/6</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/7</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/8</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/history/9</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sen-culture.iuptit.com/poster</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://sen.vn/poster-only</loc>
-    <lastmod>2026-05-15T10:50:35.327Z</lastmod>
+    <loc>https://sen-culture.iuptit.com/poster-only</loc>
+    <lastmod>2026-05-13T13:47:44.151Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>

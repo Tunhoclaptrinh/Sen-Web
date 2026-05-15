@@ -59,7 +59,7 @@ const QuizContent: React.FC<QuizContentProps> = ({
         </Text>
 
         <div className="questions-list">
-          {quiz.questions.map((q, idx) => {
+          {quiz.questions.map((q: any, idx: number) => {
             const qKey = q.id !== undefined ? q.id : idx;
             return (
               <div key={qKey} className="question-item" style={{ marginBottom: 48 }}>
@@ -81,7 +81,7 @@ const QuizContent: React.FC<QuizContentProps> = ({
                   className="quiz-options-group"
                 >
                   <Row gutter={[0, 0]}>
-                    {q.options.map((option, optIdx) => (
+                    {q.options.map((option: any, optIdx: number) => (
                       <Col span={24} key={optIdx}>
                         <Radio value={optIdx} className="quiz-option-wrapper">
                           <div className="opt-content">

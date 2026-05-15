@@ -84,6 +84,15 @@ class HeritageService {
     };
   }
 
+  async getByIds(ids: (number | string)[]): Promise<BaseApiResponse<HeritageSite[]>> {
+    const items = MOCK_HERITAGE_SITES.filter(s => ids.map(id => Number(id)).includes(s.id));
+    return {
+      success: true,
+      data: items,
+      message: "Success"
+    };
+  }
+
   async search(_query: string, _filters: any = {}): Promise<BaseApiResponse<HeritageSite[]>> {
     return this.getAll();
   }
@@ -135,6 +144,14 @@ class HeritageService {
 
   async getLocations(): Promise<BaseApiResponse<any[]>> {
     return { success: true, data: MOCK_HERITAGE_SITES };
+  }
+
+  async create(_data: any): Promise<BaseApiResponse<HeritageSite>> {
+    return { success: true, data: MOCK_HERITAGE_SITES[0], message: "Created" };
+  }
+
+  async update(_id: number | string, _data: any): Promise<BaseApiResponse<HeritageSite>> {
+    return { success: true, data: MOCK_HERITAGE_SITES[0], message: "Updated" };
   }
 }
 

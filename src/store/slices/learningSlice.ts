@@ -146,7 +146,7 @@ export const submitQuiz = createAsyncThunk(
         { rejectWithValue, dispatch }
     ) => {
         try {
-            // @ts-ignore - Type mismatch with service, will be fixed in service layer
+            // @ts-ignore
             const result = await learningService.submitQuiz(params.pathId, params.moduleId, params.answers);
             // Refresh progress after quiz submission
             dispatch(fetchPathProgress(params.pathId));
@@ -199,7 +199,7 @@ const learningSlice = createSlice({
             })
             .addCase(fetchPathDetail.fulfilled, (state, action) => {
                 state.pathsLoading = false;
-                state.currentPath = action.payload;
+                state.currentPath = action.payload as any;
             })
             .addCase(fetchPathDetail.rejected, (state, action) => {
                 state.pathsLoading = false;
@@ -244,7 +244,7 @@ const learningSlice = createSlice({
             })
             .addCase(fetchModuleDetail.fulfilled, (state, action) => {
                 state.moduleLoading = false;
-                state.currentModule = action.payload;
+                state.currentModule = action.payload as any;
             })
             .addCase(fetchModuleDetail.rejected, (state, action) => {
                 state.moduleLoading = false;
@@ -283,7 +283,8 @@ const learningSlice = createSlice({
             })
             .addCase(submitQuiz.fulfilled, (state, action) => {
                 state.moduleLoading = false;
-                state.successMessage = `Quiz completed! Score: ${action.payload.score}`;
+                const score = (action.payload as any).data?.score || 0;
+                state.successMessage = `Quiz completed! Score: ${score}`;
             })
             .addCase(submitQuiz.rejected, (state, action) => {
                 state.moduleLoading = false;

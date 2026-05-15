@@ -150,9 +150,9 @@ const HistoryDetailPage = () => {
 
   const checkFavoriteStatus = async (currentId: string) => {
     try {
-      const res = await favoriteService.check("article", currentId);
+      const res = await favoriteService.check("article", currentId) as any;
       if (res.data) {
-        setIsFavorite(res.data.isFavorited);
+        setIsFavorite(res.data.isFavorited || res.data === true);
       }
     } catch (error) {
       console.error("Error checking favorite status:", error);
@@ -162,9 +162,9 @@ const HistoryDetailPage = () => {
   const handleToggleFavorite = async () => {
     try {
       if (!id) return;
-      const res = await favoriteService.toggle("article", id);
+      const res = await favoriteService.toggle("article", id) as any;
       if (res.success && res.data) {
-        setIsFavorite(res.data.isFavorited);
+        setIsFavorite(res.data.isFavorited || res.data === true);
         message.success(res.message);
       }
     } catch (error) {

@@ -79,12 +79,12 @@ const ArtifactDetailPage = () => {
   const [showGame, setShowGame] = useState(false);
   const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
   const trackedProductIdRef = useRef<string | null>(null);
-  const [scrollY, setScrollY] = useState(0);
+//   const [scrollY, setScrollY] = useState(0);
   const [showFloatingBar, setShowFloatingBar] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      // setScrollY(window.scrollY);
       if (window.scrollY > 500) {
         setShowFloatingBar(true);
       } else {
@@ -366,7 +366,7 @@ const ArtifactDetailPage = () => {
   const artifactTypeLabel = artifact.artifactType
     ? t(`common.artifactTypes.${artifact.artifactType}`) || artifact.artifactType
     : t('artifact.detail.messages.unknownLocation');
-  const _conditionLabel = artifact.condition ? t(`common.artifactConditions.${artifact.condition.toLowerCase()}`) || artifact.condition : t('artifact.detail.messages.noInfo');
+  // const _conditionLabel = artifact.condition ? t(`common.artifactConditions.${artifact.condition.toLowerCase()}`) || artifact.condition : t('artifact.detail.messages.noInfo');
   const detailPath = id ? `/artifacts/${id}` : "/artifacts";
   const seoDescription = toMetaDescription(
     artifact.shortDescription || artifact.description || `${artifact.name} - thong tin hien vat van hoa`

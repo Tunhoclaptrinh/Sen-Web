@@ -137,6 +137,18 @@ class ArtifactService {
   async getByCreator(_creator: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
     return this.getAll();
   }
+
+  async create(_data: any): Promise<BaseApiResponse<Artifact>> {
+    return { success: true, data: { ...MOCK_ARTIFACTS[0], ..._data }, message: "Created" };
+  }
+
+  async update(_id: number | string, _data: any): Promise<BaseApiResponse<Artifact>> {
+    return { success: true, data: { ...MOCK_ARTIFACTS[0], id: Number(_id), ..._data }, message: "Updated" };
+  }
+
+  async delete(_id: number | string): Promise<BaseApiResponse<void>> {
+    return { success: true, data: undefined, message: "Deleted" };
+  }
 }
 
 export default new ArtifactService();

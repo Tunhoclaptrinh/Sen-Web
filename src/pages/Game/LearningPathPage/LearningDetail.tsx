@@ -106,7 +106,7 @@ const LearningDetail: React.FC = () => {
     let totalPoints = 0;
     let earnedPoints = 0;
 
-    questions.forEach((q, idx) => {
+    questions.forEach((q: any, idx: number) => {
       const questionPoint = q.point || 10;
       totalPoints += questionPoint;
       const qKey = q.id !== undefined ? q.id : idx;

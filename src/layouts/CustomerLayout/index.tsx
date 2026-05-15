@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "antd";
 import {
   UserOutlined,
@@ -12,7 +12,7 @@ import { fetchProgress } from "@/store/slices/gameSlice";
 import { SOUND_ASSETS } from "@/hooks/useSound";
 import { getImageUrl } from "@/utils/image.helper";
 import AudioSettingsPopover from "@/components/Game/AudioSettingsPopover";
-import { useGameSounds } from "@/hooks/useSound";
+// import { useGameSounds } from "@/hooks/useSound";
 import { SoundOutlined, MutedOutlined } from "@ant-design/icons";
 import UnifiedLayout from "../UnifiedLayout";
 import "./styles.less";

@@ -147,8 +147,23 @@ class GameService {
   async useHintCharge(_levelId: number): Promise<any> {
     return { success: true, hint: "This is a static mock hint.", remainingCharges: 3 };
   }
+
+  async getAll(..._args: any[]): Promise<any> {
+    return { success: true, data: MOCK_LEVELS };
+  }
+
+  async create(_data: any): Promise<any> {
+    return { success: true, data: {} };
+  }
+
+  async update(_id: number | string, _data: any): Promise<any> {
+    return { success: true, data: {} };
+  }
+
+  async delete(_id: number | string): Promise<any> {
+    return { success: true, data: {} };
+  }
 }
 
 export const gameService = new GameService();
 export default gameService;
-

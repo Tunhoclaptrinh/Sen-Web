@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+// import { useParams } from 'react-router-dom';
 import { CameraOutlined, VideoCameraOutlined, BuildOutlined } from '@ant-design/icons';
 import './styles.less';
 
@@ -26,7 +26,7 @@ declare global {
 }
 
 const StoryLanding: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  // const { id } = useParams<{ id: string }>();
   const [viewMode, setViewMode] = useState<'3d' | 'video'>('3d');
 
   return (

@@ -76,12 +76,12 @@ const HeritageDetailPage = () => {
   const [showGame, setShowGame] = useState(false);
   const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
   const trackedProductIdRef = useRef<string | null>(null);
-  const [scrollY, setScrollY] = useState(0);
+  // const [scrollY, setScrollY] = useState(0);
   const [showFloatingBar, setShowFloatingBar] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      // setScrollY(window.scrollY);
       if (window.scrollY > 500) {
         setShowFloatingBar(true);
       } else {
@@ -114,7 +114,7 @@ const HeritageDetailPage = () => {
     const handleImageClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (target.tagName === 'IMG' && target.closest('.article-body-content')) {
-        const src = (target as HTMLImageElement).src;
+        // const src = (target as HTMLImageElement).src;
         // Find if this image is in our existing gallery or show it individually
         setPreviewVisible(true);
       }
@@ -141,9 +141,9 @@ const HeritageDetailPage = () => {
 
   const checkFavoriteStatus = async (siteId: number) => {
     try {
-      const res = await favoriteService.check("heritageSite", siteId);
+      const res = await favoriteService.check("heritageSite", siteId) as any;
       if (res.success && res.data) {
-        setIsFavorite(res.data.isFavorited);
+        setIsFavorite(res.data.isFavorited || res.data === true);
       }
     } catch (error) {
       console.error("Failed to check favorite status", error);

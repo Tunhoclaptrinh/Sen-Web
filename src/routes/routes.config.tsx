@@ -1,12 +1,12 @@
 import React, { lazy, Suspense } from "react";
-import { RouteObject, Navigate } from "react-router-dom";
+import { RouteObject } from "react-router-dom";
 
 // Layouts
 import MainLayout from "@/layouts/MainLayout";
 import CustomerLayout from "@/layouts/CustomerLayout";
 import AuthLayout from "@/layouts/AuthLayout";
 import Loading from "@/components/common/Loading";
-import AuthGuard from "@/components/common/guards/AuthGuard";
+// import AuthGuard from "@/components/common/guards/AuthGuard";
 import { RoleGuard } from "./RouteGuards";
 
 // Lazy load pages
@@ -27,11 +27,11 @@ const ExhibitionBrowsePage = lazy(() => import("@/pages/Exhibition/ExhibitionBro
 const PublicExhibitionDetailPage = lazy(() => import("@/pages/Exhibition/ExhibitionDetailPage"));
 
 // Profile Pages
-const Profile = lazy(() => import("@/pages/Profile/Profile"));
-const LibraryPage = lazy(() => import("@/pages/Profile/Library/LibraryPage"));
-const FavoritesPage = lazy(() => import("@/pages/Profile/FavoritesPage"));
-const CollectionDetailPage = lazy(() => import("@/pages/Profile/Collections/CollectionDetailPage"));
-const NotificationsPage = lazy(() => import("@/pages/Notifications"));
+// const Profile = lazy(() => import("@/pages/Profile/Profile"));
+// const LibraryPage = lazy(() => import("@/pages/Profile/Library/LibraryPage"));
+// const FavoritesPage = lazy(() => import("@/pages/Profile/FavoritesPage"));
+// const CollectionDetailPage = lazy(() => import("@/pages/Profile/Collections/CollectionDetailPage"));
+// const NotificationsPage = lazy(() => import("@/pages/Notifications"));
 // const ReviewsPage = lazy(() => import("@/pages/Profile/ReviewsPage"));
 
 const NotFound = lazy(() => import("@/pages/NotFound"));
