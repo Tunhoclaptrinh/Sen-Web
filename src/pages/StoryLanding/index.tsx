@@ -26,7 +26,7 @@ declare global {
 }
 
 const StoryLanding: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  useParams<{ id: string }>();
   const [viewMode, setViewMode] = useState<'3d' | 'video'>('3d');
 
   return (

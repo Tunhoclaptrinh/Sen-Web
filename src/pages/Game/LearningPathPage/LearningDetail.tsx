@@ -24,7 +24,7 @@ const LearningDetail: React.FC = () => {
   // State
   const [loading, setLoading] = useState(true);
   const [module, setModule] = useState<LearningModule | null>(null);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitting, setSubmitting] = useState(false);
   const [currentStep, setCurrentStep] = useState<"content" | "quiz">("content");
   const [timeLeft, setTimeLeft] = useState(0);
@@ -67,9 +67,9 @@ const LearningDetail: React.FC = () => {
     }
   }, [id, fetchModuleDetail]);
 
-  const handleAnswerChange = (questionId: number, optionIndex: number) => {
+  const handleAnswerChange = (questionId: string, optionIndex: number) => {
     playClick();
-    setAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
+    setAnswers((prev) => ({ ...prev, [String(questionId)]: optionIndex }));
   };
 
   const handleNextStep = () => {
@@ -109,8 +109,8 @@ const LearningDetail: React.FC = () => {
     questions.forEach((q, idx) => {
       const questionPoint = q.point || 10;
       totalPoints += questionPoint;
-      const qKey = q.id !== undefined ? q.id : idx;
-      if (answers[qKey] === q.correctAnswer) {
+      const currentQKey = q.id !== undefined ? q.id : idx;
+      if (answers[String(currentQKey)] === q.correctAnswer) {
         earnedPoints += questionPoint;
       }
     });

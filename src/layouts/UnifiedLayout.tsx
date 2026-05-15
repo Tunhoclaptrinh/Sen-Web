@@ -2,8 +2,9 @@ import React from "react";
 import {ProLayout, ProLayoutProps} from "@ant-design/pro-components";
 import {Dropdown, Avatar, theme, Tag} from "antd";
 import {UserOutlined, LogoutOutlined} from "@ant-design/icons";
-import {useLocation, useNavigate} from "react-router-dom";
-const logo = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774362654/sen_web/static/src/assets/images/logo.png";
+import {useLocation} from "react-router-dom";
+import useTransitionNavigate from "@/hooks/useTransitionNavigate";
+// logo removed
 
 export interface UnifiedLayoutProps extends ProLayoutProps {
   user?: {
@@ -25,7 +26,7 @@ const UnifiedLayout: React.FC<UnifiedLayoutProps> = ({
   children,
   ...props
 }) => {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const location = useLocation();
   const {token} = theme.useToken();
 

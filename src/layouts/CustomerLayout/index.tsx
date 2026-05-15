@@ -1,28 +1,21 @@
-import React, { useState } from "react";
-import { Button } from "antd";
-import {
-  UserOutlined,
-  BookOutlined,
-} from "@ant-design/icons";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Button, Space } from "antd";
+import { Outlet, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { RootState } from "@/store";
-import { fetchProgress } from "@/store/slices/gameSlice";
 import { SOUND_ASSETS } from "@/hooks/useSound";
 import { getImageUrl } from "@/utils/image.helper";
 import AudioSettingsPopover from "@/components/Game/AudioSettingsPopover";
-import { useGameSounds } from "@/hooks/useSound";
 import { SoundOutlined, MutedOutlined } from "@ant-design/icons";
-import UnifiedLayout from "../UnifiedLayout";
 import "./styles.less";
-import { customerMenu } from "@/config/menu.config";
 import GameLanguageSwitcher from "@/components/Game/GameLanguageSwitcher";
 import { useTranslation } from "react-i18next";
+import useTransitionNavigate from "@/hooks/useTransitionNavigate";
 
 const CustomerLayout: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state: RootState) => state.auth);
   const location = useLocation();
@@ -30,11 +23,11 @@ const CustomerLayout: React.FC = () => {
   // BGM Logic
   const { isMuted, bgmVolume, selectedBgmKey, isBgmAutoMuted, userInteracted } = useSelector((state: RootState) => state.audio);
   const { currentLevel } = useSelector((state: RootState) => state.game);
-  const bgmAudioRef = React.useRef<HTMLAudioElement | null>(null);
-  const fadeRef = React.useRef<{ interval: NodeJS.Timeout | null, targetVolume: number }>({ interval: null, targetVolume: 0 });
+  const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeRef = useRef<{ interval: NodeJS.Timeout | null, targetVolume: number }>({ interval: null, targetVolume: 0 });
 
   // Handle User Interaction for Autoplay
-  React.useEffect(() => {
+  useEffect(() => {
     const handleInteraction = () => {
       if (!userInteracted) {
         dispatch({ type: 'audio/setUserInteracted' });
@@ -48,14 +41,11 @@ const CustomerLayout: React.FC = () => {
     };
   }, [userInteracted, dispatch]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     // 1. Resolve level music if it exists (check keys first, then assume path)
     const levelBgmRaw = currentLevel?.backgroundMusic;
     const levelBgmResolved = levelBgmRaw ? ((SOUND_ASSETS as any)[levelBgmRaw] || levelBgmRaw) : null;
     const hasLevelMusic = !!levelBgmResolved;
-
-    // 2. Synchronize auto-mute state for CustomBgmPlayer
-    // We only set it to true if there's actual level music playing
     if (isBgmAutoMuted !== hasLevelMusic) {
       dispatch({ type: 'audio/setBgmAutoMuted', payload: hasLevelMusic });
     }
@@ -84,7 +74,6 @@ const CustomerLayout: React.FC = () => {
     const targetVolume = (isMuted || !isGamePath || (hasLevelMusic ? false : isBgmAutoMuted)) ? 0 : bgmVolume;
 
 
-
     const fadeTo = (audio: HTMLAudioElement, target: number, onComplete?: () => void) => {
       if (fadeRef.current.interval) clearInterval(fadeRef.current.interval);
 
@@ -98,124 +87,110 @@ const CustomerLayout: React.FC = () => {
           return;
         }
 
-        const diff = safeTarget - audio.volume;
-        if (Math.abs(diff) < step) {
+        const current = audio.volume;
+        if (Math.abs(current - safeTarget) < step) {
           audio.volume = safeTarget;
           clearInterval(fadeRef.current.interval!);
-          fadeRef.current.interval = null;
           if (onComplete) onComplete();
         } else {
-          audio.volume += diff > 0 ? step : -step;
+          audio.volume = current + (current < safeTarget ? step : -step);
         }
       }, intervalTime);
-    };
-
-    const startPlayback = (audio: HTMLAudioElement) => {
-      if (!userInteracted) return;
-
-      audio.play().then(() => {
-        fadeTo(audio, targetVolume);
-      }).catch(e => {
-        console.warn("BGM Play failed:", e);
-        // Retry once on interaction if it failed due to some transient issue
-      });
     };
 
     if (!bgmAudioRef.current) {
       bgmAudioRef.current = new Audio(fullUrl);
       bgmAudioRef.current.loop = true;
       bgmAudioRef.current.volume = 0;
-      startPlayback(bgmAudioRef.current);
+      
+      if (userInteracted) {
+        bgmAudioRef.current.play().catch(e => console.log("BGM Play Error:", e));
+        fadeTo(bgmAudioRef.current, targetVolume);
+      }
     } else {
-      const currentSrc = new URL(bgmAudioRef.current.src, window.location.origin).href;
-
-      if (currentSrc !== fullUrl) {
-        // Transition: Fade Out -> Load New -> Play & Fade In
+      const isSameTrack = bgmAudioRef.current.src === fullUrl;
+      
+      if (!isSameTrack) {
         fadeTo(bgmAudioRef.current, 0, () => {
-          if (!bgmAudioRef.current) return;
-          bgmAudioRef.current.src = fullUrl;
-          bgmAudioRef.current.load(); // Explicitly load new source
-          startPlayback(bgmAudioRef.current);
+          if (bgmAudioRef.current) {
+            bgmAudioRef.current.src = fullUrl;
+            if (userInteracted) {
+              bgmAudioRef.current.play().catch(e => console.log("BGM Play Error:", e));
+              fadeTo(bgmAudioRef.current, targetVolume);
+            }
+          }
         });
       } else {
-        // Same track: just sync volume or start if interaction just happened
-        if (userInteracted && (bgmAudioRef.current.paused || bgmAudioRef.current.volume === 0)) {
-          startPlayback(bgmAudioRef.current);
-        } else {
-          fadeTo(bgmAudioRef.current, targetVolume);
-        }
+        fadeTo(bgmAudioRef.current, targetVolume);
       }
     }
 
-    return () => { };
-  }, [currentLevel?.id, currentLevel?.backgroundMusic, isMuted, bgmVolume, selectedBgmKey, isBgmAutoMuted, userInteracted]);
-
-  // Stop BGM when unmounting layout
-  React.useEffect(() => {
     return () => {
-      if (bgmAudioRef.current) {
-        bgmAudioRef.current.pause();
-        bgmAudioRef.current = null;
-      }
+      if (fadeRef.current.interval) clearInterval(fadeRef.current.interval);
     };
-  }, []);
-
-  React.useEffect(() => {
-    dispatch(fetchProgress() as any);
-  }, [dispatch, location.pathname]);
+  }, [location.pathname, isMuted, bgmVolume, selectedBgmKey, currentLevel, isBgmAutoMuted, userInteracted, dispatch]);
 
   const handleLogout = () => {
     dispatch(logout() as any);
-    navigate("/login");
+    navigate("/");
   };
 
-  const userMenuExtraItems = [
-    {
-      key: "profile",
-      icon: <UserOutlined />,
-      label: t('nav.profile'),
-      onClick: () => navigate("/profile"),
-    },
-    {
-      key: "collections",
-      icon: <BookOutlined />,
-      label: t('nav.library'),
-      onClick: () => navigate("/profile/library"),
-    },
-    {
-      type: "divider",
-    },
-  ];
-
   return (
-    <div className="customer-layout-wrapper sen-hoa-premium">
-      <UnifiedLayout
-        menu={{
-          request: async () => customerMenu.map(item => ({
-            ...item,
-            name: item.disabled && item.key?.startsWith('group-')
-              ? t(`gameMenu.groups.${item.key.replace('group-', '')}`)
-              : t(`gameMenu.items.${item.key}`)
-          }))
-        }}
-        user={user || undefined}
-        onLogout={handleLogout}
-        userMenuExtraItems={userMenuExtraItems}
-        navTheme="light"
-        actionsRender={() => [
-          <GameLanguageSwitcher key="lang" />,
-          <AudioSettingsPopover key="audio">
-            <Button
-              type="text"
-              className="header-action-btn"
-              icon={isMuted ? <MutedOutlined /> : <SoundOutlined />}
-              title={t('header.audioSettings')}
-            />
-          </AudioSettingsPopover>,
-        ]}
-      >
+    <div className="customer-layout">
+      {/* Header Overlay */}
+      <div className="customer-header">
+        <div className="header-left">
+          <Button 
+            className="back-btn" 
+            icon={<span className="back-icon">←</span>}
+            onClick={() => navigate(-1)}
+          >
+            {t('common.back')}
+          </Button>
+        </div>
+        
+        <div className="header-center">
+          <div className="game-brand" onClick={() => navigate("/game/dashboard")}>
+            <span className="brand-sen">SEN</span>
+            <span className="brand-web">Journey</span>
+          </div>
+        </div>
+
+        <div className="header-right">
+          <Space size="middle">
+            <GameLanguageSwitcher />
+            
+            <AudioSettingsPopover>
+              <Button 
+                type="text" 
+                icon={isMuted ? <MutedOutlined /> : <SoundOutlined />} 
+                className="audio-btn"
+              />
+            </AudioSettingsPopover>
+
+            <div className="user-info" onClick={() => navigate("/profile")}>
+              <span className="username">{user?.name}</span>
+              <img 
+                src={user?.avatar ? getImageUrl(user.avatar) : "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"} 
+                alt="avatar" 
+                className="user-avatar" 
+              />
+            </div>
+            
+            <Button 
+              type="text" 
+              onClick={handleLogout}
+              className="logout-btn"
+            >
+              {t('nav.logout')}
+            </Button>
+          </Space>
+        </div>
+      </div>
+
+      <div className="customer-content">
         <Outlet />
-      </UnifiedLayout>
+      </div>
     </div>
   );
 };

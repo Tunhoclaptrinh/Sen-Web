@@ -134,6 +134,14 @@ class ArtifactService {
     return this.getById(_id);
   }
 
+  async create(_payload: any): Promise<BaseApiResponse<Artifact>> {
+    return this.getById(1);
+  }
+
+  async update(_id: number | string, _payload: any): Promise<BaseApiResponse<Artifact>> {
+    return this.getById(_id);
+  }
+
   async getByCreator(_creator: string, _params: any = {}): Promise<BaseApiResponse<Artifact[]>> {
     return this.getAll();
   }

@@ -6,4 +6,11 @@ export default {
   deleteCollection: async () => ({}),
   addItemToCollection: async () => ({}),
   removeItemFromCollection: async () => ({}),
+  getAll: async () => ({ success: true, data: [] }),
+  addItem: async (_collectionId: number, _payload: any) => ({ success: true, message: "", data: { id: _collectionId, userId: 1, name: "", items: [], totalItems: 0, isPublic: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } }),
+  create: async (_payload: any) => ({ success: true, data: { id: 1, userId: 1, name: _payload?.name || "", items: [], totalItems: 0, isPublic: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } }),
+  getById: async (_id?: number | string) => ({ success: true, data: { id: Number(_id) || 1, userId: 1, name: "", items: [], totalItems: 0, isPublic: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } }),
+  update: async (_id?: number | string, _payload?: any) => ({ success: true, data: { id: Number(_id) || 1, userId: 1, name: _payload?.name || "", items: [], totalItems: 0, isPublic: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }, message: "" }),
+  delete: async (_id?: number | string) => ({ success: true, message: "" }),
+  removeItem: async (_collectionId?: number | string, _itemId?: number | string, _type?: string) => ({ success: true, data: { id: Number(_collectionId) || 1, userId: 1, name: "", items: [], totalItems: 0, isPublic: false, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } }),
 };

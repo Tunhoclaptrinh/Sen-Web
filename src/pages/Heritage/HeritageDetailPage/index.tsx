@@ -76,17 +76,11 @@ const HeritageDetailPage = () => {
   const [showGame, setShowGame] = useState(false);
   const [selectedLevelId, setSelectedLevelId] = useState<number | null>(null);
   const trackedProductIdRef = useRef<string | null>(null);
-  const [scrollY, setScrollY] = useState(0);
   const [showFloatingBar, setShowFloatingBar] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY);
-      if (window.scrollY > 500) {
-        setShowFloatingBar(true);
-      } else {
-        setShowFloatingBar(false);
-      }
+      setShowFloatingBar(window.scrollY > 500);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -114,7 +108,6 @@ const HeritageDetailPage = () => {
     const handleImageClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (target.tagName === 'IMG' && target.closest('.article-body-content')) {
-        const src = (target as HTMLImageElement).src;
         // Find if this image is in our existing gallery or show it individually
         setPreviewVisible(true);
       }

@@ -107,6 +107,10 @@ class GameService {
     return [];
   }
 
+  async getAll(_params?: any): Promise<{ success: boolean; data: any[] }> {
+    return { success: true, data: [] };
+  }
+
   async getAchievements(): Promise<Achievement[]> {
     return [];
   }

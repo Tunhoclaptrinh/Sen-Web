@@ -2,14 +2,14 @@ import React from "react";
 import { Card, Typography, Radio, Space, Row, Col, Tag } from "antd";
 import { QuestionCircleOutlined, FireFilled } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
-import { LearningModule } from "@/services/learning.service";
+import { LearningModule, LearningQuizQuestion } from "@/services/learning.service";
 
 const { Title, Text } = Typography;
 
 interface QuizContentProps {
   module: LearningModule;
-  answers: Record<number, number>;
-  onAnswerChange: (questionId: number, optionIndex: number) => void;
+  answers: Record<string, number>;
+  onAnswerChange: (questionId: string, optionIndex: number) => void;
 }
 
 const QuizContent: React.FC<QuizContentProps> = ({
@@ -59,8 +59,9 @@ const QuizContent: React.FC<QuizContentProps> = ({
         </Text>
 
         <div className="questions-list">
-          {quiz.questions.map((q, idx) => {
+          {quiz.questions.map((q: LearningQuizQuestion, idx: number) => {
             const qKey = q.id !== undefined ? q.id : idx;
+            const qKeyString = String(qKey);
             return (
               <div key={qKey} className="question-item" style={{ marginBottom: 48 }}>
                 <div className="question-label" style={{ marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -76,12 +77,12 @@ const QuizContent: React.FC<QuizContentProps> = ({
                 </Title>
 
                 <Radio.Group
-                  onChange={(e) => onAnswerChange(qKey, e.target.value)}
-                  value={answers[qKey]}
+                  onChange={(e) => onAnswerChange(qKeyString, e.target.value)}
+                  value={answers[qKeyString]}
                   className="quiz-options-group"
                 >
                   <Row gutter={[0, 0]}>
-                    {q.options.map((option, optIdx) => (
+                    {q.options.map((option: string, optIdx: number) => (
                       <Col span={24} key={optIdx}>
                         <Radio value={optIdx} className="quiz-option-wrapper">
                           <div className="opt-content">

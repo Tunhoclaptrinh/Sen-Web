@@ -8,9 +8,9 @@ export const useCategories = () => {
   const fetchCategories = async () => {
     setLoading(true);
     try {
-      const res = await categoryService.getAll({limit: 100});
-      if (res.success && Array.isArray(res.data)) {
-        setCategories(res.data);
+      const data = await categoryService.getCategories();
+      if (Array.isArray(data)) {
+        setCategories(data);
       }
     } catch (error) {
       console.error("Failed to fetch categories:", error);

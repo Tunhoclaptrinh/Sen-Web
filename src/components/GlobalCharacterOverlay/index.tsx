@@ -21,11 +21,9 @@ import "./SenToggle.less"; // Import new toggle styles
 
 // Typography constants if needed
 
-import { useLocation } from "react-router-dom";
 
 const GlobalCharacterOverlay = () => {
   const { t } = useTranslation();
-  const location = useLocation();
   const globalChar = useGlobalCharacter();
   
   const dispatch = useAppDispatch();

@@ -37,6 +37,14 @@ export interface GameProgress {
   };
 }
 
+// ==================== Learning Path ====================
+export interface LearningPath {
+  id: number;
+  title: string;
+  description?: string;
+  modules?: Array<{ id: number; title: string }>;
+}
+
 // ==================== Chapter (Sen Flower) ====================
 export interface Chapter {
   id: number;

@@ -6,6 +6,10 @@ import uiReducer from "./slices/uiSlice";
 import gameReducer from "./slices/gameSlice";
 import aiReducer from "./slices/aiSlice";
 import audioReducer from "./slices/audioSlice";
+import shopReducer from "./slices/shopSlice";
+import questReducer from "./slices/questSlice";
+import reviewReducer from "./slices/reviewSlice";
+import collectionReducer from "./slices/collectionSlice";
 
 export const store = configureStore({
   reducer: {
@@ -16,6 +20,10 @@ export const store = configureStore({
     game: gameReducer,
     ai: aiReducer,
     audio: audioReducer,
+    shop: shopReducer,
+    quest: questReducer,
+    review: reviewReducer,
+    collection: collectionReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

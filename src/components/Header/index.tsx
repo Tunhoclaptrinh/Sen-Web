@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   UserOutlined,
   LogoutOutlined,
@@ -13,12 +13,12 @@ import {
 } from '@ant-design/icons';
 import { Layout, Typography, Menu, Input, Dropdown, Button, Drawer, Space, Avatar, ConfigProvider } from 'antd';
 import type { MenuProps } from 'antd';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import useTransitionNavigate from '@/hooks/useTransitionNavigate';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { logout } from '@/store/slices/authSlice';
 import { RootState } from '@/store';
-const logo = "https://res.cloudinary.com/dmqb5l6bw/image/upload/f_auto,q_auto/v1774362654/sen_web/static/src/assets/images/logo.png";
 import NotificationPopover from '@/components/common/NotificationPopover';
 import { setOverlayOpen } from '@/store/slices/aiSlice';
 import { getImageUrl } from "@/utils/image.helper";
@@ -29,7 +29,7 @@ const { Header: AntHeader } = Layout;
 const { Text } = Typography;
 
 const Header: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
   const { t } = useTranslation();

@@ -59,7 +59,7 @@ export const toggleArtifactInCollection = createAsyncThunk(
     try {
       let response;
       if (isAdding) {
-        response = await collectionService.addItem(collectionId, { id: artifactId, type: 'artifact' });
+        response = await collectionService.addItem(Number(collectionId), { id: artifactId, type: 'artifact' });
       } else {
         response = await collectionService.removeItem(collectionId, artifactId, 'artifact');
       }

@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Row, Col, Typography, Button, Space, Image, Breadcrumb } from "antd";
-import { HomeOutlined, ShoppingCartOutlined, AppstoreOutlined } from "@ant-design/icons";
+import React, { useEffect } from "react";
+import { Row, Col, Typography, Button, Breadcrumb, Image } from "antd";
+import { AppstoreOutlined, HomeOutlined, ShoppingCartOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchHeritageSites } from "@store/slices/heritageSlice";
 import { RootState, AppDispatch } from "@/store";
 import FeatureCard from "@/components/common/cards/FeatureCard";
 import { ITEM_TYPES } from "@/config/constants";
-import { getImageUrl } from "@/utils/image.helper";
+// import { getImageUrl } from "@/utils/image.helper";
 import SeoHead from "@/components/common/SeoHead";
 import "./styles.less";
 
@@ -97,7 +97,7 @@ const ProductsPage: React.FC = () => {
               const displaySite = { 
                 ...site, 
                 image: realImages[index] || site.image,
-                price: site.price || "45.000 đ"
+                price: site.ticketPrice ? new Intl.NumberFormat("vi-VN").format(site.ticketPrice) + " đ" : "45.000 đ"
               };
               
               return (

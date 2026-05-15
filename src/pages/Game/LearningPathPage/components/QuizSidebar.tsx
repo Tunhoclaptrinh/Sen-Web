@@ -13,7 +13,7 @@ interface QuizSidebarProps {
   module: LearningModule;
   timeLeft: number;
   setTimeLeft: React.Dispatch<React.SetStateAction<number>>;
-  answers: Record<number, number>;
+  answers: Record<string, number>;
   onTimeUp: () => void;
   warned: boolean;
   setWarned: (val: boolean) => void;
